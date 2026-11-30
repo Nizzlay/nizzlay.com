@@ -20,10 +20,6 @@ OVERRIDES=(
     's|<html lang="{{ lang }}"|<html lang="{{ page?.extra?.lang \| default(value=lang) }}"|'
     'atom.xml'
     's|<entry xml:lang="{{ page.lang }}">|<entry xml:lang="{{ page.extra.lang \| default(value=page.lang) }}">|'
-    # The h-card links the same profile picture with a cache-busting hash;
-    # without one here too, the home page downloads it twice.
-    'partials/home_banner.html'
-    's|get_url(path=header.img, trailing_slash=false)|get_url(path=header.img, trailing_slash=false, cachebust=true)|'
     # 1. tabi declares every favicon as a PNG; the site's is an SVG
     #    (img/profile.svg). Cache-busted like the banner and h-card, which use
     #    the same file.
