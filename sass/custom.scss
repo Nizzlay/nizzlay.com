@@ -8,3 +8,38 @@
     width: 100%;
     max-width: 100%;
 }
+
+// Until tabi merges welpo/tabi#735 and #737; remove these then.
+
+// The footer overrides (scripts/template-overrides.sh) put <small> inside the
+// menu items and the copyright paragraph instead of around them. As blocks,
+// they keep the line height of the smaller text.
+footer {
+    p > small,
+    li > small {
+        display: block;
+    }
+}
+
+// Zola aligns Markdown table columns (`:--`, `:-:`, `--:`) with a style
+// attribute, which the CSP's style-src blocks. Apply it from here instead.
+// The minified HTML drops the space after the colon.
+table {
+    th,
+    td {
+        &[style*="text-align: left"],
+        &[style*="text-align:left"] {
+            text-align: left;
+        }
+
+        &[style*="text-align: center"],
+        &[style*="text-align:center"] {
+            text-align: center;
+        }
+
+        &[style*="text-align: right"],
+        &[style*="text-align:right"] {
+            text-align: right;
+        }
+    }
+}

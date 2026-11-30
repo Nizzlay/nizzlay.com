@@ -33,6 +33,25 @@ s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.conte
     # icon. See templates/components/tag_archive.html.
     'tags/single.html'
     's|{{< list_posts posts={term.pages} max={max} />}}|{{< tag_archive term={term} />}}|'
+    # Until tabi merges welpo/tabi#735 and #736 (remove these three then):
+    # 1. <small> only allows inline content, so it moves from around the
+    #    footer menu and credits into each menu item and the copyright
+    #    paragraph, which loses its nested <p>. The footer styles in
+    #    sass/custom.scss keep the line heights the same.
+    # 2. The feed, email and social icons are decoded asynchronously.
+    'partials/footer.html'
+    '/^                <small>$/d
+/^                <\/small>$/d
+s|<a class="nav-links no-hover-padding" href="{{ url }}">|<small><a class="nav-links no-hover-padding" href="{{ url }}">|
+/<a class="nav-links no-hover-padding" href="{{ url }}">/,/<\/a>/s|</a>|</a></small>|
+s|^            <small>$|            {% include "partials/copyright.html" %}<small>|
+/^                {% include "partials\/copyright.html" %}$/d
+s|<img loading="lazy" alt=|<img loading="lazy" decoding="async" alt=|'
+    'partials/copyright.html'
+    's#<p>{{ copyright #<p><small>{{ copyright #
+s#| markdown | safe }}</p>#| markdown(inline=true) | safe }}</small></p>#'
+    'components/page_header.html'
+    's|<img loading="lazy" alt="feed"|<img loading="lazy" decoding="async" alt="feed"|'
 )
 
 mode="${1:-check}"
