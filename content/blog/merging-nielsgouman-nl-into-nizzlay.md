@@ -1,6 +1,6 @@
 +++
 title = "Merging NielsGouman.nl"
-date = "2026-10-28"
+date = "2026-12-12"
 description = "For decades I my personal website: NielsGouman.nl in Dutch. And then came Nizzlay.com, in English. Now there's one."
 
 [taxonomies]
