@@ -1,2 +1,14 @@
+# Zola
 public/
+docs/
+resources/
+
+# OS Files
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## macOS
 .DS_Store
