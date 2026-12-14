@@ -1,7 +1,8 @@
 +++
 title = "21st Century Skills @ TEDxYouth: Kritisch Denken"
 date = "2011-11-23"
-aliases = ["/posts/21st-century-skills--tedxyouth-kritisch-denken/", "/21st-century-skills--tedxyouth-kritisch-denken"]
+updated = "2026-12-14"
+aliases = ["/posts/21st-century-skills--tedxyouth-kritisch-denken/", "/21st-century-skills--tedxyouth-kritisch-denken", "/posts/21st-century-skills-tedxyouth-kritisch-denken/"]
 
 [taxonomies]
 tags = ["Critical Thinking", "21 Learners", "Education"]
