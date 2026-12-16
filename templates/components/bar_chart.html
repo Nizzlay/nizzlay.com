@@ -1,0 +1,98 @@
+{#- A bar chart as inline SVG, drawn at build time, with an optional line on
+    the same axis. Used in templates (stats.html), not in content.
+
+    `bar_unit` and `line_unit` are singular ("post"); an "s" is added for any
+    other number than 1. `bars` are divided by `bar_scale` before they're
+    drawn, so words (in 1,000s) can share an axis with posts; tooltips show
+    the unscaled value. `labels` are shown every `label_every` slots, counting
+    back from the last one, so the most recent slot always has its label.
+    `titles` are the full names for the tooltips and the screen reader
+    summary, when `labels` are short ("September" for "Sep"); without them,
+    the labels are used.
+
+    Sizes are SVG attributes and colours come from custom.scss: the CSP
+    doesn't allow inline styles. Each bar and point has a <title>, which
+    browsers show as a tooltip. -#}
+{% component bar_chart(id: string, label: string, labels: array, bars: array, bar_unit: string, bar_scale = 1, bar_legend = "", line = [], line_unit = "", line_legend = "", label_every = 1, titles = []) %}
+
+{%- set n = labels | length -%}
+{%- set_global names = labels -%}
+{%- if titles %}{% set_global names = titles %}{% endif -%}
+
+{#- Layout, in SVG units. -#}
+{%- set width = 480 -%}
+{%- set left = 26 -%}
+{%- set right = 12 -%}
+{%- set top = 8 -%}
+{%- set plot_height = 160 -%}
+{%- set height = top + plot_height + 20 -%}
+{%- set plot_width = width - left - right -%}
+{%- set slot = plot_width / n -%}
+{%- set bottom = top + plot_height -%}
+
+{#- The y-axis runs to a multiple of a round step, picked so there are at most
+    four steps. -#}
+{%- set_global highest = 0 -%}
+{%- for value in bars -%}
+    {%- if value / bar_scale > highest %}{% set_global highest = value / bar_scale %}{% endif -%}
+{%- endfor -%}
+{%- for value in line -%}
+    {%- if value > highest %}{% set_global highest = value %}{% endif -%}
+{%- endfor -%}
+{%- set_global step = 0 -%}
+{%- for candidate in [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000] -%}
+    {%- if not step and candidate * 4 >= highest %}{% set_global step = candidate %}{% endif -%}
+{%- endfor -%}
+{%- set steps = (highest / step) | round(method="ceil") | int -%}
+{%- if steps < 1 %}{% set steps = 1 %}{% endif -%}
+{%- set axis_max = steps * step -%}
+
+{#- Spoken summary for screen readers: the chart's values, in order. -#}
+{%- set_global summary = [] -%}
+{%- for value in bars -%}
+    {%- set entry = names[loop.index0] ~ ": " ~ value | num_format ~ " " ~ bar_unit -%}
+    {%- if value != 1 %}{% set entry = entry ~ "s" %}{% endif -%}
+    {%- if line -%}
+        {%- set entry = entry ~ ", " ~ line[loop.index0] ~ " " ~ line_unit -%}
+        {%- if line[loop.index0] != 1 %}{% set entry = entry ~ "s" %}{% endif -%}
+    {%- endif -%}
+    {%- set_global summary = [...summary, entry] -%}
+{%- endfor %}
+<figure class="stats-chart" id="{{ id }}">
+{#- The legend is HTML, so its text doesn't scale with the chart. #}
+{%- if line %}
+<ul class="stats-legend" aria-hidden="true">
+    <li class="stats-legend-bars">{{ bar_legend }}</li>
+    <li class="stats-legend-line">{{ line_legend }}</li>
+</ul>
+{%- endif %}
+<svg viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ label }}. {{ summary | join(sep='; ') }}." xmlns="http://www.w3.org/2000/svg">
+    {%- for tick in range(start=0, end=axis_max + 1, step_by=step) %}
+    {%- set y = bottom - tick / axis_max * plot_height %}
+    <line class="grid" x1="{{ left }}" y1="{{ y | round(precision=1) }}" x2="{{ width - right }}" y2="{{ y | round(precision=1) }}"/>
+    <text class="tick" x="{{ left - 6 }}" y="{{ (y + 4) | round(precision=1) }}">{{ tick }}</text>
+    {%- endfor %}
+    {%- for value in bars %}
+    {%- set bar_height = value / bar_scale / axis_max * plot_height %}
+    <rect class="bar" x="{{ (left + slot * loop.index0 + slot * 0.15) | round(precision=1) }}" y="{{ (bottom - bar_height) | round(precision=1) }}" width="{{ (slot * 0.7) | round(precision=1) }}" height="{{ bar_height | round(precision=1) }}"><title>{{ names[loop.index0] }}: {{ value | num_format }} {{ bar_unit }}{% if value != 1 %}s{% endif %}</title></rect>
+    {%- endfor %}
+    {%- if line %}
+    {%- set_global points = [] %}
+    {%- for value in line %}
+    {%- set_global points = [...points, (left + slot * (loop.index0 + 0.5)) | round(precision=1) ~ "," ~ (bottom - value / axis_max * plot_height) | round(precision=1)] %}
+    {%- endfor %}
+    <polyline class="line" points="{{ points | join(sep=' ') }}"/>
+    {%- for value in line %}
+    {%- set point = points[loop.index0] | split(pat=",") %}
+    <circle class="point" cx="{{ point | first }}" cy="{{ point | last }}" r="3"><title>{{ names[loop.index0] }}: {{ value }} {{ line_unit }}{% if value != 1 %}s{% endif %}</title></circle>
+    {%- endfor %}
+    {%- endif %}
+    {%- for name in labels %}
+    {%- if (n - 1 - loop.index0) % label_every == 0 %}
+    <text class="label" x="{{ (left + slot * (loop.index0 + 0.5)) | round(precision=1) }}" y="{{ bottom + 16 }}">{{ name }}</text>
+    {%- endif %}
+    {%- endfor %}
+</svg>
+</figure>
+
+{% endcomponent bar_chart %}

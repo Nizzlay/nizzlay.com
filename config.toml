@@ -269,6 +269,7 @@ footer_menu = [
     {url = "colophon", name = "Colophon", trailing_slash = true},
     {url = "sitemap.xml", name = "Sitemap", trailing_slash = false},
     {url = "changelog", name = "Changelog", trailing_slash = true},
+    {url = "stats", name = "Stats", trailing_slash = true},
 ]
 
 # Enable a copyright notice for the footer, shown between socials and the "Powered by" text.

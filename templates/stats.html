@@ -1,0 +1,196 @@
+{#- Statistics about the blog, all computed at build time: totals, charts of
+    when posts were published, averages, extremes and tags. The page's own
+    content is shown as an introduction. Like tag-archive.html, this has to be
+    a template: taxonomies aren't available while a page's Markdown renders. -#}
+{% extends "base.html" %}
+
+{% block main_content %}
+
+{%- set blog = get_section(path="blog/_index.md") -%}
+{%- set posts = blog.pages -%}
+{%- set post_count = posts | length -%}
+{%- set tags = get_taxonomy(kind="tags", lang=lang) -%}
+{%- set pages_section = get_section(path="pages/_index.md") -%}
+{%- set page_count = pages_section.pages | length -%}
+
+{#- Totals, and when each post was published. The rest is counted in each
+    post's HTML. Footnote references and their back-links aren't links to
+    count, and neither is the footnotes' own list. -#}
+{%- set_global words = 0 -%}
+{%- set_global reading_minutes = 0 -%}
+{%- set_global title_words = 0 -%}
+{%- set_global dutch = 0 -%}
+{%- set_global links = 0 -%}
+{%- set_global external_links = 0 -%}
+{%- set_global images = 0 -%}
+{%- set_global videos = 0 -%}
+{%- set_global code_blocks = 0 -%}
+{%- set_global lists = 0 -%}
+{%- set_global tables = 0 -%}
+{%- set_global quotes = 0 -%}
+{%- set_global headings = 0 -%}
+{%- set_global paragraphs = 0 -%}
+{%- set_global characters = 0 -%}
+{%- set_global post_weeks = [] -%}
+{%- set_global post_weekdays = [] -%}
+{%- for post in posts -%}
+    {%- set html = post.content -%}
+    {%- set_global words = words + post.word_count -%}
+    {%- set_global reading_minutes = reading_minutes + post.reading_time -%}
+    {%- set_global title_words = title_words + (post.title | split(pat=" ") | length) -%}
+    {%- if post.extra.lang | default(value=lang) == "nl" %}{% set_global dutch = dutch + 1 %}{% endif -%}
+    {%- set footnote_links = (html | split(pat="#fn-") | length) + (html | split(pat="#fr-") | length) - 2 -%}
+    {%- set_global links = links + (html | split(pat="<a ") | length) - 1 - footnote_links -%}
+    {%- set_global external_links = external_links + (html | split(pat='class="external"') | length) - 1 -%}
+    {%- set_global images = images + (html | split(pat="<img ") | length) - 1 -%}
+    {%- set_global videos = videos + (html | split(pat="<iframe") | length) - 1 -%}
+    {%- set_global code_blocks = code_blocks + (html | split(pat="<pre") | length) - 1 -%}
+    {%- set_global lists = lists + (html | split(pat="<ul") | length) + (html | split(pat="<ol") | length) - 2 - ((html | split(pat="footnotes-list") | length) - 1) -%}
+    {%- set_global tables = tables + (html | split(pat="<table") | length) - 1 -%}
+    {%- set_global quotes = quotes + (html | split(pat="<blockquote") | length) - 1 -%}
+    {%- for level in [2, 3, 4, 5, 6] -%}
+        {%- set_global headings = headings + (html | split(pat="<h" ~ level) | length) - 1 -%}
+    {%- endfor -%}
+    {%- set_global paragraphs = paragraphs + (html | split(pat="<p>") | length) + (html | split(pat="<p ") | length) - 2 -%}
+    {%- set_global characters = characters + (html | striptags | length) -%}
+    {%- set_global post_weeks = [...post_weeks, post.date | date(format="%V") | int] -%}
+    {%- set_global post_weekdays = [...post_weekdays, post.date | date(format="%u") | int] -%}
+{%- endfor -%}
+{%- set internal_links = links - external_links -%}
+
+{#- Every year from the first post to now, including years without posts. -#}
+{%- set by_date = posts | sort(attribute="date") -%}
+{%- set first_post = by_date | first -%}
+{%- set current_year = now() | date(format="%Y") | int -%}
+{%- set_global years = [] -%}
+{%- set_global year_posts = [] -%}
+{%- set_global year_words = [] -%}
+{%- for year in range(start=first_post.year, end=current_year + 1) -%}
+    {%- set_global count = 0 -%}
+    {%- set_global count_words = 0 -%}
+    {%- for post in posts -%}
+        {%- if post.year == year -%}
+            {%- set_global count = count + 1 -%}
+            {%- set_global count_words = count_words + post.word_count -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- set_global years = [...years, year ~ ""] -%}
+    {%- set_global year_posts = [...year_posts, count] -%}
+    {%- set_global year_words = [...year_words, count_words] -%}
+{%- endfor -%}
+{%- set year_count = years | length -%}
+
+{#- Short names label the charts; full names go in the tooltips. -#}
+{%- set month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] -%}
+{%- set month_titles = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] -%}
+{%- set_global month_posts = [] -%}
+{%- for month in range(start=1, end=13) -%}
+    {%- set_global count = 0 -%}
+    {%- for post in posts %}{% if post.month == month %}{% set_global count = count + 1 %}{% endif %}{% endfor -%}
+    {%- set_global month_posts = [...month_posts, count] -%}
+{%- endfor -%}
+
+{#- ISO weeks, which is how weeks are numbered in the Netherlands. -#}
+{%- set_global week_names = [] -%}
+{%- set_global week_titles = [] -%}
+{%- set_global week_posts = [] -%}
+{%- for week in range(start=1, end=54) -%}
+    {%- set_global count = 0 -%}
+    {%- for post_week in post_weeks %}{% if post_week == week %}{% set_global count = count + 1 %}{% endif %}{% endfor -%}
+    {%- set_global week_names = [...week_names, week ~ ""] -%}
+    {%- set_global week_titles = [...week_titles, "Week " ~ week] -%}
+    {%- set_global week_posts = [...week_posts, count] -%}
+{%- endfor -%}
+
+{%- set weekday_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] -%}
+{%- set weekday_titles = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] -%}
+{%- set_global weekday_posts = [] -%}
+{%- for weekday in range(start=1, end=8) -%}
+    {%- set_global count = 0 -%}
+    {%- for post_weekday in post_weekdays %}{% if post_weekday == weekday %}{% set_global count = count + 1 %}{% endif %}{% endfor -%}
+    {%- set_global weekday_posts = [...weekday_posts, count] -%}
+{%- endfor -%}
+
+{%- set by_length = posts | sort(attribute="word_count") -%}
+{%- set longest_post = by_length | last -%}
+{%- set shortest_post = by_length | first -%}
+
+{#- Tags by number of posts, then by name. -#}
+{%- set_global tag_counts = [] -%}
+{%- for tag in tags.items -%}
+    {%- set_global tag_counts = [...tag_counts, {"name": tag.name, "permalink": tag.permalink, "count": tag.pages | length}] -%}
+{%- endfor -%}
+{%- set tag_counts = tag_counts | sort(attribute="name") | reverse | sort(attribute="count") | reverse -%}
+
+{{< page_header title={page.title} />}}
+
+<div id="page-content">
+    <main>
+        {%- if page.content %}
+        {{ page.content | safe }}
+        {%- endif %}
+
+        <dl class="stats-numbers">
+            <div><dt>Posts</dt><dd>{{ post_count | num_format }}</dd></div>
+            <div><dt>Words</dt><dd>{{ words | num_format }}</dd></div>
+            <div><dt>Years blogged</dt><dd>{{ year_count }}</dd></div>
+            <div><dt>Tags</dt><dd>{{ tags.items | length }}</dd></div>
+            <div><dt>Pages</dt><dd>{{ page_count }}</dd></div>
+            <div><dt>In English</dt><dd>{{ post_count - dutch }}</dd></div>
+            <div><dt>In Dutch</dt><dd>{{ dutch }}</dd></div>
+        </dl>
+
+        <h2>Posts &amp; words per year</h2>
+        {{< bar_chart id="per-year" label="Posts and words per year" labels={years} bars={year_words} bar_unit="word" bar_scale={1000} bar_legend="Words (1,000s)" line={year_posts} line_unit="post" line_legend="Posts" label_every={2} />}}
+
+        <h2>Posts per month</h2>
+        {{< bar_chart id="per-month" label="Posts per month" labels={month_names} titles={month_titles} bars={month_posts} bar_unit="post" />}}
+
+        <h2>Posts per week of the year</h2>
+        {{< bar_chart id="per-week" label="Posts per week of the year" labels={week_names} titles={week_titles} bars={week_posts} bar_unit="post" label_every={4} />}}
+
+        <h2>Posts per weekday</h2>
+        {{< bar_chart id="per-weekday" label="Posts per weekday" labels={weekday_names} titles={weekday_titles} bars={weekday_posts} bar_unit="post" />}}
+
+        <h2>Averages</h2>
+        <dl class="stats-list">
+            <div><dt>Posts per year</dt><dd>{{ (post_count / year_count) | round(precision=1) }}</dd></div>
+            <div><dt>Words per post</dt><dd>{{ (words / post_count) | round | int | num_format }}</dd></div>
+            <div><dt>Links per post</dt><dd>{{ (links / post_count) | round(precision=1) }}</dd></div>
+            <div><dt>Words per title</dt><dd>{{ (title_words / post_count) | round(precision=1) }}</dd></div>
+            <div><dt>Total reading time</dt><dd>{{ (reading_minutes / 60) | round(precision=1) }} hours</dd></div>
+        </dl>
+
+        <h2>Extremes</h2>
+        <dl class="stats-list">
+            <div><dt>First post</dt><dd><a href="{{ first_post.permalink }}">{{ first_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ first_post.year }})</span></dd></div>
+            <div><dt>Longest post</dt><dd><a href="{{ longest_post.permalink }}">{{ longest_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ longest_post.word_count | num_format }} words)</span></dd></div>
+            <div><dt>Shortest post</dt><dd><a href="{{ shortest_post.permalink }}">{{ shortest_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ shortest_post.word_count | num_format }} words)</span></dd></div>
+        </dl>
+
+        <h2>Totals</h2>
+        <dl class="stats-list">
+            <div><dt>Characters</dt><dd>{{ characters | num_format }}</dd></div>
+            <div><dt>Paragraphs</dt><dd>{{ paragraphs | num_format }}</dd></div>
+            <div><dt>Headings</dt><dd>{{ headings | num_format }}</dd></div>
+            <div><dt>Links</dt><dd>{{ links | num_format }}</dd></div>
+            <div><dt>External links</dt><dd>{{ external_links | num_format }}</dd></div>
+            <div><dt>Internal links</dt><dd>{{ internal_links | num_format }}</dd></div>
+            <div><dt>Images</dt><dd>{{ images | num_format }}</dd></div>
+            <div><dt>Embedded videos</dt><dd>{{ videos | num_format }}</dd></div>
+            <div><dt>Code blocks</dt><dd>{{ code_blocks | num_format }}</dd></div>
+            <div><dt>Lists</dt><dd>{{ lists | num_format }}</dd></div>
+            <div><dt>Tables</dt><dd>{{ tables | num_format }}</dd></div>
+            <div><dt>Quotes</dt><dd>{{ quotes | num_format }}</dd></div>
+        </dl>
+
+        <h2>Tags</h2>
+        <ul class="stats-tags">
+            {%- for tag in tag_counts %}
+            <li class="stats-tag"><a href="{{ tag.permalink }}">{{ tag.name }}</a> <span class="stats-tag-count">{{ tag.count }}</span></li>
+            {%- endfor %}
+        </ul>
+    </main>
+</div>
+
+{% endblock main_content %}
