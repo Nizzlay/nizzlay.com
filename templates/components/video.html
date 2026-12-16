@@ -1,0 +1,50 @@
+{#- A click-to-load video, for the youtube and vimeo components: the video's
+    thumbnail with a play button, as a link to the video. static/js/video.js
+    swaps it for the player when it's clicked, so the player (1–2 MB from
+    YouTube or Vimeo) only loads for people who watch it. Without JavaScript,
+    the link opens the video on YouTube or Vimeo.
+
+    The thumbnail is a copy in static/video/, named after the video's title,
+    so the page makes no requests to YouTube or Vimeo. The pre-commit hook
+    downloads it when a post with a new video is committed
+    (scripts/video-thumbnails.sh), records it in data/videos.toml with the
+    video's title, and adds AVIF/WebP versions like any other image. Without
+    one, the placeholder is a black box with the play button.
+
+    The title from data/videos.toml is the thumbnail's alt text, and the play
+    button's label unless the post gives a title. The label follows the
+    post's `[extra] lang`, like base.html.
+
+    Posts parse this output as Markdown again, so the HTML has no indented or
+    blank lines, which would turn into a code block or end the HTML. -#}
+{% component video(service: string, id: string, watch: string, embed: string, allow: string, @page = {}, title = "") %}
+{%- set videos = load_data(path="data/videos.toml", required=false) -%}
+{%- set video = {} -%}
+{%- if videos -%}
+    {%- set video = videos[service | lower ~ "-" ~ id] | default(value={}) -%}
+{%- endif -%}
+{%- set video_title = title or video?.title or "" -%}
+{%- if page?.extra?.lang == "nl" -%}
+    {%- set label = "Video afspelen" -%}
+{%- else -%}
+    {%- set label = "Play video" -%}
+{%- endif -%}
+{%- if video_title -%}
+    {%- set label = label ~ ": " ~ video_title -%}
+    {%- set player_title = video_title -%}
+{%- else -%}
+    {%- set player_title = service ~ " video" -%}
+{%- endif -%}
+<div class="full-width">
+<a class="video no-hover-padding" href="{{ watch }}" aria-label="{{ label | escape }}" data-embed="{{ embed }}" data-allow="{{ allow }}" data-title="{{ player_title | escape }}">
+{%- if video?.thumbnail -%}
+{%- set thumbnail = "/video/" ~ video.thumbnail -%}
+{%- if get_image_metadata(path=thumbnail, allow_missing=true) -%}
+{{< image src={thumbnail} alt={video?.title or ""} />}}
+{%- endif -%}
+{%- endif -%}
+<svg class="video-play" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="34"/><path d="M27 20v28l22-14z"/></svg>
+</a>
+<script type="module" src="{{ get_url(path='js/video.js', cachebust=true) }}"></script>
+</div>
+{% endcomponent video %}

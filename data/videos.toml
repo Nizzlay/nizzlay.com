@@ -1,0 +1,44 @@
+# The videos in posts, for templates/components/video.html: each video's
+# title, and its thumbnail in static/video/. scripts/video-thumbnails.sh adds
+# them when it downloads a thumbnail. A title can be changed here; it's the
+# label of the video's play button, unless the post gives one.
+
+["vimeo-14791691"]
+title = "Introducing OmmWriter Dāna"
+thumbnail = "introducing-ommwriter-dana.jpg"
+
+["vimeo-46133752"]
+title = "What is Shortcat?"
+thumbnail = "what-is-shortcat.jpg"
+
+["youtube-02CiYFwHkKM"]
+title = "Lifehacking.nl 5 jaar: Niels Gouman - Strategisch Lui"
+thumbnail = "lifehacking-nl-5-jaar-niels-gouman-strategisch-lui.jpg"
+
+["youtube-8XDrnvUKsEE"]
+title = "Eneco eRadiator"
+thumbnail = "eneco-eradiator.jpg"
+
+["youtube-ablBCBK9ZHM"]
+title = "Flying Alarm Clock from ThinkGeek"
+thumbnail = "flying-alarm-clock-from-thinkgeek.jpg"
+
+["youtube-ddO9idmax0o"]
+title = "Twitter in Plain English"
+thumbnail = "twitter-in-plain-english.jpg"
+
+["youtube-izWCU4Y61o4"]
+title = "Get Out Of Bed"
+thumbnail = "get-out-of-bed.jpg"
+
+["youtube-jGbLWQYJ6iM"]
+title = "Twitter Search in Plain English"
+thumbnail = "twitter-search-in-plain-english.jpg"
+
+["youtube-mGcHNnI2mh4"]
+title = "If People Left Parties Like They Leave Facebook"
+thumbnail = "if-people-left-parties-like-they-leave-facebook.jpg"
+
+["youtube-orU1uGUfMzU"]
+title = "Brand You: To-Don't List"
+thumbnail = "brand-you-to-dont-list.jpg"

@@ -1,10 +1,10 @@
 {#- Embeds a YouTube video through youtube-nocookie.com, which the CSP in
-    config.toml allows. Shown full width like tabi's full_width_image (see
-    sass/custom.scss); tabi keeps iframes at 16:9.
+    config.toml allows, as a click-to-load placeholder (see video.html). The
+    pre-commit hook downloads its thumbnail, with scripts/video-thumbnails.sh.
 
     Usage: {{< youtube id="dQw4w9WgXcQ" />}} -#}
-{% component youtube(id: string, title = "YouTube video") %}
-<div class="full-width">
-    <iframe src="https://www.youtube-nocookie.com/embed/{{ id }}" title="{{ title | escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
+{% component youtube(id: string, title = "") %}
+{%- set watch = "https://www.youtube.com/watch?v=" ~ id -%}
+{%- set embed = "https://www.youtube-nocookie.com/embed/" ~ id ~ "?autoplay=1" -%}
+{{< video service="YouTube" id={id} title={title} watch={watch} embed={embed} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" />}}
 {% endcomponent youtube %}

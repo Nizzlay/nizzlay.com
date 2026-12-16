@@ -49,7 +49,7 @@ Start blogging in minutes with [Zola](https://www.getzola.org/) and [tabi](https
 1. [Install Zola](https://www.getzola.org/documentation/getting-started/installation/)
 2. Clone your repository
 3. Run `git submodule update --init --recursive`
-4. Run `zola serve`
+4. Run `zola serve --extra-watch-path data`. Without `--extra-watch-path`, it doesn't notice changes to `data/videos.toml` (the video thumbnails, see `scripts/video-thumbnails.sh`) until you restart it.
 5. Visit http://127.0.0.1:1111. You should see [this](https://tabi-start.pages.dev/).
 
 ## Deployment

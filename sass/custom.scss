@@ -9,6 +9,58 @@
     max-width: 100%;
 }
 
+// Until it's clicked, a video is its thumbnail with a play button on top (see
+// templates/components/video.html), in a box the size of the player. Older
+// videos' thumbnails aren't 16:9; they're letterboxed, as in the player.
+.full-width a.video {
+    display: grid;
+    // One cell the size of the box, not of the thumbnail, so a 4:3 thumbnail
+    // fits inside it instead of making it taller.
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    margin-block-end: 3vmin; // as tabi's iframe
+    background-color: #000;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    > * {
+        grid-area: 1 / 1;
+    }
+
+    picture {
+        width: 100%;
+        height: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    // tabi colours a hovered link's background; keep the box black.
+    &:hover {
+        background-color: #000;
+    }
+}
+
+.video-play {
+    width: clamp(3rem, 14%, 5.5rem);
+
+    circle {
+        fill: rgb(0 0 0 / 0.7);
+        transition: fill 0.15s;
+    }
+
+    path {
+        fill: #fff;
+    }
+
+    a.video:is(:hover, :focus-visible) & circle {
+        fill: var(--primary-color);
+    }
+}
+
 // The stats page (templates/stats.html). Its charts are inline SVGs from the
 // bar_chart component, coloured here, since the CSP doesn't allow inline
 // styles.

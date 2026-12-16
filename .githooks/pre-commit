@@ -8,6 +8,9 @@
 #    editing it by hand.
 # 3. Check the site's copies of tabi templates against tabi + their edits (see
 #    scripts/template-overrides.sh), when a commit touches tabi or the copies.
+# 4. Download the thumbnails of YouTube and Vimeo videos in committed posts
+#    (see scripts/video-thumbnails.sh), and commit them with the post, along
+#    with data/videos.toml, which lists them.
 #
 # Adapted from https://osc.garden/blog/zola-date-git-hook/ with these changes:
 #   - images go through ImageOptim's pngquant/oxipng/jpegoptim instead of
@@ -38,6 +41,23 @@ staged=$(git diff --cached --name-only --diff-filter=M -- '*.md' ':(exclude)*_in
 if [ -n "$(git diff --cached --name-only -- themes/tabi templates scripts/template-overrides.sh)" ]; then
     scripts/template-overrides.sh check \
         || error_exit "template overrides are out of date; run scripts/template-overrides.sh update"
+fi
+
+# --- Video thumbnails ---------------------------------------------------------
+
+# The thumbnails of the videos in this commit's posts are downloaded if they're
+# missing and committed with them and data/videos.toml, before the image steps
+# below, so they're compressed like any other image. A thumbnail that can't be
+# downloaded stops the commit, so a video never goes live with a black
+# placeholder.
+posts=$(git diff --cached --name-only --diff-filter=AM -- 'content/*.md')
+if [ -n "$posts" ]; then
+    files=$(printf '%s\n' "$posts" | tr '\n' '\0' | xargs -0 scripts/video-thumbnails.sh) \
+        || error_exit "couldn't get every video thumbnail (see above); fix that, or commit with --no-verify to skip all checks"
+    while IFS= read -r file; do
+        [ -n "$file" ] || continue
+        git add -- "$file" || error_exit "failed to stage $file"
+    done <<< "$files"
 fi
 
 # --- Images -------------------------------------------------------------------
