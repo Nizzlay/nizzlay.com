@@ -297,7 +297,17 @@ allowed_domains = [
     { directive = "font-src", domains = ["'self'", "data:"] },
     { directive = "img-src", domains = ["'self'", "https://*", "data:"] },
     { directive = "media-src", domains = ["'self'"] },
-    { directive = "style-src", domains = ["'self'"] },
+    # Zola aligns Markdown table columns (`:--`, `:-:`, `--:`) with a style
+    # attribute. 'unsafe-hashes' and these hashes allow exactly those three
+    # attributes, as the minified HTML writes them, and no other inline style.
+    # Without them, the browser ignores them and logs an error for every cell.
+    { directive = "style-src", domains = [
+        "'self'",
+        "'unsafe-hashes'",
+        "'sha256-De7agAeYqm6ANIVvRRW6HFWi52AJW8inhFE0gSdgXnI='", # text-align:left
+        "'sha256-kFAIUwypIt04FgLyVU63Lcmp2AQimPh/TdYjy04Flxs='", # text-align:center
+        "'sha256-XzJlZKVo+ff9ozww9Sr2p/2TbJXITZuaWMZ9p53zN1U='", # text-align:right
+    ] },
     { directive = "frame-src", domains = ["player.vimeo.com", "https://www.youtube-nocookie.com"] },
 ]
 

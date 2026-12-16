@@ -28,11 +28,34 @@ OVERRIDES=(
     'partials/header.html'
     's|<link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" type="{% if config.extra.favicon is ending_with(pat=".svg") %}image/svg+xml{% else %}image/png{% endif %}" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|'
-    # Tag pages list their posts as an archive (by year, titles only), like
-    # the blog archive, instead of with summaries. Keeps tabi's header and feed
-    # icon. See templates/components/tag_archive.html.
+    # 1. Tag pages list their posts as an archive (by year, titles only), like
+    #    the blog archive, instead of with summaries. Keeps tabi's header and
+    #    feed icon. See templates/components/tag_archive.html.
+    # 2. Until tabi merges welpo/tabi#741 (remove these two edits then): the
+    #    page's content is in a <main>, like archive.html and tags/list.html
+    #    below.
     'tags/single.html'
-    's|{{< list_posts posts={term.pages} max={max} />}}|{{< tag_archive term={term} />}}|'
+    's|{{< list_posts posts={term.pages} max={max} />}}|{{< tag_archive term={term} />}}|
+s|^{% block main_content %}$|{% block main_content %}<main>|
+s|^{% endblock main_content %}$|</main>{% endblock main_content %}|'
+    # Until tabi merges welpo/tabi#741 (remove these two then): the blog
+    # archive has no <main>, so screen reader users can't jump to its content.
+    'archive.html'
+    's|^{% block main_content %}$|{% block main_content %}<main>|
+s|^{% endblock main_content %}$|</main>{% endblock main_content %}|'
+    # 1. Until tabi merges welpo/tabi#741 (remove these two edits then): the
+    #    tag list is in a <main>, like archive.html above.
+    # 2. No space inside the tag links, so their underline (sass/custom.scss)
+    #    stops at the tag's name.
+    'tags/list.html'
+    's|^{% block main_content %}$|{% block main_content %}<main>|
+s|^{% endblock main_content %}$|</main>{% endblock main_content %}|
+s|{{ term.name }} </a>|{{- term.name -}}</a>|'
+    # Until tabi merges welpo/tabi#740 (remove this then): a post's
+    # microformats URL is a <data> element instead of an empty link, which
+    # screen readers announce as a link without a name.
+    'page.html'
+    's|<a class="u-url u-uid" href="{{ page.permalink \| safe }}"></a>|<data class="u-url u-uid" value="{{ page.permalink \| safe }}"></data>|'
     # Until tabi merges welpo/tabi#735 and #736 (remove these three then):
     # 1. <small> only allows inline content, so it moves from around the
     #    footer menu and credits into each menu item and the copyright

@@ -5,6 +5,7 @@
 {% extends "base.html" %}
 
 {% block main_content %}
+<main>
 
 {%- set term = get_taxonomy_term(kind="tags", term=page.extra.archive_tag, lang=lang) -%}
 {%- set tags = get_taxonomy(kind="tags", lang=lang) -%}
@@ -20,12 +21,11 @@
 
 {%- if page.content %}
 <div id="page-content">
-    <main>
-        {{ page.content | safe }}
-    </main>
+    {{ page.content | safe }}
 </div>
 {%- endif %}
 
 {{< tag_archive term={term} />}}
 
+</main>
 {% endblock main_content %}

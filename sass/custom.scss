@@ -1,5 +1,22 @@
 // Site-specific additions to tabi, loaded through `stylesheets` in config.toml.
 
+// Links in running text (posts, pages and the tag list) are underlined: the
+// orange next to white text is 2.72:1, and WCAG wants 3:1 when colour is the
+// only difference. Menus, headings and lists of posts keep tabi's plain links.
+.e-content a:not(.header-anchor),
+#page-content a,
+#tag-cloud a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+}
+
+// Linked inline code: orange on tabi's code grey (--bg-1) is 4.06:1, under the
+// 4.5:1 text needs; on its darker grey (--bg-0) it's 4.92:1.
+a code {
+    background-color: var(--bg-0);
+}
+
 // Videos from the youtube/vimeo components sit in a .full-width wrapper, like
 // tabi's full_width_image. tabi's default iframe style indents them by 15% on
 // both sides and caps them at 70% wide; inside the wrapper, use all of it.
@@ -218,7 +235,7 @@
     font-size: 0.9rem;
 }
 
-// Until tabi merges welpo/tabi#735 and #737; remove these then.
+// Until tabi merges welpo/tabi#735; remove this then.
 
 // The footer overrides (scripts/template-overrides.sh) put <small> inside the
 // menu items and the copyright paragraph instead of around them. As blocks,
@@ -227,28 +244,5 @@ footer {
     p > small,
     li > small {
         display: block;
-    }
-}
-
-// Zola aligns Markdown table columns (`:--`, `:-:`, `--:`) with a style
-// attribute, which the CSP's style-src blocks. Apply it from here instead.
-// The minified HTML drops the space after the colon.
-table {
-    th,
-    td {
-        &[style*="text-align: left"],
-        &[style*="text-align:left"] {
-            text-align: left;
-        }
-
-        &[style*="text-align: center"],
-        &[style*="text-align:center"] {
-            text-align: center;
-        }
-
-        &[style*="text-align: right"],
-        &[style*="text-align:right"] {
-            text-align: right;
-        }
     }
 }
