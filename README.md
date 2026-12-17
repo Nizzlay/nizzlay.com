@@ -49,7 +49,8 @@ Start blogging in minutes with [Zola](https://www.getzola.org/) and [tabi](https
 1. [Install Zola](https://www.getzola.org/documentation/getting-started/installation/)
 2. Clone your repository
 3. Run `git submodule update --init --recursive`
-4. Run `zola serve --extra-watch-path data`. Without `--extra-watch-path`, it doesn't notice changes to `data/videos.toml` (the video thumbnails, see `scripts/video-thumbnails.sh`) until you restart it.
+4. Run `zola serve --extra-watch-path data`. Without `--extra-watch-path`, it doesn't notice changes to `data/` (the video thumbnails, see `scripts/video-thumbnails.sh`, and the stats below) until you restart it.
+   - The stats page's commits and most popular pages are in `data/*.csv`, which the pre-commit hook updates on every commit with `tools/stats-data` (built with Rust: `brew install rust`). It reads the GoatCounter API key from `GOATCOUNTER_API_KEY` or the Keychain (`security add-generic-password -U -a nizzlay.com -s goatcounter-api-key -w`, which asks for the key). A missing or wrong key stops the commit; offline, the commit goes through with the most popular pages from last time. To update them without committing, run `cargo run --release --manifest-path tools/stats-data/Cargo.toml`.
 5. Visit http://127.0.0.1:1111. You should see [this](https://tabi-start.pages.dev/).
 
 ## Deployment

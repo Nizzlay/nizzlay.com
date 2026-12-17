@@ -3,6 +3,9 @@ public/
 docs/
 resources/
 
+# Rust build output
+tools/stats-data/target/
+
 # OS Files
 ## Windows
 Thumbs.db

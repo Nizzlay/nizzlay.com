@@ -11,6 +11,8 @@
 # 4. Download the thumbnails of YouTube and Vimeo videos in committed posts
 #    (see scripts/video-thumbnails.sh), and commit them with the post, along
 #    with data/videos.toml, which lists them.
+# 5. Count the commits and get the most popular pages from GoatCounter for the
+#    stats page (see tools/stats-data), and commit them as data/*.csv.
 #
 # Adapted from https://osc.garden/blog/zola-date-git-hook/ with these changes:
 #   - images go through ImageOptim's pngquant/oxipng/jpegoptim instead of
@@ -293,6 +295,25 @@ while IFS= read -r post; do
         echo "pre-commit: switched images in $post to the image component"
     fi
 done <<< "$(git ls-files -- 'content/*.md')"
+
+# --- Stats data ---------------------------------------------------------------
+
+# The stats page's commits and most popular pages (see tools/stats-data),
+# counting this commit too, as data/*.csv, committed with it. After the steps
+# above, which stage more files; the dates below only change staged posts.
+# The GoatCounter API key comes from GOATCOUNTER_API_KEY, or else the Keychain:
+#   security add-generic-password -U -a nizzlay.com -s goatcounter-api-key -w
+# (which asks for the key). A missing or wrong key stops the commit, so it
+# doesn't go unnoticed. Offline, the most popular pages stay as they were, with
+# a warning, so committing still works offline.
+command -v cargo > /dev/null \
+    || error_exit "the stats data is counted with Rust, which isn't installed (brew install rust)"
+cargo run --quiet --release --manifest-path tools/stats-data/Cargo.toml -- --pending \
+    || error_exit "couldn't update the stats data (see above)"
+for file in data/commits.csv data/popular.csv data/stats.csv; do
+    [ -e "$file" ] || continue
+    git add -- "$file" || error_exit "failed to stage $file"
+done
 
 # --- Post dates ---------------------------------------------------------------
 

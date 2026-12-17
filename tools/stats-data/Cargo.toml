@@ -1,0 +1,11 @@
+[package]
+name = "stats-data"
+version = "0.1.0"
+# 2021 rather than 2024, so the older Rust from rustup (1.82, in ~/.cargo/bin)
+# can build it too, should a git app find that one first.
+edition = "2021"
+description = "Writes the stats page's commits and most popular pages to data/*.csv"
+publish = false
+
+[dependencies]
+serde_json = "1"
