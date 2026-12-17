@@ -177,7 +177,11 @@ a code {
         fill: var(--primary-color);
     }
 
-    rect.bar:hover {
+    .bar-stack {
+        fill: var(--meta-color);
+    }
+
+    rect:is(.bar, .bar-stack):hover {
         opacity: 0.75;
     }
 
@@ -214,6 +218,12 @@ a code {
         height: 0.8em;
     }
 
+    .stats-legend-stack::before {
+        background-color: var(--meta-color);
+        width: 0.8em;
+        height: 0.8em;
+    }
+
     .stats-legend-line::before {
         vertical-align: middle;
         background-color: var(--text-color);
@@ -231,6 +241,12 @@ a code {
 }
 
 .stats-tag-count {
+    color: var(--meta-color);
+    font-size: 0.9rem;
+}
+
+// Notes on where numbers come from, and when they're from.
+.stats-aside {
     color: var(--meta-color);
     font-size: 0.9rem;
 }

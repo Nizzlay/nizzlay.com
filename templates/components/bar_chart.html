@@ -1,19 +1,20 @@
-{#- A bar chart as inline SVG, drawn at build time, with an optional line on
-    the same axis. Used in templates (stats.html), not in content.
+{#- A bar chart as inline SVG, drawn at build time, with optional bars stacked
+    on top and an optional line on the same axis. Used in templates
+    (stats.html), not in content.
 
-    `bar_unit` and `line_unit` are singular ("post"); an "s" is added for any
-    other number than 1. `bars` are divided by `bar_scale` before they're
-    drawn, so words (in 1,000s) can share an axis with posts; tooltips show
-    the unscaled value. `labels` are shown every `label_every` slots, counting
-    back from the last one, so the most recent slot always has its label.
-    `titles` are the full names for the tooltips and the screen reader
-    summary, when `labels` are short ("September" for "Sep"); without them,
-    the labels are used.
+    `bar_unit`, `stack_unit` and `line_unit` are singular ("post"); an "s" is
+    added for any other number than 1. `bars` (and `stack`) are divided by
+    `bar_scale` before they're drawn, so words (in 1,000s) can share an axis
+    with posts; tooltips show the unscaled value. `labels` are shown every
+    `label_every` slots, counting back from the last one, so the most recent
+    slot always has its label. `titles` are the full names for the tooltips
+    and the screen reader summary, when `labels` are short ("September" for
+    "Sep"); without them, the labels are used.
 
     Sizes are SVG attributes and colours come from custom.scss: the CSP
-    doesn't allow inline styles. Each bar and point has a <title>, which
-    browsers show as a tooltip. -#}
-{% component bar_chart(id: string, label: string, labels: array, bars: array, bar_unit: string, bar_scale = 1, bar_legend = "", line = [], line_unit = "", line_legend = "", label_every = 1, titles = []) %}
+    doesn't allow inline styles. Each bar, stacked bar and point has a
+    <title>, which browsers show as a tooltip. -#}
+{% component bar_chart(id: string, label: string, labels: array, bars: array, bar_unit: string, bar_scale = 1, bar_legend = "", stack = [], stack_unit = "", stack_legend = "", line = [], line_unit = "", line_legend = "", label_every = 1, titles = []) %}
 
 {%- set n = labels | length -%}
 {%- set_global names = labels -%}
@@ -22,7 +23,8 @@
 {#- Layout, in SVG units. -#}
 {%- set width = 480 -%}
 {%- set left = 26 -%}
-{%- set right = 12 -%}
+{#- Room for half of the last label ("Dec ’26") at a phone's bigger font. -#}
+{%- set right = 24 -%}
 {%- set top = 8 -%}
 {%- set plot_height = 160 -%}
 {%- set height = top + plot_height + 20 -%}
@@ -34,7 +36,9 @@
     four steps. -#}
 {%- set_global highest = 0 -%}
 {%- for value in bars -%}
-    {%- if value / bar_scale > highest %}{% set_global highest = value / bar_scale %}{% endif -%}
+    {%- set total = value -%}
+    {%- if stack %}{% set total = total + stack[loop.index0] %}{% endif -%}
+    {%- if total / bar_scale > highest %}{% set_global highest = total / bar_scale %}{% endif -%}
 {%- endfor -%}
 {%- for value in line -%}
     {%- if value > highest %}{% set_global highest = value %}{% endif -%}
@@ -52,6 +56,10 @@
 {%- for value in bars -%}
     {%- set entry = names[loop.index0] ~ ": " ~ value | num_format ~ " " ~ bar_unit -%}
     {%- if value != 1 %}{% set entry = entry ~ "s" %}{% endif -%}
+    {%- if stack -%}
+        {%- set entry = entry ~ ", " ~ stack[loop.index0] | num_format ~ " " ~ stack_unit -%}
+        {%- if stack[loop.index0] != 1 %}{% set entry = entry ~ "s" %}{% endif -%}
+    {%- endif -%}
     {%- if line -%}
         {%- set entry = entry ~ ", " ~ line[loop.index0] ~ " " ~ line_unit -%}
         {%- if line[loop.index0] != 1 %}{% set entry = entry ~ "s" %}{% endif -%}
@@ -60,10 +68,15 @@
 {%- endfor %}
 <figure class="stats-chart" id="{{ id }}">
 {#- The legend is HTML, so its text doesn't scale with the chart. #}
-{%- if line %}
+{%- if stack or line %}
 <ul class="stats-legend" aria-hidden="true">
     <li class="stats-legend-bars">{{ bar_legend }}</li>
+    {%- if stack %}
+    <li class="stats-legend-stack">{{ stack_legend }}</li>
+    {%- endif %}
+    {%- if line %}
     <li class="stats-legend-line">{{ line_legend }}</li>
+    {%- endif %}
 </ul>
 {%- endif %}
 <svg viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ label }}. {{ summary | join(sep='; ') }}." xmlns="http://www.w3.org/2000/svg">
@@ -75,6 +88,11 @@
     {%- for value in bars %}
     {%- set bar_height = value / bar_scale / axis_max * plot_height %}
     <rect class="bar" x="{{ (left + slot * loop.index0 + slot * 0.15) | round(precision=1) }}" y="{{ (bottom - bar_height) | round(precision=1) }}" width="{{ (slot * 0.7) | round(precision=1) }}" height="{{ bar_height | round(precision=1) }}"><title>{{ names[loop.index0] }}: {{ value | num_format }} {{ bar_unit }}{% if value != 1 %}s{% endif %}</title></rect>
+    {%- if stack and stack[loop.index0] %}
+    {%- set stacked = stack[loop.index0] %}
+    {%- set stack_height = stacked / bar_scale / axis_max * plot_height %}
+    <rect class="bar-stack" x="{{ (left + slot * loop.index0 + slot * 0.15) | round(precision=1) }}" y="{{ (bottom - bar_height - stack_height) | round(precision=1) }}" width="{{ (slot * 0.7) | round(precision=1) }}" height="{{ stack_height | round(precision=1) }}"><title>{{ names[loop.index0] }}: {{ stacked | num_format }} {{ stack_unit }}{% if stacked != 1 %}s{% endif %}</title></rect>
+    {%- endif %}
     {%- endfor %}
     {%- if line %}
     {%- set_global points = [] %}

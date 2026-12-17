@@ -1,7 +1,13 @@
 {#- Statistics about the blog, all computed at build time: totals, charts of
-    when posts were published, averages, extremes and tags. The page's own
-    content is shown as an introduction. Like tag-archive.html, this has to be
-    a template: taxonomies aren't available while a page's Markdown renders. -#}
+    when posts were published, averages, reading time, extremes, the most
+    popular pages, tags and commits. The page's own content is shown as an
+    introduction. Like tag-archive.html, this has to be a template:
+    taxonomies aren't available while a page's Markdown renders.
+
+    The commits and most popular pages come from data/commits.csv,
+    data/popular.csv and data/stats.csv, which tools/stats-data writes and
+    the pre-commit hook commits; without them, those sections are left
+    out. -#}
 {% extends "base.html" %}
 
 {% block main_content %}
@@ -15,7 +21,10 @@
 
 {#- Totals, and when each post was published. The rest is counted in each
     post's HTML. Footnote references and their back-links aren't links to
-    count, and neither is the footnotes' own list. -#}
+    count, and neither is the footnotes' own list. A video is a link with
+    its thumbnail and a play button until it's clicked (see
+    components/video.html), so it's counted by its play button, and that
+    link and thumbnail aren't counted as a link and an image. -#}
 {%- set_global words = 0 -%}
 {%- set_global reading_minutes = 0 -%}
 {%- set_global title_words = 0 -%}
@@ -40,10 +49,12 @@
     {%- set_global title_words = title_words + (post.title | split(pat=" ") | length) -%}
     {%- if post.extra.lang | default(value=lang) == "nl" %}{% set_global dutch = dutch + 1 %}{% endif -%}
     {%- set footnote_links = (html | split(pat="#fn-") | length) + (html | split(pat="#fr-") | length) - 2 -%}
-    {%- set_global links = links + (html | split(pat="<a ") | length) - 1 - footnote_links -%}
+    {%- set post_videos = (html | split(pat='class="video-play"') | length) - 1 -%}
+    {%- set thumbnails = (html | split(pat='<img src="' ~ get_url(path="video/")) | length) - 1 -%}
+    {%- set_global links = links + (html | split(pat="<a ") | length) - 1 - footnote_links - post_videos -%}
     {%- set_global external_links = external_links + (html | split(pat='class="external"') | length) - 1 -%}
-    {%- set_global images = images + (html | split(pat="<img ") | length) - 1 -%}
-    {%- set_global videos = videos + (html | split(pat="<iframe") | length) - 1 -%}
+    {%- set_global images = images + (html | split(pat="<img ") | length) - 1 - thumbnails -%}
+    {%- set_global videos = videos + post_videos -%}
     {%- set_global code_blocks = code_blocks + (html | split(pat="<pre") | length) - 1 -%}
     {%- set_global lists = lists + (html | split(pat="<ul") | length) + (html | split(pat="<ol") | length) - 2 - ((html | split(pat="footnotes-list") | length) - 1) -%}
     {%- set_global tables = tables + (html | split(pat="<table") | length) - 1 -%}
@@ -79,6 +90,18 @@
     {%- set_global year_words = [...year_words, count_words] -%}
 {%- endfor -%}
 {%- set year_count = years | length -%}
+
+{#- The totals at the end of each year. -#}
+{%- set_global total_posts = [] -%}
+{%- set_global total_words = [] -%}
+{%- set_global running_posts = 0 -%}
+{%- set_global running_words = 0 -%}
+{%- for count in year_posts -%}
+    {%- set_global running_posts = running_posts + count -%}
+    {%- set_global running_words = running_words + year_words[loop.index0] -%}
+    {%- set_global total_posts = [...total_posts, running_posts] -%}
+    {%- set_global total_words = [...total_words, running_words] -%}
+{%- endfor -%}
 
 {#- Short names label the charts; full names go in the tooltips. -#}
 {%- set month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] -%}
@@ -122,6 +145,62 @@
 {%- endfor -%}
 {%- set tag_counts = tag_counts | sort(attribute="name") | reverse | sort(attribute="count") | reverse -%}
 
+{#- When the commits and most popular pages are from (name,value rows). -#}
+{%- set stats_data = load_data(path="data/stats.csv", required=false) -%}
+{%- set_global generated = "" -%}
+{%- set_global popular_fetched = "" -%}
+{%- if stats_data -%}
+    {%- for row in stats_data.records -%}
+        {%- if row[0] == "generated" %}{% set_global generated = row[1] %}{% endif -%}
+        {%- if row[0] == "popular_fetched" %}{% set_global popular_fetched = row[1] %}{% endif -%}
+    {%- endfor -%}
+{%- endif -%}
+
+{#- The most visited post, all time and per year: the first path in
+    GoatCounter's list that's a post, which leaves out pages like the home
+    page, About and Uses, the archive and tag pages. The rows
+    (period,path,visitors) are grouped by period ("all", then years), most
+    visitors first. -#}
+{%- set popular = load_data(path="data/popular.csv", required=false) -%}
+{%- set_global popular_pages = [] -%}
+{%- if popular -%}
+    {%- set_global period = "" -%}
+    {%- set_global found = false -%}
+    {%- for row in popular.records -%}
+        {%- if row[0] != period %}{% set_global period = row[0] %}{% set_global found = false %}{% endif -%}
+        {%- for candidate in posts -%}
+            {%- if not found and candidate.path == row[1] -%}
+                {%- set_global found = true -%}
+                {%- set_global name = row[0] -%}
+                {%- if row[0] == "all" %}{% set_global name = "All time" %}{% endif -%}
+                {%- set_global popular_pages = [...popular_pages, {"name": name, "page": candidate, "visitors": row[2] | int}] -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endfor -%}
+{%- endif -%}
+
+{#- Commits per month (month,content,website,automatic rows). -#}
+{%- set commits = load_data(path="data/commits.csv", required=false) -%}
+{%- if commits -%}
+    {%- set_global commit_labels = [] -%}
+    {%- set_global commit_titles = [] -%}
+    {%- set_global content_commits = [] -%}
+    {%- set_global website_commits = [] -%}
+    {%- set_global content_total = 0 -%}
+    {%- set_global website_total = 0 -%}
+    {%- set_global automatic_total = 0 -%}
+    {%- for row in commits.records -%}
+        {%- set day = row[0] ~ "-01" -%}
+        {%- set_global commit_labels = [...commit_labels, day | date(format="%b ’%y")] -%}
+        {%- set_global commit_titles = [...commit_titles, day | date(format="%B %Y")] -%}
+        {%- set_global content_commits = [...content_commits, row[1] | int] -%}
+        {%- set_global website_commits = [...website_commits, row[2] | int] -%}
+        {%- set_global content_total = content_total + row[1] | int -%}
+        {%- set_global website_total = website_total + row[2] | int -%}
+        {%- set_global automatic_total = automatic_total + row[3] | int -%}
+    {%- endfor -%}
+{%- endif -%}
+
 {{< page_header title={page.title} />}}
 
 <div id="page-content">
@@ -143,6 +222,9 @@
         <h2>Posts &amp; words per year</h2>
         {{< bar_chart id="per-year" label="Posts and words per year" labels={years} bars={year_words} bar_unit="word" bar_scale={1000} bar_legend="Words (1,000s)" line={year_posts} line_unit="post" line_legend="Posts" label_every={2} />}}
 
+        <h2>Total posts &amp; words over time</h2>
+        {{< bar_chart id="totals" label="Total posts and words at the end of each year" labels={years} bars={total_words} bar_unit="word" bar_scale={1000} bar_legend="Words (1,000s)" line={total_posts} line_unit="post" line_legend="Posts" label_every={2} />}}
+
         <h2>Posts per month</h2>
         {{< bar_chart id="per-month" label="Posts per month" labels={month_names} titles={month_titles} bars={month_posts} bar_unit="post" />}}
 
@@ -152,21 +234,39 @@
         <h2>Posts per weekday</h2>
         {{< bar_chart id="per-weekday" label="Posts per weekday" labels={weekday_names} titles={weekday_titles} bars={weekday_posts} bar_unit="post" />}}
 
+        {#- Averages are rounded, so they get a ~, which screen readers read as
+            "about" rather than "tilde". #}
+        {%- set about = '<span aria-hidden="true">~</span><span class="visually-hidden">about </span>' %}
+
         <h2>Averages</h2>
         <dl class="stats-list">
-            <div><dt>Posts per year</dt><dd>{{ (post_count / year_count) | round(precision=1) }}</dd></div>
-            <div><dt>Words per post</dt><dd>{{ (words / post_count) | round | int | num_format }}</dd></div>
-            <div><dt>Links per post</dt><dd>{{ (links / post_count) | round(precision=1) }}</dd></div>
-            <div><dt>Words per title</dt><dd>{{ (title_words / post_count) | round(precision=1) }}</dd></div>
-            <div><dt>Total reading time</dt><dd>{{ (reading_minutes / 60) | round(precision=1) }} hours</dd></div>
+            <div><dt>Posts per year</dt><dd>{{ about | safe }}{{ (post_count / year_count) | round(precision=1) }}</dd></div>
+            <div><dt>Words per post</dt><dd>{{ about | safe }}{{ (words / post_count) | round | int | num_format }}</dd></div>
+            <div><dt>Links per post</dt><dd>{{ about | safe }}{{ (links / post_count) | round(precision=1) }}</dd></div>
+            <div><dt>Words per title</dt><dd>{{ about | safe }}{{ (title_words / post_count) | round(precision=1) }}</dd></div>
+        </dl>
+
+        <h2>Reading time</h2>
+        <dl class="stats-numbers">
+            <div><dt>Hours in total</dt><dd>{{ (reading_minutes / 60) | round(precision=1) }}</dd></div>
+            <div><dt>Minutes per post</dt><dd>{{ about | safe }}{{ (reading_minutes / post_count) | round(precision=1) }}</dd></div>
         </dl>
 
         <h2>Extremes</h2>
         <dl class="stats-list">
-            <div><dt>First post</dt><dd><a href="{{ first_post.permalink }}">{{ first_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ first_post.year }})</span></dd></div>
             <div><dt>Longest post</dt><dd><a href="{{ longest_post.permalink }}">{{ longest_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ longest_post.word_count | num_format }} words)</span></dd></div>
             <div><dt>Shortest post</dt><dd><a href="{{ shortest_post.permalink }}">{{ shortest_post.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ shortest_post.word_count | num_format }} words)</span></dd></div>
         </dl>
+
+        {%- if popular_pages %}
+
+        <h2>Most popular posts</h2>
+        <dl class="stats-list">
+            {%- for popular_page in popular_pages %}
+            <div><dt>{{ popular_page.name }}</dt><dd><a href="{{ popular_page.page.permalink }}">{{ popular_page.page.title | markdown(inline=true) | safe }}</a> <span class="stats-note">({{ popular_page.visitors | num_format }} visitor{% if popular_page.visitors != 1 %}s{% endif %})</span></dd></div>
+            {%- endfor %}
+        </dl>
+        {%- endif %}
 
         <h2>Totals</h2>
         <dl class="stats-list">
@@ -190,6 +290,26 @@
             <li class="stats-tag"><a href="{{ tag.permalink }}">{{ tag.name }}</a> <span class="stats-tag-count">{{ tag.count }}</span></li>
             {%- endfor %}
         </ul>
+
+        {%- if commits %}
+
+        <h2>Commits</h2>
+        <dl class="stats-numbers">
+            <div><dt>Commits</dt><dd>{{ (content_total + website_total) | num_format }}</dd></div>
+            <div><dt>Updating content</dt><dd>{{ content_total | num_format }}</dd></div>
+            <div><dt>Tinkering</dt><dd>{{ website_total | num_format }}</dd></div>
+        </dl>
+        {{< bar_chart id="commits" label="Commits per month" labels={commit_labels} titles={commit_titles} bars={content_commits} bar_unit="content commit" bar_legend="Updating content" stack={website_commits} stack_unit="website commit" stack_legend="Tinkering with the website" label_every={6} />}}
+        <p class="stats-aside">A commit counts as updating content when it only changes posts or pages, and their images. Tinkering with the website is most of the other stuff.</p>
+        <p class="stats-aside">Not counted: merges, and dependency updates such as the {{ automatic_total | num_format }} automatic updates of the theme.</p>
+        {%- endif %}
+
+        {#- The date the commits and most popular pages were last counted (when
+            the pre-commit hook ran), or else today. Only the publish workflow
+            knows which commit it's building. #}
+        {%- set commit = get_env(name="GITHUB_SHA", default="") %}
+        <p class="stats-aside">Numbers from {% if generated %}{{ generated | date(format="%-d %B %Y") }}{% else %}{{ now() | date(format="%-d %B %Y") }}{% endif %}
+            {%- if commit and config.extra.remote_repository_url %}, commit <a href="{{ config.extra.remote_repository_url }}/commit/{{ commit }}"><code>{{ commit | truncate(length=7, end="") }}</code></a>{% endif %}.</p>
     </main>
 </div>
 
