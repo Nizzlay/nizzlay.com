@@ -25,9 +25,12 @@ OVERRIDES=(
     #    the same file.
     # 2. tabi loads the code highlighting stylesheet on every page; only load it
     #    on pages that have a highlighted code block.
+    # 3. Until tabi merges welpo/tabi#744 (remove this edit then): the home
+    #    page's og:type is website, not article.
     'partials/header.html'
     's|<link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" type="{% if config.extra.favicon is ending_with(pat=".svg") %}image/svg+xml{% else %}image/png{% endif %}" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
-s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|'
+s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
+s|<meta property="og:type" content="article" />|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|'
     # 1. Tag pages list their posts as an archive (by year, titles only), like
     #    the blog archive, instead of with summaries. Keeps tabi's header and
     #    feed icon. See templates/components/tag_archive.html.
