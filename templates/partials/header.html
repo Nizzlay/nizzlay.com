@@ -118,7 +118,7 @@
     {%- if config.languages | length > 0 and current_url %}
         {%- include "partials/multilingual_tags.html" -%}
     {%- else -%}
-        <meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" />}}" />
+        {%- set page_lang = page?.extra?.lang | default(value=lang) -%}{%- set locale_strings = language_strings -%}{%- if page_lang != lang -%}{%- set locale_strings = load_data(path="i18n/" ~ page_lang ~ ".toml", required=false) or load_data(path="themes/tabi/i18n/" ~ page_lang ~ ".toml", required=false) or {} -%}{%- endif -%}<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" language_strings={locale_strings} />}}" />
     {%- endif %}
 
     {# Set canonical URL #}

@@ -28,15 +28,20 @@ s|^{%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}$|&
     #    the same file.
     # 2. tabi loads the code highlighting stylesheet on every page; only load it
     #    on pages that have a highlighted code block.
-    # 3. Until tabi merges welpo/tabi#744 (remove this edit then): the home
+    # 3. Until tabi merges welpo/tabi#726 (remove this edit then, with
+    #    base.html's first edit and atom.xml's): og:locale follows a post's
+    #    `[extra] lang` too, like <html lang>, so a Dutch post's is nl_NL, not
+    #    en_GB.
+    # 4. Until tabi merges welpo/tabi#744 (remove this edit then): the home
     #    page's og:type is website, not article.
-    # 4. Until tabi merges welpo/tabi#747 (remove this edit then, with the
+    # 5. Until tabi merges welpo/tabi#747 (remove this edit then, with the
     #    sitemap.xml ones): pages and sections with `[extra] noindex = true`,
     #    and the taxonomy pages in config.toml's noindex_page_types, get the
     #    noindex robots tag.
     'partials/header.html'
     's|<link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" type="{% if config.extra.favicon is ending_with(pat=".svg") %}image/svg+xml{% else %}image/png{% endif %}" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
+s|<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" />}}" />|{%- set page_lang = page?.extra?.lang \| default(value=lang) -%}{%- set locale_strings = language_strings -%}{%- if page_lang != lang -%}{%- set locale_strings = load_data(path="i18n/" ~ page_lang ~ ".toml", required=false) or load_data(path="themes/tabi/i18n/" ~ page_lang ~ ".toml", required=false) or {} -%}{%- endif -%}<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" language_strings={locale_strings} />}}" />|
 s|<meta property="og:type" content="article" />|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|
 s|^    {% if is_404 %}$|    {%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}|'
     # Until tabi merges welpo/tabi#747 (remove these three then): the sitemap
