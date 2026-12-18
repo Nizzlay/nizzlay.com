@@ -79,7 +79,8 @@ s|{{ term.name }} </a>|{{- term.name -}}</a>|'
     # screen readers announce as a link without a name.
     'page.html'
     's|<a class="u-url u-uid" href="{{ page.permalink \| safe }}"></a>|<data class="u-url u-uid" value="{{ page.permalink \| safe }}"></data>|'
-    # Until tabi merges welpo/tabi#735 and #736 (remove these three then):
+    # Until tabi merges welpo/tabi#735 and #736 (remove these two then, and
+    # page_header.html's first edit):
     # 1. <small> only allows inline content, so it moves from around the
     #    footer menu and credits into each menu item and the copyright
     #    paragraph, which loses its nested <p>. The footer styles in
@@ -96,8 +97,19 @@ s|<img loading="lazy" alt=|<img loading="lazy" decoding="async" alt=|'
     'partials/copyright.html'
     's#<p>{{ copyright #<p><small>{{ copyright #
 s#| markdown | safe }}</p>#| markdown(inline=true) | safe }}</small></p>#'
+    # 1. Until tabi merges welpo/tabi#736: the feed icon, as above.
+    # 2. to 4., and main_page_posts_list.html below: until tabi merges
+    #    welpo/tabi#743 (remove these then). The home page has one <h1>, the
+    #    banner's title: page_header gets a heading_level, and "Latest posts"
+    #    below the banner is an <h2>. It looks the same, as .section-title
+    #    sets its size, weight and margins.
     'components/page_header.html'
-    's|<img loading="lazy" alt="feed"|<img loading="lazy" decoding="async" alt="feed"|'
+    's|<img loading="lazy" alt="feed"|<img loading="lazy" decoding="async" alt="feed"|
+s|show_feed_icon = false) %}|show_feed_icon = false, heading_level = 1) %}|
+s|<h1 class="title-container section-title bottom-divider">|<h{{ heading_level }} class="title-container section-title bottom-divider">|
+s|</h1>|</h{{ heading_level }}>|'
+    'partials/main_page_posts_list.html'
+    's|{{< page_header title={section.title} />}}|{%- set heading_level = 1 -%}{%- if section?.extra?.header -%}{%- set heading_level = 2 -%}{%- endif -%}{{< page_header title={section.title} heading_level={heading_level} />}}|'
 )
 
 mode="${1:-check}"
