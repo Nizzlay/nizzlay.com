@@ -16,8 +16,11 @@ cd "$(dirname "$0")/.."
 # The first two use a post's `[extra] lang` (e.g. "nl" for Dutch posts) for its
 # language metadata, while the rest of the site stays in the default language.
 OVERRIDES=(
+    # base.html's second edit: until tabi merges welpo/tabi#746 (remove it
+    # then), the 404 page gets tabi's noindex tag, as nothing set is_404.
     'base.html'
-    's|<html lang="{{ lang }}"|<html lang="{{ page?.extra?.lang \| default(value=lang) }}"|'
+    's|<html lang="{{ lang }}"|<html lang="{{ page?.extra?.lang \| default(value=lang) }}"|
+s|^{%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}$|&{%- set is_404 = not current_path is defined -%}|'
     'atom.xml'
     's|<entry xml:lang="{{ page.lang }}">|<entry xml:lang="{{ page.extra.lang \| default(value=page.lang) }}">|'
     # 1. tabi declares every favicon as a PNG; the site's is an SVG
@@ -27,10 +30,22 @@ OVERRIDES=(
     #    on pages that have a highlighted code block.
     # 3. Until tabi merges welpo/tabi#744 (remove this edit then): the home
     #    page's og:type is website, not article.
+    # 4. Until tabi merges welpo/tabi#747 (remove this edit then, with the
+    #    sitemap.xml ones): pages and sections with `[extra] noindex = true`,
+    #    and the taxonomy pages in config.toml's noindex_page_types, get the
+    #    noindex robots tag.
     'partials/header.html'
     's|<link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" type="{% if config.extra.favicon is ending_with(pat=".svg") %}image/svg+xml{% else %}image/png{% endif %}" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
-s|<meta property="og:type" content="article" />|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|'
+s|<meta property="og:type" content="article" />|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|
+s|^    {% if is_404 %}$|    {%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}|'
+    # Until tabi merges welpo/tabi#747 (remove these three then): the sitemap
+    # leaves out the pages partials/header.html marks noindex. Taxonomy pages
+    # and paginated pages have no `extra` in it, so they're found by permalink.
+    'sitemap.xml'
+    's|type="text/xsl"?>$|&{%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex_lists = [] -%}{%- set noindex_term_prefixes = [] -%}{%- set taxonomies_by_lang = [[config.default_language, config.taxonomies]] -%}{%- for code, language in config.languages -%}{%- set_global taxonomies_by_lang = [...taxonomies_by_lang, [code, language.taxonomies]] -%}{%- endfor -%}{%- for lang_taxonomies in taxonomies_by_lang -%}{%- for taxonomy in lang_taxonomies[1] -%}{%- set noindex_list = "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- set noindex_terms = "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- if noindex_list or noindex_terms -%}{%- set taxonomy_permalink = get_taxonomy(kind=taxonomy.name, lang=lang_taxonomies[0]) -%}{%- set taxonomy_permalink = taxonomy_permalink.permalink -%}{%- if noindex_list -%}{%- set_global noindex_lists = [...noindex_lists, taxonomy_permalink] -%}{%- endif -%}{%- if noindex_terms -%}{%- set_global noindex_term_prefixes = [...noindex_term_prefixes, taxonomy_permalink] -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- set noindex_sections = [] %}|
+s|^    {%- for sitemap_entry in entries %}$|&{%- set permalink = sitemap_entry.permalink -%}{%- set_global exclude = permalink in noindex_lists -%}{%- if sitemap_entry.extra?.noindex -%}{%- set_global exclude = true -%}{%- set_global noindex_sections = [...noindex_sections, permalink] -%}{%- elif sitemap_entry.extra is none -%}{%- for prefix in noindex_term_prefixes -%}{%- if permalink is starting_with(pat=prefix) and permalink != prefix -%}{%- set_global exclude = true -%}{%- endif -%}{%- endfor -%}{%- for prefix in noindex_sections -%}{%- if permalink is starting_with(pat=prefix) and permalink \| replace(from=prefix, to="") is matching(pat="^[^/]+/[0-9]+/$") -%}{%- set_global exclude = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- if not exclude %}|
+s|^    {%- endfor %}$|    {%- endif %}{%- endfor %}|'
     # 1. Tag pages list their posts as an archive (by year, titles only), like
     #    the blog archive, instead of with summaries. Keeps tabi's header and
     #    feed icon. See templates/components/tag_archive.html.
