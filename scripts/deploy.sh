@@ -9,10 +9,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Assets are either hash-busted by Zola (CSS/JS) or get a new filename when
-# replaced, so they can be cached for a year. Everything else (HTML, feeds,
-# robots.txt, the feed stylesheet…) keeps the same URL across deploys and
-# gets a week, matched by whatever the first pass did not claim.
+# replaced, so they can be cached for a year, and `immutable` tells Firefox
+# and Safari not to check them again when a page is reloaded. Everything else
+# (HTML, feeds, robots.txt, the feed stylesheet…) keeps the same URL across
+# deploys and gets a week, matched by whatever the first pass did not claim.
 ASSETS=(js css svg ttf woff woff2 pdf png jpg jpeg JPG JPEG gif ico webp avif)
+ASSET_CACHE='max-age=31536000, public, immutable'
+OTHER_CACHE='max-age=604800, public'
 include=() exclude=()
 for ext in "${ASSETS[@]}"; do
     include+=(--include "*.$ext")
@@ -27,10 +30,10 @@ sync() {
     local src="$1" dest="$2"; shift 2
     aws s3 sync "$src" "$dest" --delete --no-progress \
         --exclude '*' "${include[@]}" \
-        --cache-control 'max-age=31536000, public' "$@"
+        --cache-control "$ASSET_CACHE" "$@"
     aws s3 sync "$src" "$dest" --delete --no-progress \
         "${exclude[@]}" --exclude '*.DS_Store' \
-        --cache-control 'max-age=604800, public' "$@"
+        --cache-control "$OTHER_CACHE" "$@"
 }
 
 # Compressed copies first, so the function never points at a copy
@@ -44,9 +47,9 @@ for enc in br gz; do
     sync "public/_$enc/" "s3://$BUCKET/_$enc" --content-encoding "$encoding" "${skip[@]}"
 
     while IFS= read -r f; do
-        cache='max-age=604800, public'
+        cache="$OTHER_CACHE"
         for ext in "${ASSETS[@]}"; do
-            if [[ "$f" == *."$ext" ]]; then cache='max-age=31536000, public'; fi
+            if [[ "$f" == *."$ext" ]]; then cache="$ASSET_CACHE"; fi
         done
         aws s3 cp "public/_$enc/$f" "s3://$BUCKET/_$enc/$f" --no-progress --cache-control "$cache"
     done < "uncompressed-$enc"
