@@ -110,11 +110,21 @@ s|<h1 class="title-container section-title bottom-divider">|<h{{ heading_level }
 s|</h1>|</h{{ heading_level }}>|'
     'partials/main_page_posts_list.html'
     's|{{< page_header title={section.title} />}}|{%- set heading_level = 1 -%}{%- if section?.extra?.header -%}{%- set heading_level = 2 -%}{%- endif -%}{{< page_header title={section.title} heading_level={heading_level} />}}|'
-    # script-src allows the speculation rules (config.toml's
-    # extra.speculation_rules, which templates/tabi/extend_body.html puts on
-    # every page) by the hash of their text, so it can't go out of date.
+    # 1. script-src allows the speculation rules (config.toml's
+    #    extra.speculation_rules, which templates/tabi/extend_body.html puts on
+    #    every page) by the hash of their text, so it can't go out of date.
+    # 2. GoatCounter's script comes from this site (see analytics.html below),
+    #    so script-src doesn't allow gc.zgo.at. Its counting endpoint stays in
+    #    connect-src.
     'partials/content_security_policy.html'
-    's|{#- Initialise a base connect-src directive -#}|{%- if config.extra.speculation_rules -%}{%- set script_src = script_src ~ " '\''sha256-" ~ get_hash(literal=config.extra.speculation_rules, sha_type=256, base64=true) ~ "'\''" -%}{%- endif -%}&|'
+    's|{#- Initialise a base connect-src directive -#}|{%- if config.extra.speculation_rules -%}{%- set script_src = script_src ~ " '\''sha256-" ~ get_hash(literal=config.extra.speculation_rules, sha_type=256, base64=true) ~ "'\''" -%}{%- endif -%}&|
+/{%- set script_src = script_src ~ " gc\.zgo\.at" -%}/d'
+    # GoatCounter's script is a copy in static/js/count.js, so pages don't
+    # connect to gc.zgo.at for it; the page views still go to GoatCounter.
+    # .github/workflows/update-goatcounter.yml opens a pull request when
+    # GoatCounter changes it. Cache-busted, as scripts are cached for a year.
+    'partials/analytics.html'
+    's|src="https://gc.zgo.at/count.js"|src="{{ get_url(path="js/count.js", cachebust=true) }}"|'
 )
 
 mode="${1:-check}"

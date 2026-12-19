@@ -29,7 +29,6 @@ content="default-src 'self'
     {%- else -%}
         {%- if config.extra.analytics.service -%}
             {%- if config.extra.analytics.service == "goatcounter" -%}
-                {%- set script_src = script_src ~ " gc.zgo.at" -%}
                 {%- set connect_src = connect_src ~ " " ~ config.extra.analytics.id ~ ".goatcounter.com/count" -%}
             {%- elif config.extra.analytics.service == "umami" -%}
                 {%- set script_src = script_src ~ " cloud.umami.is" -%}
