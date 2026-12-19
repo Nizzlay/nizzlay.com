@@ -1,0 +1,12 @@
+{
+    "version": "1.0",
+    "context": { "eventType": "viewer-request" },
+    "viewer": { "ip": "198.51.100.11" },
+    "request": {
+        "method": "GET",
+        "uri": "/blog/",
+        "querystring": {},
+        "headers": { "accept-encoding": { "value": "gzip, deflate, br, zstd" } },
+        "cookies": {}
+    }
+}

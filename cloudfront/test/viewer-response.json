@@ -1,0 +1,18 @@
+{
+    "version": "1.0",
+    "context": { "eventType": "viewer-response" },
+    "viewer": { "ip": "198.51.100.11" },
+    "request": {
+        "method": "GET",
+        "uri": "/blog/",
+        "querystring": {},
+        "headers": { "accept-encoding": { "value": "gzip, deflate, br, zstd" } },
+        "cookies": {}
+    },
+    "response": {
+        "statusCode": 200,
+        "statusDescription": "OK",
+        "headers": { "vary": { "value": "Origin" } },
+        "cookies": {}
+    }
+}

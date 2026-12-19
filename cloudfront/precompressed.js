@@ -1,11 +1,16 @@
-// CloudFront Function (viewer request, runtime cloudfront-js-2.0) that serves
-// the brotli/gzip copies the publish workflow uploads to /_br/ and /_gz/
-// (same paths and names as the originals, with Content-Encoding set).
+// CloudFront Function (runtime cloudfront-js-2.0) that serves the brotli/gzip
+// copies the publish workflow uploads to /_br/ and /_gz/ (same paths and names
+// as the originals, with Content-Encoding set). It's attached to two events:
 //
-// The S3 website origin can't choose between encodings, so this rewrites the
-// URI based on the viewer's Accept-Encoding: brotli if accepted, else gzip,
-// else the original. The rewritten URI is also the cache key, so each
-// encoding is cached separately.
+// Viewer request: the S3 website origin can't choose between encodings, so
+// this rewrites the URI based on the viewer's Accept-Encoding: brotli if
+// accepted, else gzip, else the original. The rewritten URI is also the cache
+// key, so each encoding is cached separately.
+//
+// Viewer response: as the response for such a file depends on the viewer's
+// Accept-Encoding, it gets `Vary: Accept-Encoding`, which S3 can't send, so
+// other caches on the way don't hand one viewer's encoding to another.
+// (CloudFront skips this for responses with status 400 or higher.)
 //
 // Deployed by hand, see README.md ("Pre-compressed files").
 
@@ -31,19 +36,37 @@ function accepts(header, coding) {
     return false;
 }
 
+// The path of the file `uri` is served from if it has compressed copies, or
+// null. Directory URLs are served from their index.html, like the S3 website
+// endpoint does. URLs without a trailing slash or extension are left for S3
+// to redirect to the trailing-slash version.
+function compressible(uri) {
+    if (uri.slice(-1) === '/') uri += 'index.html';
+    var name = uri.slice(uri.lastIndexOf('/') + 1);
+    var dot = name.lastIndexOf('.');
+    if (dot < 1 || !COMPRESSIBLE[name.slice(dot + 1).toLowerCase()]) return null;
+    return uri;
+}
+
 function handler(event) {
+    if (event.context.eventType === 'viewer-response') {
+        var response = event.response;
+        if (compressible(event.request.uri) === null) return response;
+        var vary = response.headers['vary'];
+        if (!vary) {
+            response.headers['vary'] = { value: 'Accept-Encoding' };
+        } else if (!/(^|,)\s*accept-encoding\s*(,|$)/i.test(vary.value)) {
+            vary.value += ', Accept-Encoding';
+        }
+        return response;
+    }
+
     var request = event.request;
     var header = request.headers['accept-encoding'];
     if (!header) return request;
 
-    var uri = request.uri;
-    // Directory URLs are served from their index.html, like the S3 website
-    // endpoint does. URLs without a trailing slash or extension are left for
-    // S3 to redirect to the trailing-slash version.
-    if (uri.slice(-1) === '/') uri += 'index.html';
-    var name = uri.slice(uri.lastIndexOf('/') + 1);
-    var dot = name.lastIndexOf('.');
-    if (dot < 1 || !COMPRESSIBLE[name.slice(dot + 1).toLowerCase()]) return request;
+    var uri = compressible(request.uri);
+    if (uri === null) return request;
 
     if (accepts(header.value, 'br')) request.uri = '/_br' + uri;
     else if (accepts(header.value, 'gzip')) request.uri = '/_gz' + uri;

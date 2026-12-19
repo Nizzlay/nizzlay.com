@@ -78,8 +78,9 @@ text file to `_br/` and `_gz/` in the bucket, under the original paths and with
 tiny ones) gets a copy of the original there instead, without
 `Content-Encoding`. The CloudFront Function in
 [`cloudfront/precompressed.js`](cloudfront/precompressed.js) serves them,
-based on the viewer's `Accept-Encoding`. It's attached to the distribution's
-default behaviour as a viewer request function, and set up by hand:
+based on the viewer's `Accept-Encoding`, and adds `Vary: Accept-Encoding` to
+their responses. It's attached to the distribution's default behaviour as both
+the viewer request and the viewer response function, and set up by hand:
 
 ```bash
 aws cloudfront create-function --name precompressed \
@@ -88,10 +89,12 @@ aws cloudfront create-function --name precompressed \
 aws cloudfront publish-function --name precompressed --if-match <ETag>
 ```
 
-Then add it under *Function associations → Viewer request* in the default
-behaviour. After changing the function, run `update-function` and
-`publish-function` again. If the extension list changes, update
-`COMPRESSIBLE` in both the function and `.github/workflows/publish.yml`.
+Then add it under *Function associations → Viewer request* and *Viewer
+response* in the default behaviour. After changing the function, run
+`update-function`, then `test-function` with the events in `cloudfront/test/`
+(it prints the function's output), and `publish-function`. If the extension
+list changes, update `COMPRESSIBLE` in both the function and
+`.github/workflows/publish.yml`.
 
 Only attach the function once a deploy has uploaded `_br/` and `_gz/`;
 otherwise it points every page at files that don't exist yet.
