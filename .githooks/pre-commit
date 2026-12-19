@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 1. Compress committed PNG, JPEG, SVG and WebP images (lossy, quality 80),
-#    using the tools bundled with ImageOptim.app, plus cwebp for WebP. PNGs and
-#    JPEGs also get AVIF/WebP versions, kept only when smaller (see
-#    templates/components/image.html).
+#    using the tools bundled with ImageOptim.app, SVGO for SVG and cwebp for
+#    WebP. PNGs and JPEGs also get AVIF/WebP versions, kept only when smaller
+#    (see templates/components/image.html).
 # 2. Keep the `updated` field of committed posts in sync with their last
 #    modified date, so tabi's "Last updated" line stays accurate without
 #    editing it by hand.
@@ -72,6 +72,10 @@ cwebp_bin=$(command -v cwebp || echo /opt/homebrew/bin/cwebp)
 
 # AVIF versions are made with avifenc from libavif (`brew install libavif`).
 avifenc_bin=$(command -v avifenc || echo /opt/homebrew/bin/avifenc)
+
+# SVGs go through SVGO (`brew install svgo`), not ImageOptim's svgcleaner,
+# which is no longer maintained.
+svgo_bin=$(command -v svgo || echo /opt/homebrew/bin/svgo)
 
 # A WebP/AVIF version is only kept if it saves at least this many bytes over
 # the next file in line. Each version adds a <source> line (~110 bytes) to
@@ -187,6 +191,7 @@ while IFS= read -r file; do
 
     case "$file" in
         *.[Ww][Ee][Bb][Pp]) tool="$cwebp_bin" ;;
+        *.[Ss][Vv][Gg])     tool="$svgo_bin" ;;
         *)                  tool="$imageoptim_bin/pngquant" ;;
     esac
     if [ ! -x "$tool" ]; then
@@ -212,10 +217,16 @@ while IFS= read -r file; do
                 || error_exit "oxipng failed on $file"
             ;;
         *.[Ss][Vv][Gg])
-            # svgcleaner exits 0 even on errors, and writes nothing when the
-            # result would be bigger, so only a smaller output file is kept.
-            # Its output name must end in .svg.
-            "$imageoptim_bin/svgcleaner" --quiet "$file" "$file.tmp.svg" 2>/dev/null
+            # SVGO's default preset rounds numbers to 3 decimals and drops
+            # editor metadata, which is safe for any SVG; only a smaller result
+            # is kept. An SVG it can't read stops the commit. (Rounding further
+            # depends on the drawing's size: profile.svg, 800 units wide, went
+            # through `svgo --multipass --precision 0` once, by hand, which
+            # rounds everything to whole numbers.)
+            if ! "$svgo_bin" --quiet --input "$file" --output "$file.tmp.svg"; then
+                rm -f -- "$file.tmp.svg"
+                error_exit "svgo failed on $file"
+            fi
             keep_if_smaller "$file" "$file.tmp.svg"
             ;;
         *.[Ww][Ee][Bb][Pp])

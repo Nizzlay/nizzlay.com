@@ -1,5 +1,5 @@
 period,path,visitors
-all,/,980
+all,/,981
 all,/about/,141
 all,/uses/,127
 all,/blog/,124
@@ -19,12 +19,12 @@ all,/blog/hello-world/,15
 all,/tags/indieweb/,7
 all,/blog/ceo-peter/,6
 all,/blog/finally-an-svg/,6
+all,/blog/ondertiteling-downloaden-zonder-te-zoeken/,6
 all,/tags/,6
 all,/tags/indieweb-carnival/,6
 all,/blog/merging-nielsgouman-nl-into-nizzlay/,5
-all,/blog/ondertiteling-downloaden-zonder-te-zoeken/,5
 all,/tags/changelog/,5
-2026,/,383
+2026,/,384
 2026,/uses/,55
 2026,/about/,43
 2026,/blog/automatically-cancelling-duplicate-projects-things3/,35
@@ -39,10 +39,10 @@ all,/tags/changelog/,5
 2026,/blog/ceo-peter/,6
 2026,/blog/changes-2025-01-23/,6
 2026,/blog/finally-an-svg/,6
+2026,/blog/ondertiteling-downloaden-zonder-te-zoeken/,6
 2026,/colophon/,6
 2026,/blog/hello-world/,5
 2026,/blog/merging-nielsgouman-nl-into-nizzlay/,5
-2026,/blog/ondertiteling-downloaden-zonder-te-zoeken/,5
 2026,/changelog/,5
 2026,/blog/blog-questions-challenge/,4
 2026,/blog/post-dates-that-update-themselves/,4
