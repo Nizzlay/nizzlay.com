@@ -318,6 +318,17 @@ allowed_domains = [
     { directive = "frame-src", domains = ["player.vimeo.com", "https://www.youtube-nocookie.com"] },
 ]
 
+# Speculation rules, put at the end of every page by
+# templates/tabi/extend_body.html: browsers that support them (Chrome, Edge)
+# fetch a page of this site in the background when you hover its link for a
+# moment or start to click it, so it opens at once. Only prefetched, not
+# prerendered, so its scripts don't run: GoatCounter counts no visit for a
+# hover. Not for links to files (a dot in the path: feeds, images, PDFs) or
+# within the page. The CSP allows exactly this text, by its hash, which
+# partials/content_security_policy.html computes (see
+# scripts/template-overrides.sh), so it can be changed here freely.
+speculation_rules = '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[href^=\"#\"]"}}]},"eagerness":"moderate"}]}'
+
 # Enable the CSP directives configured (or default).
 # Can be set at page or section levels, following the hierarchy: page > section > config. See: https://welpo.github.io/tabi/blog/mastering-tabi-settings/#settings-hierarchy
 enable_csp = true

@@ -110,6 +110,11 @@ s|<h1 class="title-container section-title bottom-divider">|<h{{ heading_level }
 s|</h1>|</h{{ heading_level }}>|'
     'partials/main_page_posts_list.html'
     's|{{< page_header title={section.title} />}}|{%- set heading_level = 1 -%}{%- if section?.extra?.header -%}{%- set heading_level = 2 -%}{%- endif -%}{{< page_header title={section.title} heading_level={heading_level} />}}|'
+    # script-src allows the speculation rules (config.toml's
+    # extra.speculation_rules, which templates/tabi/extend_body.html puts on
+    # every page) by the hash of their text, so it can't go out of date.
+    'partials/content_security_policy.html'
+    's|{#- Initialise a base connect-src directive -#}|{%- if config.extra.speculation_rules -%}{%- set script_src = script_src ~ " '\''sha256-" ~ get_hash(literal=config.extra.speculation_rules, sha_type=256, base64=true) ~ "'\''" -%}{%- endif -%}&|'
 )
 
 mode="${1:-check}"

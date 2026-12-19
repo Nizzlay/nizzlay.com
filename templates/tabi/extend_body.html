@@ -1,0 +1,7 @@
+{#- tabi's extension point at the end of <body>. The speculation rules from
+    config.toml (extra.speculation_rules); the CSP allows them by their hash,
+    which partials/content_security_policy.html computes from the same text, so
+    there's no whitespace around it. -#}
+{%- if config.extra.speculation_rules -%}
+<script type="speculationrules">{{ config.extra.speculation_rules | safe }}</script>
+{%- endif -%}
