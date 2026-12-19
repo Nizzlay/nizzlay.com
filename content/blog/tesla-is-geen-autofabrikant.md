@@ -11,7 +11,7 @@ tags = ["Critical Thinking"]
 lang = "nl"
 +++
 
-Regelmatig lees ik iets over "Tesla is nu meer waard autofabrikant `x`".
+Regelmatig lees ik iets over "Tesla is nu meer waard dan autofabrikant `x`".
 
 Waar dan vervolgens natuurlijk aardig wat reacties op komen. Vooral in de richting van "Hoe dan!? Autofabrikant x verkoopt meer auto's per kwartaal dan Tesla heeft verkocht sinds hun oprichting".
 

@@ -32,7 +32,7 @@ Maar, dan aan de slag met de opdracht “Hoe zorg je ervoor dat dit morgen nog e
 
 [{{< image src="/IMG_1708-klein.jpeg" alt="Resultaat van de brainstorm 'Hoe gaan we kritisch denken' met post-its geplakt op een groot flipover bord" title="Resultaat van de brainstorm 'Hoe gaan we kritisch denken' met post-its geplakt op een groot flipover bord" />}}](/IMG_1708.jpeg)
 
-Een ander idee was: Een verplichting stellen meerdere soorten bronnen te gebruiken als je ergens een werkstuk over maakt. Bijvoorbeeld gebruik 2 verschillende websites, 1 documantaire, en een interview uit de krant. Persoonlijk vind ik dit idee minder goed, omdat het nog steeds nadenken niet garandeert. Het verplicht je om met meer gedoe een werkstuk te maken, maar je kan nog steeds alles samenvatten naar 1 verhaal zonder er zelf écht over na te denken.
+Een ander idee was: Een verplichting stellen meerdere soorten bronnen te gebruiken als je ergens een werkstuk over maakt. Bijvoorbeeld gebruik 2 verschillende websites, 1 documentaire, en een interview uit de krant. Persoonlijk vind ik dit idee minder goed, omdat het nog steeds nadenken niet garandeert. Het verplicht je om met meer gedoe een werkstuk te maken, maar je kan nog steeds alles samenvatten naar 1 verhaal zonder er zelf écht over na te denken.
 
 Ook hebben we gedurende deze brainstorm onbewust kritisch nagedacht over het onderwijs an sich. Veel punten van het onderwijs waarvan gedacht wordt dat het essentieel is kwamen ter discussie te staan, bijvoorbeeld: De meerwaarde van toetsen, of zoals eerder al genoemd vakken, maar ook het idee van een Curriculum, of waarom de meeste opdrachten alleen voor school bedoelt zijn en verder voor de buitenwereld (bijna) waardeloos zijn.
 

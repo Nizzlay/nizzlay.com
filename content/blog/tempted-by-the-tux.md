@@ -27,7 +27,7 @@ As I started playing games less and less, and I got the most important ones to r
 
 It was finicky, but I enjoyed it. Ubuntu served me well for years.
 
-I was a fanboy. I recommended it to everybody, and I gave out the CD's to whoever would accept them. I reinstalled a part of the computers on campus to run Ubuntu, and I even transitioned by grandfather onto Linux (I was the one doing tech support anyway, so why not.).
+I was a fanboy. I recommended it to everybody, and I gave out the CD's to whoever would accept them. I reinstalled a part of the computers on campus to run Ubuntu, and I even transitioned my grandfather onto Linux (I was the one doing tech support anyway, so why not.).
 
 When I got my first real job, with the associated first actual income, I started looking around for what to do with all that money.
 
@@ -79,7 +79,7 @@ I'll keep an eye on it, and maybe someday…
 
 What about you? What are you running? Are you happy with it, or ready to jump ship?
 
-[^1]: To be fair, it might have been at least partially caused by me. I did tend to mess with settings I didn't understand, and edit values in the registery just to see what would happen.
+[^1]: To be fair, it might have been at least partially caused by me. I did tend to mess with settings I didn't understand, and edit values in the registry just to see what would happen.
 
 [^2]: The main one I played was "[Wolfenstein: Enemy Territory](https://www.splashdamage.com/games/wolfenstein-enemy-territory/)", which actually supported Linux. For the others [Wine](https://www.winehq.org/) was quite impressive.
 

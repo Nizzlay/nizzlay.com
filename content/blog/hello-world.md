@@ -15,7 +15,7 @@ The [previous website](https://nielsgouman.nl/) is still online, but I might mov
 
 In this case I chose [Zola](https://www.getzola.org/), because Rust FTW. With the [Tabi theme](https://welpo.github.io/tabi/), which instantly convinced me with "optional JavaScript", and "perfect Lighthouse score". 
 
-I was was very impressed with how easily I could get everything online Tabi's [starter template on GitHub](https://github.com/welpo/tabi-start), and hosting it using [Cloudflare Pages](https://pages.cloudflare.com/).
+I was very impressed with how easily I could get everything online with Tabi's [starter template on GitHub](https://github.com/welpo/tabi-start), and hosting it using [Cloudflare Pages](https://pages.cloudflare.com/).
 
 Sadly, Cloudflare Pages did not come with the benefit of analytics I was hoping for. And it did come with the downside of being relatively slow (page load time was over 500ms!).
 

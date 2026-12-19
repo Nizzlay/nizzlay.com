@@ -9,7 +9,7 @@ tags = ["Changelog"]
 
 Normally every week or so, GitHub sends me an email saying that there's a new version of tabi (the theme on this site). That's an action running on a schedule, opening a pull request whenever there's an update.
 
-I hadn't received those emails in a while. Partially that's down to Apple's Mail app being an unreliable mess with its rules[^1], but I could also have been that there simply weren't any updates.
+I hadn't received those emails in a while. Partially that's down to Apple's Mail app being an unreliable mess with its rules[^1], but it could also have been that there simply weren't any updates.
 
 When I randomly logged into GitHub, and noticed a pile of pending pull requests. And in the actions, every single run was failing. It was about time to dig a bit further.
 
@@ -54,6 +54,6 @@ This makes the website ridiculously fast to navigate. Going back to any page you
 
 [^1]: Seriously. Advanced stuff like forwarding some emails basically always fails (100% if they include attachments). And even basic things like moving some emails to specific folders will depend on however the stars are aligned at the time of processing.
 
-[^2]: Really, this is a great argument to just use a compiled language for everything. Having to maintain compatability with versioned runtimes is a chore we can happily do without.
+[^2]: Really, this is a great argument to just use a compiled language for everything. Having to maintain compatibility with versioned runtimes is a chore we can happily do without.
 
 [^3]: In this case I've used the AWS CLI plenty of times myself, so I would have probably figured it out, but having Claude do it was significantly easier.

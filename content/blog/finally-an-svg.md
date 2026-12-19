@@ -27,7 +27,7 @@ But for all those years, it only existed as a PNG. In multiple resolutions, and 
 
 I don't want to have to think about resolutions and use cases. An SVG just scales, and stays sharp at every size.
 
-And I like using the same file for multiple purposes. To my untrained human eyes, the profile picture and the favicon are the same thing, so it should be the same file. Why waste kilobytes transferring multiple files that end up showing the same thing in different places? It just so much more *efficient*, a single file, cache it, and it just shows in multiple places.
+And I like using the same file for multiple purposes. To my untrained human eyes, the profile picture and the favicon are the same thing, so it should be the same file. Why waste kilobytes transferring multiple files that end up showing the same thing in different places? It's just so much more *efficient*, a single file, cache it, and it just shows in multiple places.
 
 It was an itch that needed scratching.
 

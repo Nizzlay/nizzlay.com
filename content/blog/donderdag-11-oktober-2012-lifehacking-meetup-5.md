@@ -26,6 +26,6 @@ De meetup duurt ongeveer heel de dag. Ervaring leert dat tegen de tijd dat Seats
 
 Naast dat het natuurlijk bijzonder gezellig is, heb je ook ruimschoots de kans om al je vragen te stellen en direct stappen verder geholpen te worden.
 
-We hebben geen officieel programma, er zijn geen lezingen, productpresentaties of andere workshops. Gewoon aan tafel met elkaar van gedachten wisselen. Neem gerust je laptop of andere gadget(s) mee, er is gratis wifi op de lokatie. De toegang is gratis maar we stellen het op prijs als je je komst aankondigt. Zo’n aankondiging kan via: [Het Facebook event](https://www.facebook.com/events/276131672497705/?fref=ts) en/of [Het LinkedIN event](http://linkd.in/PzPfgu). Daarnaast vinden ze het bij Seats2Meet ook wel fijn als je even aangeeft dat je komt, dat kan je doen door even [een gratis ‘workspace’ te boeken](http://www.seats2meet.com/).
+We hebben geen officieel programma, er zijn geen lezingen, productpresentaties of andere workshops. Gewoon aan tafel met elkaar van gedachten wisselen. Neem gerust je laptop of andere gadget(s) mee, er is gratis wifi op de locatie. De toegang is gratis maar we stellen het op prijs als je je komst aankondigt. Zo’n aankondiging kan via: [Het Facebook event](https://www.facebook.com/events/276131672497705/?fref=ts) en/of [Het LinkedIN event](http://linkd.in/PzPfgu). Daarnaast vinden ze het bij Seats2Meet ook wel fijn als je even aangeeft dat je komt, dat kan je doen door even [een gratis ‘workspace’ te boeken](http://www.seats2meet.com/).
 
 Tot de 11e! 😄
