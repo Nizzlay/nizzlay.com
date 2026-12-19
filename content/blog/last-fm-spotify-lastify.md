@@ -1,6 +1,7 @@
 +++
 title = "Last.FM + Spotify = Lastify"
 date = "2010-12-04"
+description = "Lastify maakt van je Last.FM-aanbevelingen automatisch een Spotify-playlist van 42 nummers. Leuk voor nieuwe muziek, al kan het soms een dag duren."
 aliases = ["/posts/last-fm-spotify-lastify/"]
 
 [taxonomies]

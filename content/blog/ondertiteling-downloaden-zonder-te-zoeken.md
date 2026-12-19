@@ -1,6 +1,7 @@
 +++
 title = "Ondertiteling downloaden, zonder te zoeken"
 date = "2013-11-15"
+description = "Sleep een film of serie naar de app Subtitles en die zoekt zelf ondertitels in jouw talen, met dezelfde naam ernaast. Ook voor een hele map tegelijk."
 aliases = ["/posts/ondertiteling-downloaden-zonder-te-zoeken/"]
 
 [taxonomies]

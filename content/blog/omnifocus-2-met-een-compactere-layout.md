@@ -1,6 +1,7 @@
 +++
 title = "OmniFocus 2 met een compactere layout"
 date = "2014-07-02"
+description = "Het design van OmniFocus 2 is ruim, te ruim op een MacBook Air. Een verborgen instelling van de Omni Group maakt het compacter, met één klik op een link."
 aliases = ["/posts/omnifocus-2-met-een-compactere-layout/"]
 
 [taxonomies]

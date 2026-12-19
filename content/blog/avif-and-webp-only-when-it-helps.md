@@ -1,7 +1,7 @@
 +++
 title = "AVIF and WebP, only when it helps"
 date = "2026-10-25"
-description = "Compression only gets you so far. So my images now come in AVIF and WebP too, but only when they're actually worth it."
+description = "Compression only gets you so far. So my images now come in AVIF and WebP too, but only when they're actually worth it, which turned out to be half of them."
 
 [taxonomies]
 tags = ["Changelog", "Automation"]

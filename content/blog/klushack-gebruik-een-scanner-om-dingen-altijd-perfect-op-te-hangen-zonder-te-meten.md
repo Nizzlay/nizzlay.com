@@ -1,6 +1,7 @@
 +++
 title = "Klushack: Gebruik een scanner om dingen altijd perfect op te hangen, zonder te meten"
 date = "2015-02-18"
+description = "Leg een stekkerdoos of schilderij op de scanner, plak de print op de muur en boor dwars door het papier. Zo zitten de gaten altijd op de goede plek."
 aliases = ["/posts/klushack-gebruik-een-scanner-om-dingen-altijd-perfect-op-te-hangen-zonder-te-meten/"]
 
 [taxonomies]

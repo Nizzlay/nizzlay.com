@@ -1,5 +1,6 @@
 +++
 title = "Wishlist"
+description = "If I've provided value for you and you'd like to give back, here's some inspiration: tea, rum, tools for the house, workout gear and office gadgets."
 template = "info-page.html"
 path = "wishlist"
 aliases = [

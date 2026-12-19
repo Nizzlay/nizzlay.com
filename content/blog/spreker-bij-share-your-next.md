@@ -1,6 +1,7 @@
 +++
 title = "Spreker bij: 'Share Your Next'"
 date = "2010-05-12"
+description = "Mijn eerste keer als spreker, bij de eerste Share Your Next. Over tijd, geld en waarde, met de video en een eerlijke evaluatie achteraf."
 aliases = ["/posts/spreker-bij-share-your-next/"]
 
 [taxonomies]

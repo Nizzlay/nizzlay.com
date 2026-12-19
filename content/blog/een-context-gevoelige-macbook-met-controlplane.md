@@ -1,6 +1,7 @@
 +++
 title = "Een Context gevoelige MacBook met ControlPlane"
 date = "2012-12-17"
+description = "ControlPlane herkent aan mijn wifi of scherm waar ik ben en past mijn Mac daarop aan: bluetooth uit als ik de deur uitga, thuis na 23:00 geen geluid."
 aliases = ["/posts/een-context-gevoelige-macbook-met-controlplane/"]
 
 [taxonomies]

@@ -1,6 +1,7 @@
 +++
 title = "Lifehacking Academy 2010 - Unconference: Train de trainer"
 date = "2010-06-11"
+description = "Op Lifehacking Academy 2010 maakten we bij Herman Kopinga een lijst van wat iedereen over slimmer werken moet weten, van RSS tot GTD, en hoe je dat pitcht."
 aliases = ["/posts/lifehacking-academy-2010-train-de-trainer/"]
 
 [taxonomies]

@@ -1,6 +1,7 @@
 +++
 title = "5 uur krachttraining, in 20 minuten."
 date = "2013-07-05"
+description = "Ik probeerde elektrische spierstimulatie: niet moe, niet bezweet, toch spierpijn de volgende ochtend. Indrukwekkend, maar het helpt niet met je conditie."
 aliases = ["/posts/5-uur-krachttraining-in-20-minuten/"]
 
 [taxonomies]

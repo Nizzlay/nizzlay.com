@@ -1,6 +1,7 @@
 +++
 title = "Niels Gouman als spreker bij de 'Lifehacking Mini Academy'"
 date = "2013-03-01"
+description = "Lifehacking.nl werd 5 en vierde dat met de Lifehacking Mini Academy Online. Ik sprak tussen Frank Meeuwsen en Ellen de Lange-Ros; de opname staat online."
 aliases = ["/posts/niels-gouman-als-spreker-bij-de-lifehacking-mini-academy/", "/niels-gouman-als-spreker-bij-de-lifehacking-mini-academy"]
 
 [taxonomies]

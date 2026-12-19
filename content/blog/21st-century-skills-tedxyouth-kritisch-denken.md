@@ -2,6 +2,7 @@
 title = "21st Century Skills @ TEDxYouth: Kritisch Denken"
 date = "2011-11-23"
 updated = "2026-12-14"
+description = "Op TEDxYouth gaf ik deze workshop met de 21 Learners en Kennisnet. Een idee: laat leerlingen zelf hun project kiezen en vraag constant ‘waarom?’."
 aliases = ["/posts/21st-century-skills--tedxyouth-kritisch-denken/", "/21st-century-skills--tedxyouth-kritisch-denken", "/posts/21st-century-skills-tedxyouth-kritisch-denken/"]
 
 [taxonomies]

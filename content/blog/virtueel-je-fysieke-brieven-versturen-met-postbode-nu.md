@@ -1,6 +1,7 @@
 +++
 title = "Virtueel je fysieke brieven versturen met Postbode.nu"
 date = "2011-10-24"
+description = "Upload je brief als PDF, typ het adres in, en Postbode.nu print en verstuurt hem. Geen printer, enveloppen of postzegels meer nodig."
 aliases = ["/posts/virtueel-je-fysieke-brieven-versturen-met-postbode-nu/"]
 
 [taxonomies]

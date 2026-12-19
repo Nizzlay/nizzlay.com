@@ -1,6 +1,7 @@
 +++
 title = "Project Templates in OmniFocus"
 date = "2013-10-29"
+description = "Het script van Chris Sauve geeft OmniFocus templates met variabelen, berekende deadlines en if-then logica. Ik gebruik het voor karatekampen en blogposts."
 aliases = ["/posts/project-templates-omnifocus/"]
 
 [taxonomies]

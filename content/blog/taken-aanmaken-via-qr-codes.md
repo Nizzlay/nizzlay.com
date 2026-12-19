@@ -1,6 +1,7 @@
 +++
 title = "Taken aanmaken via QR Codes"
 date = "2013-07-11"
+description = "Met het URL scheme van OmniFocus maak je een QR code die een taak aanmaakt. Plak hem in je batterijenbakje en scan hem als ze op zijn, zonder te typen."
 aliases = ["/posts/taken-aanmaken-via-qr-codes/"]
 
 [taxonomies]

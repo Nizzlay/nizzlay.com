@@ -1,6 +1,7 @@
 +++
 title = "Donderdag 11 oktober 2012: Lifehacking meetup #5"
 date = "2012-10-04"
+description = "Aankondiging van Lifehacking Meetup #5, de eerste na de zomer, georganiseerd door lezer Welmoed Verhagen bij Seats2Meet op station Amersfoort. Gratis."
 aliases = ["/posts/donderdag-11-oktober-2012-lifehacking-meetup-5/"]
 
 [taxonomies]

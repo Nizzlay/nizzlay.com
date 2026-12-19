@@ -1,7 +1,7 @@
 +++
 title = "Post dates that update themselves"
 date = "2026-10-23"
-description = "Keeping the \"Last updated\" date of a post accurate is one of those chores that isn't worth doing by hand. So now a git hook does it for me."
+description = "Keeping the “Last updated” date of a post accurate is one of those chores that isn't worth doing by hand. So now a git hook does it for me."
 
 [taxonomies]
 tags = ["Changelog", "Automation"]

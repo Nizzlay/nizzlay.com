@@ -1,6 +1,7 @@
 +++
 title = "CEO Peter"
 date = "2022-01-27"
+description = "Vrouwen heten op LinkedIn even Peter, voor 50% vrouwelijke CEO's. Ik legde de 14% naast CBS-cijfers over voltijd werkenden: genormaliseerd 62,7 tegen 37,3."
 aliases = ["/posts/ceo-peter/"]
 
 [taxonomies]

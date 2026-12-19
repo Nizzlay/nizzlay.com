@@ -1,6 +1,7 @@
 +++
 title = "Webinar: 'De Meerwaarde van Luiheid' bij de 'Online Business School'"
 date = "2013-09-26"
+description = "Mijn eerste echte webinar, bij Petra Mertens. De opname staat op YouTube, al vielen intro en vragen weg. Lastig: je ziet je publiek niet."
 aliases = ["/posts/webinar-de-meerwaarde-van-luiheid-bij-de-online-business-school/"]
 
 [taxonomies]

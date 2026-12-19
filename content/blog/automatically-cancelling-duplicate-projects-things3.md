@@ -1,7 +1,7 @@
 +++
 title = "Automatically cancelling duplicate projects in Things"
 date = "2025-02-11"
-description = "I *could* easily just select it, and `CMD(⌘) + Option(⌥) + .` to mark it as cancelled. But being reminded of the past failures is not a great feeling. Thus, let's automate it."
+description = "I could cancel duplicate recurring projects by hand, but being reminded of past failures is not a great feeling. So a Python script does it for me."
 
 [taxonomies]
 tags = ["Automation", "Things", "Productivity", "Python", "Keyboard Maestro"]

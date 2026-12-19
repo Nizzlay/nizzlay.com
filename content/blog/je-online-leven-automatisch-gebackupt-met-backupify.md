@@ -1,6 +1,7 @@
 +++
 title = "Je 'Online Leven' automatisch gebackupt met Backupify"
 date = "2010-01-28"
+description = "Backupify maakt elke dag een backup van je Gmail, Twitter, Flickr, Facebook en Google Docs. Handig, al staan die backups zelf ook in de cloud."
 aliases = ["/posts/je-online-leven-automatisch-gebackupt-met-backupify/"]
 
 [taxonomies]

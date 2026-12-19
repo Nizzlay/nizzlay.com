@@ -1,6 +1,7 @@
 +++
 title = "Verslag Lifehacking Meetup #6"
 date = "2012-12-02"
+description = "Hoe de 6e Lifehacking Meetup ging, in Seats2Meet Den Haag en zonder programma. Met spontane hashtag #LHN070 en een live radioverslag."
 aliases = ["/posts/verslag-lifehacking-meetup-6/"]
 
 [taxonomies]

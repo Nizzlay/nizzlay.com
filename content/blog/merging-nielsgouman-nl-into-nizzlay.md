@@ -1,7 +1,7 @@
 +++
 title = "Merging NielsGouman.nl"
 date = "2026-12-12"
-description = "For decades I my personal website: NielsGouman.nl in Dutch. And then came Nizzlay.com, in English. Now there's one."
+description = "For years I had two personal websites: NielsGouman.nl in Dutch, and Nizzlay.com in English. Now there's one, with all 49 old posts moved over."
 
 [taxonomies]
 tags = ["IndieWeb"]

@@ -1,6 +1,7 @@
 +++
 title = "Fietsen in de sneeuw"
 date = "2010-12-20"
+description = "Net als sneeuwkettingen voor een auto: bind tie-wraps om je fietsbanden voor grip in de sneeuw. Kopjes om en om, werkt niet als je velgremmen hebt."
 aliases = ["/posts/fietsen-in-de-sneeuw/"]
 
 [taxonomies]

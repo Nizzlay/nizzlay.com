@@ -1,6 +1,7 @@
 +++
 title = "Nieuwe iPhone, nieuwe apps! 20 must haves"
 date = "2011-11-07"
+description = "Mijn iPhone 4S zette ik op als nieuw, om opnieuw te kiezen welke apps ik nodig had. Van WhatsApp en Trein tot Captio, 1Password en Pastebot."
 aliases = ["/posts/nieuwe-iphone-nieuwe-apps-20-must-haves/"]
 
 [taxonomies]

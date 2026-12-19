@@ -1,6 +1,7 @@
 +++
 title = "Sudoku Solvert"
 date = "2017-04-25"
+description = "Om Java weer op te pakken bouwde ik een sudoku solver in plaats van een Hello World. Na een paar dagen werkte hij, en de code staat open source op GitHub."
 aliases = ["/posts/sudoku-solvert/"]
 
 [taxonomies]

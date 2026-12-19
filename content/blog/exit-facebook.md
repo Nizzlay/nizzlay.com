@@ -1,6 +1,7 @@
 +++
 title = "Exit Facebook."
 date = "2017-05-08"
+description = "Waarom ik mijn Facebook verwijderde, welke drie tegenargumenten ik woog, en hoe je je account echt verwijdert in plaats van alleen deactiveert."
 aliases = ["/posts/exit-facebook/", "/exit-facebook."]
 
 [taxonomies]

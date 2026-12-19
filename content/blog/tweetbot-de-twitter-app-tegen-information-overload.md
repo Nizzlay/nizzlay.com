@@ -1,6 +1,7 @@
 +++
 title = "Tweetbot dé Twitter app tegen information overload"
 date = "2011-11-24"
+description = "Tweetbot is shiny, maar mij gaat het om twee features: Tweetmarker onthoudt waar je was in je timeline, en filters verbergen dingen als #dwdd en Paper.li."
 aliases = ["/posts/tweetbot-de-twitter-app-tegen-information-overload/"]
 
 [taxonomies]

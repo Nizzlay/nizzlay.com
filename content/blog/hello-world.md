@@ -2,7 +2,7 @@
 title = "Hello, World!"
 date = "2025-01-08"
 updated = "2026-12-18"
-description = "Here we are, again. Another version of my personal home on the internet. In English this time. Or at least primarily, I haven’t fully decided yet. On a new domain name, because that made sense to me given the English context."
+description = "Here we are, again. Another version of my personal home on the internet, in English this time, on a new domain. Built with Zola and the tabi theme."
 
 [taxonomies]
 +++

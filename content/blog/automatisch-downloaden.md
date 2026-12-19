@@ -1,6 +1,7 @@
 +++
 title = "Automatisch Downloaden"
 date = "2010-03-30"
+description = "Series automatisch downloaden: via nieuwsgroepen met SABnzbd+ en een RSS-feed van nzbindex, of via torrents met µTorrent en EZRSS."
 aliases = ["/posts/automatisch-downloaden/", "/automatisch-downloaden-deel-2-torrents"]
 
 [taxonomies]

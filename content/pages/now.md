@@ -1,5 +1,6 @@
 +++
 title = "Now"
+description = "What I'm up to now: DIY'ing our house, product management at Leave Dates, cardioboxing, kettlebells, CrossFit, and a Slow Carb diet."
 template = "info-page.html"
 path = "now"
 aliases = [

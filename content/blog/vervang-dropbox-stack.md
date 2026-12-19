@@ -1,6 +1,7 @@
 +++
 title = "Vervang Dropbox (of Stack)"
 date = "2020-11-12"
+description = "Dropbox is duur en niet bepaald privé, Stack stopt met gratis accounts. Ik sync nu met Resilio Sync: gratis, via je eigen netwerk, met mijn NAS altijd aan."
 aliases = ["/posts/vervang-dropbox-stack/"]
 
 [taxonomies]

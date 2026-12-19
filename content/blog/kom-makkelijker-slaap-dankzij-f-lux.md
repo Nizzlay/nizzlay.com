@@ -1,6 +1,7 @@
 +++
 title = "Kom makkelijker in slaap, dankzij F.lux"
 date = "2014-02-24"
+description = "Blauw licht van je laptop remt 's avonds je melatonine. De gratis app F.lux maakt je scherm na zonsondergang geleidelijk warmer, van 6500K naar 2700K."
 aliases = ["/posts/kom-makkelijker-slaap-dankzij-f-lux/"]
 
 [taxonomies]

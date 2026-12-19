@@ -1,6 +1,7 @@
 +++
 title = "Twitter geautomatiseerd opruimen"
 date = "2021-12-15"
+description = "Tweets blijven voor altijd staan, en dat archief vind ik weinig waard. Semiphemeral ruimt ze nu automatisch op, behalve de tweets die ik wil bewaren."
 aliases = ["/posts/twitter-opruimen/"]
 
 [taxonomies]

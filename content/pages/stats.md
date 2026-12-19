@@ -1,5 +1,6 @@
 +++
 title = "Stats"
+description = "The nitty-gritty of this blog in numbers: posts and words per year, when I publish, reading time, the longest and most popular posts, tags and commits."
 template = "stats.html"
 path = "stats"
 +++

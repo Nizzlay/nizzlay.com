@@ -1,6 +1,7 @@
 +++
 title = "De tijdwinst van een Lifehacker"
 date = "2013-05-21"
+description = "Ik besteed liever een dag aan automatiseren dan een uur aan het gewoon doen. Zonde van mijn tijd? Volgens de xkcd-strip ‘Is it worth the time?’ niet."
 aliases = ["/posts/de-tijdwinst-van-een-lifehacker/"]
 
 [taxonomies]

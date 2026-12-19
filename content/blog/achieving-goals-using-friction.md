@@ -1,7 +1,7 @@
 +++
 title = "Achieving goals, using friction"
 date = "2025-01-31"
-description = "You have a limited amount of effort you can spend, so let's use friction wisely to achieve the most."
+description = "You have a limited amount of effort you can spend, so let's use friction wisely: make it easy to do the right thing, and harder to do other things."
 
 [taxonomies]
 tags = ["IndieWeb", "IndieWeb Carnival", "Productivity"]

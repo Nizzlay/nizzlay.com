@@ -1,6 +1,7 @@
 +++
 title = "Draai je To-Do lijstje eens om: Een To-Don't lijstje!"
 date = "2012-03-28"
+description = "Een lijst met wat je bewust niet doet, plus waarom, die je in je weekly review checkt. Op de mijne staan Windows, Android, tv en andere systemen dan GTD."
 aliases = ["/posts/draai-je-to-do-lijstje-eens-om-een-to-dont-lijstje/"]
 
 [taxonomies]

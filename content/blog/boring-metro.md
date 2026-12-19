@@ -1,6 +1,7 @@
 +++
 title = "Boring.. Taxi? Metro?"
 date = "2022-01-08"
+description = "The Boring Company opent in Las Vegas zijn eerste Loop: een ondergrondse taxidienst met Tesla's. Lost dat files op, of had je beter een metro gehad?"
 aliases = ["/posts/boring-metro/"]
 
 [taxonomies]

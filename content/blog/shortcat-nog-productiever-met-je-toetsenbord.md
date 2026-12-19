@@ -1,6 +1,7 @@
 +++
 title = "Shortcat: Nóg productiever met je toetsenbord"
 date = "2012-10-25"
+description = "Met Shortcat klik je op je Mac elke knop aan zonder muis: typ de tekst van de knop, of de beginletters, en druk op Enter. Ctrl+Enter is rechtsklikken."
 aliases = ["/posts/shortcat-nog-productiever-met-je-toetsenbord/"]
 
 [taxonomies]

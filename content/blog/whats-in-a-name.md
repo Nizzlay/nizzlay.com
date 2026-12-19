@@ -1,7 +1,7 @@
 +++
 title = "What's in a name?"
 date = "2025-01-24"
-description = "Why Nizzlay? What does it mean? What's wrong with my real name?"
+description = "Why Nizzlay? It started as Nizzle in high school, when Snoop Dogg had everyone adding -izzle to things. Online that was usually taken, hence Nizzlay."
 
 [taxonomies]
 tags = []

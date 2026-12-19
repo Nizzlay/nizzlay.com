@@ -1,5 +1,6 @@
 +++
 title = "Latest posts"
+description = "Niels Gouman (Nizzlay), fascinated by efficiency in a broad sense: tech, productivity, automation, flip-thinking. Opinionated, rambling about all of them."
 
 [extra]
 header = { title = "Hi, I'm Niels! 👋", img = "img/profile.svg", img_alt = "'Nizzlay' a.k.a. 'Niels Gouman'" }

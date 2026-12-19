@@ -1,6 +1,7 @@
 +++
 title = "Rust en concentratie met Ommwriter"
 date = "2009-12-23"
+description = "Ommwriter is een minimalistische schrijfapp op volledig scherm, zoals WriteRoom, maar met geluid dat je in de flow brengt. Plus mijn instellingen."
 aliases = ["/posts/rust-en-concentratie-met-ommwriter/"]
 
 [taxonomies]

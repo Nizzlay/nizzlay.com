@@ -1,6 +1,7 @@
 +++
 title = "2 Tips Voor Een Betere Twitter Ervaring"
 date = "2010-01-21"
+description = "Blocky blokkeert spammers, dus je account hoeft niet op slot. RSSFriends zet nieuwe volgers én unfollows in een RSS-feed."
 aliases = ["/posts/2-tips-voor-een-betere-twitter-ervaring/"]
 
 [taxonomies]

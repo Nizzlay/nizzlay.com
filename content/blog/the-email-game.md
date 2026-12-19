@@ -1,6 +1,7 @@
 +++
 title = "The Email Game"
 date = "2011-09-05"
+description = "Mail maar 1 of 2 keer per dag, en maak van verwerken een race tegen de klok met The Email Game. Punten voor snelheid, al moet je daarna nog archiveren."
 aliases = ["/posts/the-email-game/"]
 
 [taxonomies]

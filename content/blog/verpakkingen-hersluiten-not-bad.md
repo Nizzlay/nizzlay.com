@@ -1,6 +1,7 @@
 +++
 title = "Verpakkingen hersluiten: Not bad"
 date = "2012-03-30"
+description = "Knip de hals van een fles af, haal de verpakking erdoorheen en draai de dop erop: weer dicht. Een lifehack van 9gag; sportdrankflesjes werken prima."
 aliases = ["/posts/verpakkingen-hersluiten-not-bad/"]
 
 [taxonomies]
