@@ -17,7 +17,7 @@ Gewoon beginnen en in het diepe springen is iets wat voor mij eigenlijk altijd g
 
 Dus zo bedacht, zo gedaan.
 
-Een sudoku solver zou ik gaan maken. Dat klonkt wel als iets waar aardig wat elementen in zouden zitten. En ik hoorde uit mijn omgeving dat er mensen zijn die weken zoet konden zijn met een sudoku solver. Stuk meer uitdaging dus dan een Hello World projectje.
+Een sudoku solver zou ik gaan maken. Dat klonk wel als iets waar aardig wat elementen in zouden zitten. En ik hoorde uit mijn omgeving dat er mensen zijn die weken zoet konden zijn met een sudoku solver. Stuk meer uitdaging dus dan een Hello World projectje.
 
 Vrijwel direct wist ik waar het op uit moest komen. Wist ook wel ongeveer welke objecten er moesten zijn. De principes ben ik niet verleerd. Maar het daadwerkelijk produceren van Java code was wel weer even wennen.
 

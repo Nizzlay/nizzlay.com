@@ -11,7 +11,7 @@ aliases = [
 ]
 +++
 
-Nizzlay is me, Niels. I'm 30-something-old[^1] dude from Dordrecht, Netherlands 🇳🇱. Hurray, orange. 
+Nizzlay is me, Niels. I'm a 30-something-old[^1] dude from Dordrecht, Netherlands 🇳🇱. Hurray, orange. 
 
 Let me introduce myself with a bunch of bulletpoints.
 
