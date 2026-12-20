@@ -250,15 +250,3 @@ a code {
     color: var(--meta-color);
     font-size: 0.9rem;
 }
-
-// Until tabi merges welpo/tabi#735; remove this then.
-
-// The footer overrides (scripts/template-overrides.sh) put <small> inside the
-// menu items and the copyright paragraph instead of around them. As blocks,
-// they keep the line height of the smaller text.
-footer {
-    p > small,
-    li > small {
-        display: block;
-    }
-}
