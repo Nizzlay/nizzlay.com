@@ -8,6 +8,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The alias list is read first, so that a failure in scripts/aliases.sh (or an
+# alias page it can't parse) stops the deploy before anything is uploaded; a
+# failure inside a `< <(...)` loop would be invisible to `set -e`, and the site
+# would go out without its 301s. Used after the syncs, see below.
+aliases=$(scripts/aliases.sh public)
+[ -n "$aliases" ] || { echo "deploy.sh: no alias pages found in public/" >&2; exit 1; }
+
 # Assets are either hash-busted by Zola (CSS/JS) or get a new filename when
 # replaced, so they can be cached for a year, and `immutable` tells Firefox
 # and Safari not to check them again when a page is reloaded. Everything else
@@ -78,6 +85,8 @@ while IFS="$tab" read -r path target; do
         aws s3 cp "$dir/$path" "s3://$BUCKET/${key#/}" --no-progress \
             --website-redirect "$target" --cache-control "$OTHER_CACHE" ${args[@]+"${args[@]}"}
     done
-done < <(scripts/aliases.sh public)
+done <<EOF
+$aliases
+EOF
 
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
