@@ -118,6 +118,16 @@ URL in the sitemap needs one; the SEO check fails when one is missing:
 
 These come from `templates/sitemap.xml`, see `scripts/template-overrides.sh`.
 
+### Redirects
+
+The pre-commit hook's first step, [`scripts/check-redirects.sh`](scripts/check-redirects.sh),
+stops a commit that would break a page's URL: a page or post that is deleted,
+renamed, or given another `path` or `slug`, while its old URL isn't in the
+`aliases` of any page. The URL of a file comes from
+[`scripts/page-url.sh`](scripts/page-url.sh). Fix it by adding the old URL to a
+page's `aliases`. For a page that should really be gone, commit with
+`--no-verify`.
+
 ## SEO check
 
 [`tools/seo-check`](tools/seo-check) checks the built site for what the Ahrefs

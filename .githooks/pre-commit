@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# 0. Stop a commit that would break a page's URL: a page that was deleted,
+#    renamed or given another path or slug, whose old URL isn't in any page's
+#    `aliases` (see scripts/check-redirects.sh). It runs first, before any step
+#    changes files.
 # 1. Compress committed PNG, JPEG, SVG and WebP images (lossy, quality 80),
 #    using the tools bundled with ImageOptim.app, SVGO for SVG and cwebp for
 #    WebP. PNGs and JPEGs also get AVIF/WebP versions, kept only when smaller
@@ -30,6 +34,10 @@ error_exit() {
     echo "pre-commit: $1" >&2
     exit "${2:-1}"
 }
+
+# --- Redirects ----------------------------------------------------------------
+
+scripts/check-redirects.sh || error_exit "a page's old URL would stop working (see above); add it to a page's aliases, or commit with --no-verify if it should be gone"
 
 # Posts and pages edited in this commit (modified, not newly added; no section indexes),
 # collected before the image steps below rewrite any posts, so a post that only
@@ -332,7 +340,7 @@ done
 # Committing with KEEP_DATES=1 leaves the dates as they are, for an edit that
 # shouldn't show up as an update (a typo fix, or a change that's only about how
 # the site is found). The script itself explains the rules.
-if [ -n "${KEEP_DATES:-}" ]; then
+if [ "${KEEP_DATES:-}" = 1 ]; then
     echo "pre-commit: KEEP_DATES=1, leaving updated dates as they are"
     exit 0
 fi
