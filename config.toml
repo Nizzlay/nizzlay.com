@@ -436,6 +436,9 @@ with_social_links = true
 avatar = "img/profile.svg"
 # Display name, default to the value of 'author'.
 full_name = "Niels Gouman"
+# Used by the Open Graph profile fields and the JSON-LD person (templates/tabi/extend_head.html).
+p_given_name = "Niels"
+p_family_name = "Gouman"
 # Small bio, as shown on social media profiles.
 biography = "I'm fascinated by efficiency, in a pretty broad sense of the word. You can name it tech, productivity, automation, flip-thinking, friction, whatever… I'll ramble about all of them. And I'm opinionated too, even about stuff that's not efficiency related."
 #

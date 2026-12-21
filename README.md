@@ -117,8 +117,19 @@ problem stops the deploy. It checks that:
 
 - `og:type` is `article` for posts, `profile` for the page named by
   `profile_page` in `config.toml`, and `website` for everything else;
+- posts have the `article:*` Open Graph fields (published and modified time,
+  author, section, tags), the profile page has `profile:*`, and no other page
+  has either;
+- every JSON-LD block parses, a post has one `BlogPosting`, the home page the
+  `WebSite` and its author (a `Person`), `/about/` a `ProfilePage`, and no other
+  page has any;
 - a page has exactly one `<h1>`;
 - a meta description, when there is one, is 110 to 160 characters.
+
+Those fields and the JSON-LD come from `templates/tabi/extend_head.html`, which
+reads the names from `[extra.hcard]` and the `mastodon` and `linkedin` entries of
+`socials` in `config.toml`. A post's modified time is its visible "Updated on"
+date.
 
 To add a check, write a function in `tools/seo-check/src/checks.rs`, list it in
 `PAGE_CHECKS` or `SITE_CHECKS`, and add a unit test next to it.

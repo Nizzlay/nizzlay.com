@@ -8,8 +8,6 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-// Some fields are only read by checks that later tasks add.
-#[allow(dead_code)]
 pub struct Page {
     /// The HTML as it was, for what a parser hides (a meta refresh inside
     /// `<noscript>` is text to it).
@@ -19,6 +17,7 @@ pub struct Page {
     /// How many `<h1>` the page has.
     pub h1: usize,
     /// The attributes of every `<img>`.
+    #[allow(dead_code)] // Read by a check a later task adds.
     pub imgs: Vec<BTreeMap<String, String>>,
     /// The text of the `a.p-category` links, a post's tags.
     pub tags: Vec<String>,

@@ -1,0 +1,123 @@
+{#- Describes pages to the outside world, beyond what tabi's header outputs:
+    the type-specific Open Graph fields and the JSON-LD (structured data). Zola
+    includes this at the end of <head>, on pages, sections and taxonomy pages.
+
+    Both parts are written to become tabi features: they use only config and
+    front matter (author, extra.hcard, extra.socials, extra.profile_page and
+    a post's `[extra] lang`), so each can go when its upstream PR merges. The
+    Open Graph part: welpo/tabi#27. The JSON-LD part: welpo/tabi#26.
+
+    A post is a page with a date, the home page is the section `_index.md`
+    and the profile page is `extra.profile_page`. A post's `dateModified` and
+    `article:modified_time` follow its visible "Updated on" date
+    (`page.updated`), so both say the same thing. -#}
+{%- set hcard = config.extra.hcard | default(value={}) -%}
+{%- set is_post = page?.date -%}
+{%- set is_profile = page?.relative_path and page.relative_path == config.extra.profile_page -%}
+{%- set is_home = section?.relative_path and section.relative_path == "_index.md" -%}
+{%- set tags = page?.taxonomies?.tags | default(value=[]) -%}
+
+{#- Open Graph: the fields that go with og:type. -#}
+{%- if is_post %}
+<meta property="article:published_time" content="{{ page.date }}" />
+{%- if page.updated %}
+<meta property="article:modified_time" content="{{ page.updated }}" />
+{%- endif %}
+{%- set profile = get_page(path=config.extra.profile_page) %}
+<meta property="article:author" content="{{ profile.permalink }}" />
+{%- if tags | length > 0 %}
+<meta property="article:section" content="{{ tags | first }}" />
+{%- endif %}
+{%- for tag in tags %}
+<meta property="article:tag" content="{{ tag }}" />
+{%- endfor %}
+{%- elif is_profile %}
+<meta property="profile:first_name" content="{{ hcard.p_given_name }}" />
+<meta property="profile:last_name" content="{{ hcard.p_family_name }}" />
+<meta property="profile:username" content="{{ hcard.p_nickname }}" />
+{%- endif %}
+
+{#- JSON-LD: the author, and what each kind of page is. -#}
+{%- if is_post or is_home or is_profile %}
+{%- set site_url = config.base_url ~ "/" -%}
+{%- set person_id = config.base_url ~ "/#person" -%}
+{%- set website_id = config.base_url ~ "/#website" -%}
+{%- set first_link = true -%}
+{%- set sameas %}[
+{%- for social in config.extra.socials | default(value=[]) -%}
+{%- if social.icon == "mastodon" or social.icon == "linkedin" -%}
+{%- if not first_link %}, {% endif -%}
+{{ social.url | json_encode | safe }}
+{%- set_global first_link = false -%}
+{%- endif -%}
+{%- endfor -%}
+]{% endset -%}
+{%- set person %}{
+  "@type": "Person",
+  "@id": {{ person_id | json_encode | safe }},
+  "name": {{ hcard.full_name | default(value=config.author) | json_encode | safe }},
+  "givenName": {{ hcard.p_given_name | json_encode | safe }},
+  "familyName": {{ hcard.p_family_name | json_encode | safe }},
+  "alternateName": {{ config.author | json_encode | safe }},
+  "url": {{ site_url | json_encode | safe }},
+  "sameAs": {{ sameas | safe }}
+}{% endset %}
+<script type="application/ld+json">
+{%- if is_post %}
+{%- set lang_code = page.extra.lang | default(value=config.default_language) -%}
+{%- set image_card %}{{< evaluate_setting_priority setting="social_media_card" default_global_value="" />}}{% endset -%}
+{%- set image_card = image_card | trim | trim_start(pat="/") -%}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | json_encode | safe }},
+  "datePublished": {{ page.date | json_encode | safe }},
+  {%- if page.updated %}
+  "dateModified": {{ page.updated | json_encode | safe }},
+  {%- endif %}
+  {%- if page.description %}
+  "description": {{ page.description | json_encode | safe }},
+  {%- endif %}
+  {%- if image_card %}
+  "image": {{ get_url(path=image_card, cachebust=true) | json_encode | safe }},
+  {%- endif %}
+  "inLanguage": {{ lang_code | json_encode | safe }},
+  "url": {{ page.permalink | json_encode | safe }},
+  "mainEntityOfPage": {{ page.permalink | json_encode | safe }},
+  {%- if tags | length > 0 %}
+  "articleSection": {{ tags | first | json_encode | safe }},
+  "keywords": {{ tags | json_encode | safe }},
+  {%- endif %}
+  "author": {
+    "@type": "Person",
+    "@id": {{ person_id | json_encode | safe }},
+    "name": {{ hcard.full_name | default(value=config.author) | json_encode | safe }},
+    "url": {{ site_url | json_encode | safe }}
+  },
+  "publisher": {"@id": {{ person_id | json_encode | safe }}}
+}
+{%- elif is_home %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | json_encode | safe }},
+      "url": {{ site_url | json_encode | safe }},
+      "name": {{ config.title | json_encode | safe }},
+      "inLanguage": {{ config.default_language | json_encode | safe }},
+      "publisher": {"@id": {{ person_id | json_encode | safe }}}
+    },
+    {{ person | safe }}
+  ]
+}
+{%- else %}
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.permalink | json_encode | safe }},
+  "mainEntity": {{ person | safe }}
+}
+{%- endif %}
+</script>
+{%- endif %}
