@@ -11,7 +11,7 @@ tags = ["Lifehacking", "Meetup"]
 lang = "nl"
 +++
 
-Tijdens de eerste workshop ronde van [Lifehacking Academy](http://www.lifehackingacademy.nl/) was er onder andere de Unconference "Train de trainer" van [Herman Kopinga](http://herman.kopinga.nl/).
+Tijdens de eerste workshop ronde van [Lifehacking Academy](http://www.lifehackingacademy.nl/) was er onder andere de Unconference "Train de trainer" van [Herman Kopinga](https://hermankopinga.nl/).
 
 > Misschien heb je het zelf wel eens meegemaakt: Je doet een geweldige vondst waarvan je zeker weet dat het ontzettend handig voor meerdere mensen. Je vertelt het enthousiast door, maar na een paar weken merk je dat het toch niet opgepikt is. De inhoud van slimmer werken en Lifehacking kennen we inmiddels. Maar hoe vertel je dat nou handig? Hoe krijg je mensen aan het delen? Wat kun je allemaal gebruiken? Daar wil Herman het graag met jullie over hebben. Een kijkje in de slimmer werken keuken van afgelopen anderhalf jaar.
 

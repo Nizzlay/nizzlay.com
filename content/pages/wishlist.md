@@ -29,7 +29,7 @@ If I have, in some way, provided value for you, and you would like to give back,
 - [**Bag-A-Salt**](https://www.bugasalt.eu/): This looks like an amazing toy to deal with flies.
 - [**Water meter**](https://www.homewizard.com/nl/watermeter/): I don't care that much about live tracking the consumption. Mainly to be used, so I don't have to go underground into our crawl space once a year to report our consumption to the utilities company.
 - **3D Printer**: I'm fascinated whenever I see what people can make using a 3D printer. Especially for organising stuff, there seems to be an interesting community.
-- [**TRMNL**](https://usetrmnl.com/): Status boards throughout the house.
+- [**TRMNL**](https://trmnl.com/): Status boards throughout the house.
 - **Casio W-800H**: For the 90% of the time, I just need a watch to check the time. Smartwatches are only useful for workouts, and I rarely track those.
 
 ## Workout
@@ -45,7 +45,7 @@ If I have, in some way, provided value for you, and you would like to give back,
 - [**Svalboard keyboard**](https://svalboard.com/): Endgame ergonomics keyboard. Bonus points if you can get it to match my colour scheme.
 - [**BenQ ScreenBar Pro**](https://www.benq.eu/en-eu/lighting/monitor-light/screenbar-pro.html): Better for the eyes.
 - [**Walkolution 2**](https://global.walkolution.com/products/walkolution2): With the stool attachments. I love how natural that guy makes it feel in the demo. Walk, stand, lean, while working at the desk.
-- [**Office walker**](https://office-walker.com/): Similar to the walkolution, but a bit more budget friendly.
+- [**Office walker**](https://officewalker.com/): Similar to the walkolution, but a bit more budget friendly.
 
 ## Random
 - [**Green roof**](https://en.wikipedia.org/wiki/Green_roof): For sure on the dormer. Maybe also on the garage and extension, but not sure if those could support the weight.

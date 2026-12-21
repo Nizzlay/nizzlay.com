@@ -13,9 +13,9 @@ lang = "nl"
 
 Versie 2 van [OmniFocus](https://www.omnigroup.com/omnifocus) voor de Mac is inmiddels alweer een tijdje uit. Met een berg nieuwe features, zoals bijvoorbeeld Review en Forecast. Daarnaast is er een geweldige design upgrade.
 
-Maar al sinds de beta van OmniFocus 2 is er [veel discussie](https://discourse.omnigroup.com/t/how-can-the-data-density-be-improved/86) over de "data dichtheid" van het nieuwe design. Alles nam gewoon teveel ruimte in. Zeker op een wat kleiner scherm, zoals een MacBook Air, heb je hier last van.
+Maar al sinds de beta van OmniFocus 2 is er [veel discussie](https://discourse.omnigroup.com/t/how-can-the-data-density-be-improved-omnifocus-2-3-added-custom-columns-layout/86) over de "data dichtheid" van het nieuwe design. Alles nam gewoon teveel ruimte in. Zeker op een wat kleiner scherm, zoals een MacBook Air, heb je hier last van.
 
-Daarom heeft de Omni Group een "hack" [uitgebracht](https://discourse.omnigroup.com/t/alternate-layout-which-displays-everything-on-one-line-with-status-circles-on-the-left/1697). Een verborgen instelling, om de data dichtheid te verbeteren.
+Daarom heeft de Omni Group een "hack" [uitgebracht](https://discourse.omnigroup.com/t/compact-layout-displays-info-on-one-line-w-status-circles-on-the-left-edit-now-available-in-2-3-omnifocus-preferences-layout-custom-columns/1697). Een verborgen instelling, om de data dichtheid te verbeteren.
 
 {{< image src="/OmniFocus-2-Compacte-Layout.png" alt="OmniFocus 2 Compacte Layout" />}}
 

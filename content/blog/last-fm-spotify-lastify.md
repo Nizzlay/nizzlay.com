@@ -11,9 +11,9 @@ tags = ["Lifehacking"]
 lang = "nl"
 +++
 
-De echte diehard [Spotify](http://www.spotify.com/nl/) & [Last.FM](http://last.fm/) gebruikers denken nu "HA! Maar dat wist ik al lang, dat staat gewoon [op de site van Spotify!](http://www.spotify.com/nl/about/spotify-on-the-web/spotify-last-fm/)" Nou ehm, ja, daar staat ook een Lastify, maar die is bij lange na niet zo tof als de [Lastify](http://lastify.nl/) die ik bedoel.
+De echte diehard [Spotify](https://open.spotify.com/) & [Last.FM](https://www.last.fm/) gebruikers denken nu "HA! Maar dat wist ik al lang, dat staat gewoon [op de site van Spotify!](https://www.spotify.com/nl/about/spotify-on-the-web/spotify-last-fm/)" Nou ehm, ja, daar staat ook een Lastify, maar die is bij lange na niet zo tof als de [Lastify](https://web.archive.org/web/20101206011135/http://www.lastify.nl:80/) die ik bedoel.
 
-Een paar dagen terug zag ik [deze tweet van Frank Raterink](http://twitter.com/frankraterink/status/9185906191765504):
+Een paar dagen terug zag ik deze tweet van Frank Raterink:
 
 > #Lifehack'ers opgelet: Recommendations van #Lastfm in #Spotify afspelen: dat kan: http://lastify.nl
 

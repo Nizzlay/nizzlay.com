@@ -11,9 +11,9 @@ tags = ["Focus"]
 lang = "nl"
 +++
 
-Een geniaal stukje software dat nog heel nieuw, maar wel helemaal geweldig is: [Ommwriter](http://www.ommwriter.com/).
+Een geniaal stukje software dat nog heel nieuw, maar wel helemaal geweldig is: [Ommwriter](https://ommwriter.com/).
 
-Ommwriter is (net als [WriteRoom](https://lifehacking.nl/mac/writeroom-om-rustig-te-schrijven/)) een zo minimalistisch mogelijke full screen tekstverwerker. Denk hierbij "Ik moet tekst produceren" en niet "Ik wil mijn opmaak zus en zo regelen". Ommwriter heeft namelijk niet de opties zoals Microsoft Word, Apple's Pages of OpenOffice.org om je tekst mooi te maken met allerlei fonts en kleurtjes. Ommwriter heeft geen opties voor opmaak, nou ja, je kunt instellen hoe ommwriter zelf eruit ziet en dus ook de tekst veranderen, maar dan nog ziet alle tekst er het zelfde uit, geen dik of schuin gedrukte woorden of iets dergelijks.
+Ommwriter is (net als [WriteRoom](https://web.archive.org/web/20100113015453/http://lifehacking.nl:80/mac/writeroom-om-rustig-te-schrijven/)) een zo minimalistisch mogelijke full screen tekstverwerker. Denk hierbij "Ik moet tekst produceren" en niet "Ik wil mijn opmaak zus en zo regelen". Ommwriter heeft namelijk niet de opties zoals Microsoft Word, Apple's Pages of OpenOffice.org om je tekst mooi te maken met allerlei fonts en kleurtjes. Ommwriter heeft geen opties voor opmaak, nou ja, je kunt instellen hoe ommwriter zelf eruit ziet en dus ook de tekst veranderen, maar dan nog ziet alle tekst er het zelfde uit, geen dik of schuin gedrukte woorden of iets dergelijks.
 
 Full screen minimalistische tekstverwerkers zijn helemaal hip op het moment, ze zorgen dat je je beter kunt focussen op de tekst die je aan het typen bent, Pages kan het, WriteRoom kan het ook maar is mij net iets te geeky met die terminal look. Maar Ommwriter is méér! Ommwriter heeft namelijk ook geluid, en het is het geluid dat Ommwriter uniek en naar mijn mening veel beter maakt dan de rest.
 

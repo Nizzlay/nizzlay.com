@@ -17,7 +17,7 @@ Nizzlay is me, Niels. I'm a 30-something-old[^1] dude from Dordrecht, Netherland
 Let me introduce myself with a bunch of bulletpoints.
 
 ## Personality
-- Apparently have a [INTJ-A](https://www.16personalities.com/profiles/c611f87e457a5) personality, for whatever that's worth.
+- Apparently have a INTJ-A personality, for whatever that's worth.
 - Try to have indifferent as my default mood. Or "Stoic", if you want to be trendy about it.
 - Dutch directness applies.
 - Will not go with the consensus, especially if that is the main argument.

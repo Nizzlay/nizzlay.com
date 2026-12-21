@@ -11,9 +11,9 @@ tags = ["Lifehacking"]
 lang = "nl"
 +++
 
-Als je meerdere computers hebt is het vaak een gedoe om altijd de juiste bestanden beschikbaar te hebben, dit kan je oplossen door dingen als [Dropbox](http://lifehacking.nl/web20/dropbox-maakt-bestanden-delen-eenvoudig/) en [Evernote](http://lifehacking.nl/web20/evernote/) te gebruiken. Lastiger is het om de applicaties synchroon te houden, er zijn wel applicaties die het ondersteunen om via het web te synchroniseren maar helaas zijn dit lang niet alle applicaties.
+Als je meerdere computers hebt is het vaak een gedoe om altijd de juiste bestanden beschikbaar te hebben, dit kan je oplossen door dingen als [Dropbox](https://web.archive.org/web/20100227092146/http://lifehacking.nl:80/web20/dropbox-maakt-bestanden-delen-eenvoudig/) en [Evernote](https://web.archive.org/web/20140111210546/http://lifehacking.nl/web20/evernote/) te gebruiken. Lastiger is het om de applicaties synchroon te houden, er zijn wel applicaties die het ondersteunen om via het web te synchroniseren maar helaas zijn dit lang niet alle applicaties.
 
-Aangezien ik [TextExpander](http://www.smileonmymac.com/TextExpander/) en [Things](http://culturedcode.com/things/) allebei heel vaak gebruik wilde ik deze graag synchroon houden, zowel op mijn MacBook Pro als op mijn Mac Pro (en Things ook nog op iPhone). Eerste poging was bij Things om deze te syncen van mijn Mac Pro naar mijn iPhone, en dan daarna van iPhone naar MacBook Pro, allemaal handmatig. Dat werkte niet zo geweldig. Gelukkig heb ik een betere oplossing gevonden, en die werkt voor (bijna?) alle applicaties.
+Aangezien ik [TextExpander](http://www.smileonmymac.com/TextExpander/) en [Things](https://culturedcode.com/things/) allebei heel vaak gebruik wilde ik deze graag synchroon houden, zowel op mijn MacBook Pro als op mijn Mac Pro (en Things ook nog op iPhone). Eerste poging was bij Things om deze te syncen van mijn Mac Pro naar mijn iPhone, en dan daarna van iPhone naar MacBook Pro, allemaal handmatig. Dat werkte niet zo geweldig. Gelukkig heb ik een betere oplossing gevonden, en die werkt voor (bijna?) alle applicaties.
 
 Op de Mac (en volgens mij op Linux ook) is het zo dat de meeste applicaties hun gebruikte data opslaan in een los mapje ergens in de home directory. Door die data te verplaatsen naar Dropbox en vervolgens met een symlink aan te geven dat de dropbox versie gebruikt moet worden kan je via dropbox synchroniseren.
 
@@ -21,7 +21,7 @@ Hoe moet dit? Ik zal het uitleggen met als voorbeeld TextExpander. 🙂
 
 ## Vooraf
 
-1. Installeer [Dropbox](https://www.dropbox.com/referrals/NTI0MTA0OTI5) (referral link, gratis 250MB extra) op beide computers
+1. Installeer Dropbox (referral link, gratis 250MB extra) op beide computers
 2. Installeer de applicatie op beide computers
 3. Zorg dat de applicaties dezelfde versie zijn (weet niet of dit verplicht is, maar is sowieso handig)
 

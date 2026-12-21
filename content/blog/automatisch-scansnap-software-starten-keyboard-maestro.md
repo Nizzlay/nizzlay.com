@@ -11,7 +11,7 @@ tags = ["Lifehacking", "Automation"]
 lang = "nl"
 +++
 
-Bij Lifehacking hebben we het al vaker gehad over de [ScanSnap scanner](https://lifehacking.nl/spullen/kan-een-scanner-ook-een-lifehack-zijn-hintals-het-zoveel-tijd-bespaart-als-deze-zeker/). Een geweldig ding, volgens ons. Met één nadeel: De software moet aanstaan voor hij überhaupt iets wil scannen.
+Bij Lifehacking hebben we het al vaker gehad over de [ScanSnap scanner](https://web.archive.org/web/20131029221848/http://lifehacking.nl:80/spullen/kan-een-scanner-ook-een-lifehack-zijn-hintals-het-zoveel-tijd-bespaart-als-deze-zeker/). Een geweldig ding, volgens ons. Met één nadeel: De software moet aanstaan voor hij überhaupt iets wil scannen.
 
 Verstrooid als ik ben heb ik al een paar keer iets geprobeerd te scannen zonder dat die software aanstond. Dan kan je lang wachten, want de scanner doet namelijk helemaal niets.
 

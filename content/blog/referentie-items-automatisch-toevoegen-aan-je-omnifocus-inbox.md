@@ -17,7 +17,7 @@ Of andersom. Je ziet een bestand, weet dat er een taak bij hoort en het bestand 
 
 Gaten in je GTD systeem, in beide gevallen.
 
-Gelukkig herken ikzelf dat probleem ook, en ben ik een Lifehacker, dus gaan we dat oplossen. Oplossen met Hazel, en een stukje AppleScript. Zie het als een soort vervolg op het artikel van Jos, hij schreef over "[GTD ticklers direct scannen naar Omnifocus (Mac only)](https://lifehacking.nl/algemeen/workflow-tip-gtd-ticklers-direct-scannen-naar-omnifocus-mac-only/)"
+Gelukkig herken ikzelf dat probleem ook, en ben ik een Lifehacker, dus gaan we dat oplossen. Oplossen met Hazel, en een stukje AppleScript. Zie het als een soort vervolg op het artikel van Jos, hij schreef over "[GTD ticklers direct scannen naar Omnifocus (Mac only)](https://web.archive.org/web/20130812043459/http://lifehacking.nl/algemeen/workflow-tip-gtd-ticklers-direct-scannen-naar-omnifocus-mac-only/)"
 
 In Hazel heb ik een regel aangemaakt dat alles wat ik in Finder het label 'Paars' geef, wordt verplaatst naar mijn 'Referentie' mapje:
 

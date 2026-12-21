@@ -13,7 +13,7 @@ lang = "nl"
 
 Product management in mijn werk doe ik voornamelijk via Gitlab. Op basis van wat boards, en een flow, die ik zelf heb bedacht. Grotendeels agile/scrum, met wat lessen uit mijn GTD verleden. Volledig transparant voor het gehele team.
 
-In principe gebruik ik 3 losse boards om het overzichtelijk te houden, maar het is één overkoepelend proces wat ik eventueel ook op 1 enkel kanban board zou kunnen plaatsen (maar dan moet je zoveel scrollen). Het geheel maakt vooral gebruik van [scoped labels](https://docs.gitlab.com/ee/user/project/labels.html#scoped-labels), om ervoor te zorgen dat een issue zicht altijd maar in één stap binnen het proces kan bevinden.
+In principe gebruik ik 3 losse boards om het overzichtelijk te houden, maar het is één overkoepelend proces wat ik eventueel ook op 1 enkel kanban board zou kunnen plaatsen (maar dan moet je zoveel scrollen). Het geheel maakt vooral gebruik van [scoped labels](https://docs.gitlab.com/user/project/labels/#scoped-labels), om ervoor te zorgen dat een issue zicht altijd maar in één stap binnen het proces kan bevinden.
 
 Issues zijn als zaadjes die je plant, en water geeft zodat ze groeien. Stapje voor stapje komen de issues verder in het proces. Met als doel dat je uiteindelijk een mooi product ontwikkelt.
 
@@ -95,7 +95,7 @@ Alle issues waar op dit moment actief aan gewerkt wordt door de teamleden. In pr
 
 De code voor issue wordt ontwikkeld in een aparte eigen branch. Vanaf het moment dat de eerste letter code is geschreven, en de eerste commit is gedaan, wordt een draft merge request geopend. Zodat het hele team ten alle tijde kunnen zien wat iedereen aan het bouwen is, en geautomatiseerde tests continue kunnen lopen.
 
-Op het moment dat alle benodigde code geschreven is, aan alle acceptatie criteria is voldaan, en (unit) tests zijn toegevoegd.. Dan gaat het issue door naar de code review. Dit is het moment dat de merge request van status draft wordt afgehaald, en dat de andere teamleden actief wordt gevraagd om kritisch naar de code te kijken. Om het voor de teamleden te versimpelen hebben we hiervoor ook [sonarcloud](https://sonarcloud.io/) geimplementeerd, zodat code review deels geautomatiseerd is en teamleden zich kunnen focussen op de diepgaandere review.
+Op het moment dat alle benodigde code geschreven is, aan alle acceptatie criteria is voldaan, en (unit) tests zijn toegevoegd.. Dan gaat het issue door naar de code review. Dit is het moment dat de merge request van status draft wordt afgehaald, en dat de andere teamleden actief wordt gevraagd om kritisch naar de code te kijken. Om het voor de teamleden te versimpelen hebben we hiervoor ook [sonarcloud](https://www.sonarsource.com/products/sonarqube/cloud/) geimplementeerd, zodat code review deels geautomatiseerd is en teamleden zich kunnen focussen op de diepgaandere review.
 
 ### QA
 

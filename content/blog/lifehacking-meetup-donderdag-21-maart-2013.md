@@ -18,7 +18,7 @@ De details voor deze meetup zijn ongeveer als volgt:
 - **Wat**: Lifehacking Meetup
 - **Wanneer**: Donderdag 21 maart 2013
 - **Hoe laat**: Vanaf een uurtje of 10 's ochtends
-- **Waar**: [Seats2Meet Amersfoort](http://www.seats2meet.com/locations/322/Seats2meet_com_station_Amersfoort) (op het NS Station)
+- **Waar**: [Seats2Meet Amersfoort](https://web.archive.org/web/20121129054819/http://www.seats2meet.com:80/locations/322/Seats2meet_com_station_Amersfoort) (op het NS Station)
 - **Kosten**: Gratis
 - **Voor Wie**: Voor iedereen die ooit nagedacht heeft over hoe dingen 'slimmer' kunnen
 
@@ -26,8 +26,8 @@ Hoe ziet zo'n meetup eruit? We hebben geen officieel programma, er zijn geen lez
 
 De meetup duurt ongeveer de hele dag. En je kan te allen tijde inlopen, of juist weer opstappen. Wij zorgen dat er altijd op z'n minst iemand aanwezig is. Seats2Meet zorgt voor een lunch. Na afloop zoeken we vaak een kroeg om de hoek op.
 
-Zin in? Dan vinden we het fijn als je aangeeft dat je erbij bent (dan kun je ook gelijk zien wie er nog meer komen). Dat kan bij [het Facebook Event](https://www.facebook.com/events/464963280237418/), en/of bij [het Google+ Event](http://plus.google.com/events/ce4rtd6779n3rtdbjq1p2ivi9b8). En schroom niet om nog meer mensen mee te nemen om ze kennis te laten maken met Lifehacking! 😉
+Zin in? Dan vinden we het fijn als je aangeeft dat je erbij bent (dan kun je ook gelijk zien wie er nog meer komen). Dat kan bij [het Facebook Event](https://www.facebook.com/events/464963280237418/), en/of bij het Google+ Event. En schroom niet om nog meer mensen mee te nemen om ze kennis te laten maken met Lifehacking! 😉
 
-Ohja, bij Seats2Meet vinden ze het ook fijn als je even aangeeft dat je komt, dat kun je doen door even een [gratis 'workspace' te boeken](http://www.seats2meet.com/). Op zich zijn de tijden die je aangeeft redelijk vrijblijvend, maar ze hebben die gegevens wel nodig om te zorgen voor voldoende lunch.
+Ohja, bij Seats2Meet vinden ze het ook fijn als je even aangeeft dat je komt, dat kun je doen door even een [gratis 'workspace' te boeken](https://www.seats2meet.com/nl). Op zich zijn de tijden die je aangeeft redelijk vrijblijvend, maar ze hebben die gegevens wel nodig om te zorgen voor voldoende lunch.
 
 We zien je graag de 21ste in Seats2Meet Amersfoort!

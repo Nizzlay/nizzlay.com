@@ -14,7 +14,7 @@ katex = true
 
 Vandaag viel me iets nieuws op bij marktplaats. Ze willen eco-credits scoren door aan te geven dat ik goed bezig ben als ik tweedehands spulletjes koop.
 
-![](/SCR-20221018-n4h.png)
+![Schermafbeelding van Marktplaats: "Goed bezig, wereldveranderaar! Je bespaart gemiddeld 26.9 kg aan CO2-uitstoot door tweedehands te kopen in deze categorie. Dat staat gelijk aan van Amsterdam naar Breda rijden met een benzineauto."](/SCR-20221018-n4h.png)
 
 Tot op een bepaald niveau kan ik daar wel in mee gaan. Het komt logisch over. Tweedehands is waarschijnlijk beter voor het milieu dan nieuw. Helemaal niets kopen zou dan waarschijnlijk zelfs nog iets beter zijn.
 
@@ -33,8 +33,8 @@ Daarnaast heb ik een gezond wantrouwen naar marketing van corporates. Dus ik heb
 **De feiten**:
 - Benzine weegt 0.755 kilogram per liter (volgens [Wikipedia](https://en.wikipedia.org/wiki/Gasoline#Density))
 - Een benzine auto rijd gemiddeld 15 kilometer met 1 liter benzine (volgens [autoweek](https://www.autoweek.nl/verbruiksmonitor/))
-- De route "Amsterdam" naar "Breda" is 106 kilometer (volgens [Google Maps](https://goo.gl/maps/uUrEYouLu3eoZVx67))
-- De verbranding van een liter benzine veroorzaakt 2269 gram CO2 (volgens [ANWB](https://www.anwb.nl/auto/nieuws-en-tips/alles-over-uitstoot))
+- De route "Amsterdam" naar "Breda" is 106 kilometer (volgens [Google Maps](https://www.google.nl/maps/dir/Amsterdam/Breda/@51.9645634,4.2529927,9z/data=!3m1!4b1!4m18!4m17!1m5!1m1!1s0x47c63fb5949a7755:0x6600fd4cb7c0af8d!2m2!1d4.9041389!2d52.3675734!1m5!1m1!1s0x47c6a1b47e17d16d:0xe5057ea284d71b41!2m2!1d4.768323!2d51.5719149!2m3!6e0!7e2!8j1666107600!3e0?hl=en&shorturl=1&ucbcb=1))
+- De verbranding van een liter benzine veroorzaakt 2269 gram CO2 (volgens [ANWB](https://www.anwb.nl/auto/brandstof/uitstoot))
 
 Op basis van die feiten kun je dus zeggen dat voor die trip van 106 kilometer ongeveer 7 liter benzine nodig is. 
 

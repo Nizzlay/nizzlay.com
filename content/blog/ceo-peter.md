@@ -11,7 +11,7 @@ tags = ["Critical Thinking", "Business"]
 lang = "nl"
 +++
 
-Op LinkedIn loopt momenteel een campagne. Vrouwen die [hun naam aanpassen naar Peter](https://www.womeninc.nl/actueel/mijn-naam-is-peter), omdat zij vinden dat vrouwen sterk ondervertegenwoordigd zijn als CEO.
+Op LinkedIn loopt momenteel een campagne. Vrouwen die [hun naam aanpassen naar Peter](https://womeninc.nl/campagne/mijn-naam-is-peter/), omdat zij vinden dat vrouwen sterk ondervertegenwoordigd zijn als CEO.
 
 Volgens de cijfers van de campagne hebben 'slechts' 14% van de 100 grootste bedrijven van Nederland een vrouwelijke CEO. De actie pleit voor meer vrouwelijke CEO's, met allerlei prima argumenten wat betreft de voordelen. De organisatie heeft de ambitie om van 14% naar 50% te gaan. Netjes in balans.
 
@@ -19,7 +19,7 @@ Los van het feit dat een CEO iets meer kwalificaties nodig heeft dan man/vrouw, 
 
 50/50, klinkt op zich niet onredelijk. Volgens CBS hebben we zo'n 6.564.000 mannen, en 6.549.000 vrouwen in Nederland. De verdeling mensen is gelijk, dus zou aantal CEO's ook gelijk moeten zijn.. Toch?
 
-Op zich wel interessant om eens naar de cijfers te kijken. Ik heb wat cijfers [opgezocht bij het CBS](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82309NED/table?ts=1643290136113), Q2 2021 was het meest recente wat ze hadden.
+Op zich wel interessant om eens naar de cijfers te kijken. Ik heb wat cijfers [opgezocht bij het CBS](https://opendata.cbs.nl/#/CBS/nl/dataset/82309NED/table?ts=1643290136113), Q2 2021 was het meest recente wat ze hadden.
 
 Als we er vanuit gaan dat CEO voor één van de 100 grootste bedrijven van Nederland een voltijd functie is, en dat je toch minstens wel *iets* van ervaring nodig hebt kun je de cijfers gebruiken van voltijd werkenden, tussen de leeftijd 34 en 65.
 

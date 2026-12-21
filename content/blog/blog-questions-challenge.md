@@ -7,7 +7,7 @@ description = "Not much of a challenge, more an a-sync interview: why I started 
 [taxonomies]
 +++
 
-Apparently this was started by [Brandon](https://brandons-journal.com/bear-blog-questions-challenge/), made a bit more generic by [Kev](https://kevquirk.com/blog/blog-questions-challenge), but I saw it first in a post by [Mijndert](https://mijndertstuij.nl/posts/blog-questions-challenge/). A blog questions challenge.
+Apparently this was started by [Brandon](https://web.archive.org/web/20250416002844/https://brandons-journal.com/bear-blog-questions-challenge/), made a bit more generic by [Kev](https://kevquirk.com/blog-questions-challenge), but I saw it first in a post by [Mijndert](https://mijndertstuij.nl/posts/blog-questions-challenge/). A blog questions challenge.
 
 Truth be told, it's not much of a challenge, more a couple of questions like an a-sync interview. But I'm always fascinated by the why behind things, so it's fun nonetheless.
 

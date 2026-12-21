@@ -23,7 +23,7 @@ Twitter is een internetdienst waarbij gebruikers korte berichtjes publiceren van
 
 {{< youtube id="ddO9idmax0o" />}}
 
-Lees [wikipedia](https://nl.wikipedia.org/wiki/Twitter), [en](http://lifehacking.nl/productiviteit-tips/haal-meer-uit-twitter/) [deze](https://www.eenmanierom.nl/twitter/) [artikels](https://www.bright.nl/uitlegparty/uitlegparty-twitter-voor-gevorderden).
+Lees [wikipedia](https://nl.wikipedia.org/wiki/Twitter), [en](https://web.archive.org/web/20141225123857/http://lifehacking.nl:80/productiviteit-tips/haal-meer-uit-twitter/) [deze](https://www.eenmanierom.nl/twitter/) [artikels](https://web.archive.org/web/20160306032139/https://www.bright.nl/uitlegparty/uitlegparty-twitter-voor-gevorderden).
 
 ## Hype?
 
@@ -59,7 +59,7 @@ Het is dus ook om die reden dat de meeste marketing en spam via Twitter keihard 
 
 ## Nobelprijs van de Vrede
 
-De veel indruk makende woorden van [Martijn Aslander](https://www.martijnaslander.nl/) “wat mij betreft verdient Twitter de nobelprijs van de Vrede”, en ik ben het met hem eens. Voor iedereen in paniek raakt over de uitspraak zal ik dit even toelichten. Het is zo dat de meeste conflicten en problemen ontstaan door miscommunicaties, ik heb hier geen statistieken van maar kijk maar eens naar je eigen ervaringen. Aslander heeft hiervoor het voorbeeld over dat spelletje dat iemand in de zaal iets ingefluisterd krijgt en dat dan moet doorgeven aan de persoon naast hem/haar en die persoon ook weer aan de persoon ernaast, tegen de tijd dat we aan de andere kant van de zaal zijn is het meestal zo dat het een hele andere zin is geworden. Dit is niet het geval met Twitter, Twitter heeft hier namelijk een prachtige oplossing voor die wij ReTweets noemen. ReTweets worden aangegeven met de letters ‘RT’ en de gebruikersnaam van wie het originele bericht was, hierdoor kan je het exacte bericht én wie het zei direct doorgeven aan al jou followers. Natuurlijk kan er nog steeds opzettelijke miscommunicatie ontstaan maar dan nog kan je nagaan of die persoon dat wel echt gezegd heeft door simpelweg op de gebruikersnaam van die persoon te klikken.
+De veel indruk makende woorden van [Martijn Aslander](https://martijnaslander.nl/) “wat mij betreft verdient Twitter de nobelprijs van de Vrede”, en ik ben het met hem eens. Voor iedereen in paniek raakt over de uitspraak zal ik dit even toelichten. Het is zo dat de meeste conflicten en problemen ontstaan door miscommunicaties, ik heb hier geen statistieken van maar kijk maar eens naar je eigen ervaringen. Aslander heeft hiervoor het voorbeeld over dat spelletje dat iemand in de zaal iets ingefluisterd krijgt en dat dan moet doorgeven aan de persoon naast hem/haar en die persoon ook weer aan de persoon ernaast, tegen de tijd dat we aan de andere kant van de zaal zijn is het meestal zo dat het een hele andere zin is geworden. Dit is niet het geval met Twitter, Twitter heeft hier namelijk een prachtige oplossing voor die wij ReTweets noemen. ReTweets worden aangegeven met de letters ‘RT’ en de gebruikersnaam van wie het originele bericht was, hierdoor kan je het exacte bericht én wie het zei direct doorgeven aan al jou followers. Natuurlijk kan er nog steeds opzettelijke miscommunicatie ontstaan maar dan nog kan je nagaan of die persoon dat wel echt gezegd heeft door simpelweg op de gebruikersnaam van die persoon te klikken.
 
 ## Obama
 
@@ -85,7 +85,7 @@ Als je de meerwaarde van Twitter Search nog niet helemaal begrijpt wil ik advise
 
 Zoals ook al in bovenstaand filmpje werd aangehaald kunnen #hash tags heel handig zijn om aan te geven dat jou tweet gerelateerd is aan een bepaald onderwerp. Hierdoor kan je makkelijk een overzicht krijgen van alle tweets over een bepaald onderwerp, of kan je een afkorting gebruiken om tekens te besparen.
 
-Wel is het zo dat je soms denkt “Wat betekent dat # in die Tweet toch?”, als je dit dan niet uit de context van de tweet kan opmaken, en ook niet uit de context van de andere tweets die dezelfde #tag gebruiken. Dan kan je altijd nog kijken op bijvoorbeeld [tagdef](https://tagdef.com/nl/).
+Wel is het zo dat je soms denkt “Wat betekent dat # in die Tweet toch?”, als je dit dan niet uit de context van de tweet kan opmaken, en ook niet uit de context van de andere tweets die dezelfde #tag gebruiken. Dan kan je altijd nog kijken op bijvoorbeeld [tagdef](https://web.archive.org/web/20110511162653/http://tagdef.com:80/nl).
 
 ## Hoe kunnen bedrijven profiteren van Twitter?
 

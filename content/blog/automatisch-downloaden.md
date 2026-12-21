@@ -11,14 +11,14 @@ tags = ["Lifehacking", "Automation"]
 lang = "nl"
 +++
 
-TV kijken gelijk staat aan zo’n [16 uur inefficiëntie per week](https://lifehacking.nl/televisie-16-uur-inefficientie-per-week/). “Maar sommige series zijn zo leuk!” Ok, daar ben ik het in sommige gevallen wel mee eens. Geen probleem dan zorgen we toch dat die afleveringen automatisch gedownload worden zodat je dat kan kijken, zonder reclame, wanneer het jou uitkomt. 😉
+TV kijken gelijk staat aan zo’n [16 uur inefficiëntie per week](https://web.archive.org/web/20220930225306/https://lifehacking.nl/televisie-16-uur-inefficientie-per-week/). “Maar sommige series zijn zo leuk!” Ok, daar ben ik het in sommige gevallen wel mee eens. Geen probleem dan zorgen we toch dat die afleveringen automatisch gedownload worden zodat je dat kan kijken, zonder reclame, wanneer het jou uitkomt. 😉
 
 Over het algemeen zijn er onder de downloaders 2 richtingen: Nieuwsgroepen, ook wel usenet genoemd, waarbij je gebruik maakt van NZB’s. En Torrents. Ik heb het automatisch downloaden voor allebei de richtingen uitgezocht en zal deze post dus opsplitsen in deze 2 gedeeltes. Als je de ene niet gebruikt kan je de andere richting proberen. Als je het van allebei geen verstand hebt is het misschien handig als je dit eerst even uitzoekt voor je het gaat automatiseren.
 
 ## Automatisch downloaden, via Nieuwsgroepen
 
-1. Om automatisch te downloaden via Nieuwsgroepen heb je het programma [SABnzbd+](http://sabnzbd.org/) nodig, dit programma is gratis en beschikbaar voor alle systemen.
-2. Vervolgens heb je een RSS feed met NZB’s nodig. Deze moet je toevoegen in je SABnzbd+. Zoek bijvoorbeeld de serie die je wilt volgen bij [nzbindex.nl](https://nzbindex.nl), en pas zo veel mogelijk filters toe. Als voorbeeld neem ik The Big Bang Theory. Genereer vervolgens de RSS feed. Dan krijg je bijvoorbeeld dit: `https://nzbindex.nl/search/rss?q=The+Big+Bang+Theory&max=250&minage=0&maxage=1000&hidespam=1&hidepassword=1&sort=agedesc&minsize=0&maxsize=0&complete=1&hidecross=0&hasNFO=0&poster=&g[]=720`
+1. Om automatisch te downloaden via Nieuwsgroepen heb je het programma [SABnzbd+](https://sabnzbd.org/) nodig, dit programma is gratis en beschikbaar voor alle systemen.
+2. Vervolgens heb je een RSS feed met NZB’s nodig. Deze moet je toevoegen in je SABnzbd+. Zoek bijvoorbeeld de serie die je wilt volgen bij [nzbindex.nl](https://nzbindex.nl/search), en pas zo veel mogelijk filters toe. Als voorbeeld neem ik The Big Bang Theory. Genereer vervolgens de RSS feed. Dan krijg je bijvoorbeeld dit: `https://nzbindex.nl/search/rss?q=The+Big+Bang+Theory&max=250&minage=0&maxage=1000&hidespam=1&hidepassword=1&sort=agedesc&minsize=0&maxsize=0&complete=1&hidecross=0&hasNFO=0&poster=&g[]=720`
 3. Nu moet je een filter maken in SABnzbd+ zodat hij snapt dat je alleen specifieke nzb's wilt hebben.
    1. Kijk goed naar de naamgeving van de NZB’s, zoals je die kan zien bij de resultaten van stap 2.
    2. Houd je filter zo algemeen mogelijk, anders kan het zo zijn dat het volgende week niet werkt.

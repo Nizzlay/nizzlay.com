@@ -19,7 +19,7 @@ De visie/missie is op zich prima. Er is veel verkeer, files zijn niet fijn, en p
 
 Mijn probleem zit vooral in *hoe*.
 
-Recent in het nieuws dat The Boring Company hun eerste "loop" hebben geopend: [LAS VEGAS CONVENTION CENTER (LVCC) LOOP](https://www.boringcompany.com/lvcc).
+Recent in het nieuws dat The Boring Company hun eerste "loop" hebben geopend: [LAS VEGAS CONVENTION CENTER (LVCC) LOOP](https://www.boringcompany.com/projects/las-vegas-convention-center-loop).
 
 {{< image src="/LVCC.jpg" alt="LAS VEGAS CONVENTION CENTER (LVCC) LOOP" />}}
 

@@ -13,7 +13,7 @@ pub const PROFILE_URL: &str = "/about/";
 pub type PageCheck = fn(&str, &Page) -> Vec<String>;
 pub type SiteCheck = fn(&Site) -> Vec<String>;
 
-pub const PAGE_CHECKS: &[PageCheck] = &[og_type, one_h1, description_length, og_fields, ld_json];
+pub const PAGE_CHECKS: &[PageCheck] = &[og_type, one_h1, description_length, og_fields, ld_json, img_alt];
 pub const SITE_CHECKS: &[SiteCheck] = &[sitemap_lastmod];
 
 /// A blog post: `/blog/<slug>/`.
@@ -62,6 +62,18 @@ fn one_h1(url: &str, page: &Page) -> Vec<String> {
         1 => vec![],
         n => vec![format!("{url}: {n} <h1> elements, want 1")],
     }
+}
+
+/// Every `<img>` has a non-empty `alt`, for screen readers and image search.
+fn img_alt(url: &str, page: &Page) -> Vec<String> {
+    page.imgs
+        .iter()
+        .filter(|img| img.get("alt").is_none_or(|a| a.trim().is_empty()))
+        .map(|img| {
+            let src = img.get("src").map_or("(no src)", String::as_str);
+            format!("{url}: <img src=\"{src}\"> has no alt text")
+        })
+        .collect()
 }
 
 fn description_length(url: &str, page: &Page) -> Vec<String> {
@@ -309,6 +321,15 @@ mod tests {
         assert_eq!(one_h1("/a/", &Page::parse("<p>none")).len(), 1);
         assert!(one_h1("/a/", &Page::parse("<h1>a</h1>")).is_empty());
         assert_eq!(one_h1("/a/", &Page::parse("<h1>a</h1><h1>b</h1>")).len(), 1);
+    }
+
+    #[test]
+    fn images_need_alt_text() {
+        assert!(img_alt("/a/", &Page::parse(r#"<img src=a alt="a cat">"#)).is_empty());
+        assert!(img_alt("/a/", &Page::parse("<p>no images")).is_empty());
+        assert_eq!(img_alt("/a/", &Page::parse("<img src=a>")).len(), 1);
+        assert_eq!(img_alt("/a/", &Page::parse(r#"<img src=a alt="">"#)).len(), 1);
+        assert_eq!(img_alt("/a/", &Page::parse(r#"<img src=a alt="  ">"#)).len(), 1);
     }
 
     fn described(chars: usize) -> Page {

@@ -14,11 +14,11 @@ lang = "nl"
 
 ![TEDxYouth@Amsterdam](/TEDx_logo_Youthamsterdam.png)
 
-Afgelopen zondag 20 november hebben de [21 Learners](http://innovatie.kennisnet.nl/tag/21-learners/) (waar ik er één van ben) tijdens [TEDxYouth](http://www.tedxyouthamsterdam.nl/) samen met [Kennisnet](http://www.kennisnet.nl/) een workshop gegeven over “21st Century Skills”. Dat onderwerp zijn we als 21 Learners al zo’n half jaar mee bezig. Nouja eigenlijk niet per se met het onderwerp, dat stelt opzich weinig voor, maar gaat het vooral om HOE krijgen we het onderwijs zo ver dat ze er wat mee gaan doen.
+Afgelopen zondag 20 november hebben de [21 Learners](https://web.archive.org/web/20110813171556/http://innovatie.kennisnet.nl/tag/21-learners) (waar ik er één van ben) tijdens [TEDxYouth](https://web.archive.org/web/20111123010920/http://www.tedxyouthamsterdam.nl:80/) samen met [Kennisnet](https://www.kennisnet.nl/) een workshop gegeven over “21st Century Skills”. Dat onderwerp zijn we als 21 Learners al zo’n half jaar mee bezig. Nouja eigenlijk niet per se met het onderwerp, dat stelt opzich weinig voor, maar gaat het vooral om HOE krijgen we het onderwijs zo ver dat ze er wat mee gaan doen.
 
 Tijdens de TEDxYouth heb ik, samen met [Pauline](https://www.linkedin.com/in/paulinepvos/) en [Stephanie](https://linkedin.com/in/stephanie-ottenheijm-902503), een workshop gegeven over één van deze skills, namelijk: Kritisch Denken.
 
-Om te beginnen stond ik samen met Pauline op het podium en hebben we [een aantal filmpjes laten zien](https://docs.google.com/present/edit?id=0AQgSMCmCJO71ZGZodHp6NnhfN2QyZ3ZwY2dy), waarbij we aan het publiek vroegen of ze dachten dat dit “echt” was. Daarmee wilden we aantonen dat je niet zomaar alles kan geloven, hoe echt het er ook uit kan zien.
+Om te beginnen stond ik samen met Pauline op het podium en hebben we een aantal filmpjes laten zien, waarbij we aan het publiek vroegen of ze dachten dat dit “echt” was. Daarmee wilden we aantonen dat je niet zomaar alles kan geloven, hoe echt het er ook uit kan zien.
 
 Vervolgens praktisch aan de slag. Het publiek werd opgedeeld in groepjes en ieder groepje ging aan de slag met een andere skill. Het was vooral de bedoeling dat we uiteindelijk met een extreem praktisch voorbeeld komen waarmee een school morgen al aan de slag zou kunnen met de skill “Kritisch Denken”.
 

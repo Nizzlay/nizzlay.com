@@ -21,7 +21,7 @@ So I've set some things up for that.
 
 Initially I wanted to use [EchoFeed](https://echofeed.app/), but for some reason it couldn't fetch the RSS feed. 🤷‍♂️
 
-So I decided to use [MastoRSSbot](https://github.com/marketplace/actions/mastorssbot) as a GitHub action in the repository. 
+So I decided to use [MastoRSSbot](https://github.com/marketplace/actions/mastofeedbot) as a GitHub action in the repository. 
 
 Their example assumes you'd set it up as a cronjob, but that seemed a bit wasteful. It might be days, or weeks, before I post anything new. Since I can guarantee there won't be anything new as long as the deploy pipeline hasn't run, might as well trigger it on a merge to `main` instead, and make sure it depends on the fact that the updated site has been published.
 

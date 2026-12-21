@@ -25,7 +25,7 @@ Tech stack deze keer:
 - Amazon S3
 - Amazon Route 53
 - Amazon CloudFront
-- Hugo, met [cactus theme](https://github.com/Nizzlay/hugo-theme-cactus)
+- Hugo, met [cactus theme](https://github.com/Nizzlay/hugo-cactus-enhanced)
 
 Verder is er nog steeds qua intentie geen enkele vorm van een plan voor de website. Wilde vooral een plek die van mezelf is. Van mij, door mij, over mij. Welke kant dat op termijn op gaat? Who knows. We zullen het zien, ooit.
 

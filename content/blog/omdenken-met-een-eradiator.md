@@ -15,7 +15,7 @@ Briljant vind ik het. Kijken naar iets wat ergens op een plek "over" is, of zelf
 
 Of je het nou cradle to cradle noemt, circulair, omdenken, of tijdens 7 days of inspiration noemden we het "sociale overwaarde". Het principe kan ik van genieten.
 
-Zo ook bij [Nerdalize](https://www.nerdalize.com/).
+Zo ook bij [Nerdalize](https://web.archive.org/web/20170602233601/https://www.nerdalize.com/).
 
 Het idee is vrij simpel. Ons leven gebeurt steeds meer in de cloud. Of het nou is voor de opslag van onze backups, het hosten van onze websites, de social media die we gebruiken, of zelfs het wetenschappelijke onderzoek wat er word gedaan. Allemaal in de cloud.
 

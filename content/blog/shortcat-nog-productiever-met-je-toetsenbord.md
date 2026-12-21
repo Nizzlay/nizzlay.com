@@ -15,7 +15,7 @@ Dat sneltoetsen verdomd handig zijn weten wij als Lifehackers natuurlijk al lang
 
 Maar ondanks dat er [handige cheatsheets](https://applecoach.nl/sneltoetsen/) zijn, weet je waarschijnlijk niet alle sneltoetsen. Ook zijn er functionaliteiten op jouw Mac die helemaal niet eens een sneltoets hebben.
 
-Gelukkig is er tegenwoordig [Shortcat](https://shortcatapp.com/)! Een app met een dubbele _pun_ als naam. Aan de ene kant klinkt Shortcat bijna hetzelfde als Shortcut (zeker als je engels niet zo geweldig is), en aan de andere kant symboliseert het een Kat die je muis opeet.
+Gelukkig is er tegenwoordig [Shortcat](https://shortcat.app/)! Een app met een dubbele _pun_ als naam. Aan de ene kant klinkt Shortcat bijna hetzelfde als Shortcut (zeker als je engels niet zo geweldig is), en aan de andere kant symboliseert het een Kat die je muis opeet.
 
 Shortcat zorgt ervoor dat je ongeveer alles kan doen, zonder je muis. Ook als er geen sneltoetsen voor zijn. Hoe? Door de tekst van knoppen te herkennen, en jou de optie te geven daarop te 'klikken' via je toetsenbord.
 
