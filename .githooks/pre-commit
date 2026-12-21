@@ -3,9 +3,10 @@
 #    using the tools bundled with ImageOptim.app, SVGO for SVG and cwebp for
 #    WebP. PNGs and JPEGs also get AVIF/WebP versions, kept only when smaller
 #    (see templates/components/image.html).
-# 2. Keep the `updated` field of committed posts in sync with their last
-#    modified date, so tabi's "Last updated" line stays accurate without
-#    editing it by hand.
+# 2. Keep the `updated` field of committed posts and standalone pages in sync
+#    with their last modified date, so tabi's "Last updated" line stays
+#    accurate without editing it by hand (see scripts/post-dates.sh).
+#    KEEP_DATES=1 git commit ... skips this, for edits that aren't updates.
 # 3. Check the site's copies of tabi templates against tabi + their edits (see
 #    scripts/template-overrides.sh), when a commit touches tabi or the copies.
 # 4. Download the thumbnails of YouTube and Vimeo videos in committed posts
@@ -30,7 +31,7 @@ error_exit() {
     exit "${2:-1}"
 }
 
-# Posts edited in this commit (modified, not newly added; no section indexes),
+# Posts and pages edited in this commit (modified, not newly added; no section indexes),
 # collected before the image steps below rewrite any posts, so a post that only
 # had its images converted doesn't get a new `updated` date.
 staged=$(git diff --cached --name-only --diff-filter=M -- '*.md' ':(exclude)*_index.md')
@@ -328,52 +329,20 @@ done
 
 # --- Post dates ---------------------------------------------------------------
 
+# Committing with KEEP_DATES=1 leaves the dates as they are, for an edit that
+# shouldn't show up as an update (a typo fix, or a change that's only about how
+# the site is found). The script itself explains the rules.
+if [ -n "${KEEP_DATES:-}" ]; then
+    echo "pre-commit: KEEP_DATES=1, leaving updated dates as they are"
+    exit 0
+fi
+
 [ -n "$staged" ] || exit 0
 
+files=$(printf '%s\n' "$staged" | tr '\n' '\0' | xargs -0 scripts/post-dates.sh) \
+    || error_exit "couldn't update the dates (see above)"
 while IFS= read -r file; do
-    [ -n "$file" ] && [ -f "$file" ] || continue
-
-    # Only posts carry a `date`; pages without one are left alone.
-    date_line=$(grep -m 1 '^date = ' "$file") || continue
-
-    unquote() { sed -e 's/^[a-z]* = //' -e 's/[[:space:]]*$//' -e 's/^"//' -e 's/"$//'; }
-    published=$(printf '%s\n' "$date_line" | unquote)
-    # A `date` with a time (2026-10-22T14:37:45+02:00) is compared by day.
-    published=${published:0:10}
-    last_modified=$(date -r "$file" +'%Y-%m-%d')
-
-    # A post edited on the day it was published needs no `updated` field.
-    [ "$published" = "$last_modified" ] && continue
-
-    updated_line=$(grep -m 1 '^updated = ' "$file")
-    if [ -n "$updated_line" ]; then
-        # Already correct: leave the file (and the index) untouched.
-        [ "$(printf '%s\n' "$updated_line" | unquote)" = "$last_modified" ] && continue
-    fi
-
-    # Match the quoting style of the file's own `date` field.
-    case "$date_line" in
-        *'"'*) new_value="\"$last_modified\"" ;;
-        *)     new_value="$last_modified" ;;
-    esac
-
-    if [ -n "$updated_line" ]; then
-        # Replace the existing field.
-        awk -v v="$new_value" '
-            BEGIN { done = 0 }
-            /^updated = / && !done { print "updated = " v; done = 1; next }
-            { print }
-        ' "$file" > "$file.tmp" || error_exit "failed to rewrite $file"
-    else
-        # Add it directly below `date`.
-        awk -v v="$new_value" '
-            BEGIN { done = 0 }
-            { print }
-            /^date = / && !done { print "updated = " v; done = 1 }
-        ' "$file" > "$file.tmp" || error_exit "failed to rewrite $file"
-    fi
-
-    mv "$file.tmp" "$file" || error_exit "failed to replace $file"
-    git add -- "$file"
-    echo "pre-commit: updated = $last_modified in $file"
-done <<< "$staged"
+    [ -n "$file" ] || continue
+    git add -- "$file" || error_exit "failed to stage $file"
+    echo "pre-commit: updated the date in $file"
+done <<< "$files"
