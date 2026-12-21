@@ -100,6 +100,24 @@ list changes, update `COMPRESSIBLE` in both the function and
 Only attach the function once a deploy has uploaded `_br/` and `_gz/`;
 otherwise it points every page at files that don't exist yet.
 
+### IndexNow
+
+After a successful publish, `.github/workflows/IndexNow.yml` submits the
+sitemap's URLs to IndexNow (Bing, Yandex and others) with
+[bojieyang/indexnow-action](https://github.com/bojieyang/indexnow-action). The
+action only submits URLs by their `<lastmod>`, those from the last 2 days
+(`since: 2`, as a `lastmod` has no time), and skips the ones without. So every
+URL in the sitemap needs one; the SEO check fails when one is missing:
+
+- a page or post: its `updated`, or else its `date`. A page without a `date`
+  (such as `content/pages/now.md`) needs an `updated`, which you change when
+  you change the page;
+- the home page and `/blog/`: the date of the newest post;
+- `/stats/`: the date the stats were generated (`data/stats.csv`), which the
+  pre-commit hook updates on every commit.
+
+These come from `templates/sitemap.xml`, see `scripts/template-overrides.sh`.
+
 ## SEO check
 
 [`tools/seo-check`](tools/seo-check) checks the built site for what the Ahrefs

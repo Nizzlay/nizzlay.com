@@ -1,5 +1,6 @@
 +++
 title = "About"
+updated = "2026-12-19"
 description = "I'm Niels, a 30-something dude from Dordrecht. Let me introduce myself with bullet points: personality, core values, sports, and other random stuff."
 template = "info-page.html"
 path = "about"

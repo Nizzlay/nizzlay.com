@@ -9,6 +9,9 @@ permissions:
   contents: read
 jobs:
   check-and-submit:
+    # The workflow also runs after a failed publish, when there's nothing new
+    # to submit.
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: indexnow-action
@@ -16,3 +19,6 @@ jobs:
         with:
           sitemap-location: 'https://nizzlay.com/sitemap.xml'
           key: ${{ secrets.INDEXNOW_KEY }}
+          # A lastmod has no time, so a commit made in the evening and
+          # deployed after midnight UTC falls outside a 1-day window.
+          since: 2

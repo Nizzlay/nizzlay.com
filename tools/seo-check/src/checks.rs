@@ -14,7 +14,7 @@ pub type PageCheck = fn(&str, &Page) -> Vec<String>;
 pub type SiteCheck = fn(&Site) -> Vec<String>;
 
 pub const PAGE_CHECKS: &[PageCheck] = &[og_type, one_h1, description_length, og_fields, ld_json];
-pub const SITE_CHECKS: &[SiteCheck] = &[];
+pub const SITE_CHECKS: &[SiteCheck] = &[sitemap_lastmod];
 
 /// A blog post: `/blog/<slug>/`.
 pub fn is_post(url: &str) -> bool {
@@ -211,6 +211,54 @@ fn blog_posting(page: &Page) -> Option<Value> {
         }
     }
     Some(posting)
+}
+
+/// IndexNow (.github/workflows/IndexNow.yml) submits the sitemap's URLs by
+/// their `<lastmod>`, so every URL needs one, a date (`YYYY-MM-DD`). The home
+/// page and the blog list posts, so theirs is the newest post's date.
+fn sitemap_lastmod(site: &Site) -> Vec<String> {
+    let Ok(xml) = std::fs::read_to_string(site.dir.join("sitemap.xml")) else {
+        return vec!["sitemap.xml: can't be read".to_string()];
+    };
+    let newest_post = site
+        .pages
+        .iter()
+        .filter(|(url, _)| is_post(url))
+        .filter_map(|(_, page)| page.times.get("dt-published"))
+        .filter_map(|time| time.get(..10))
+        .max();
+    let is_date = |d: &str| {
+        d.len() == 10
+            && d.char_indices().all(|(i, c)| match i {
+                4 | 7 => c == '-',
+                _ => c.is_ascii_digit(),
+            })
+    };
+
+    let mut problems = Vec::new();
+    for entry in xml.split("<url>").skip(1) {
+        let tag = |name: &str| {
+            let (_, rest) = entry.split_once(&format!("<{name}>"))?;
+            Some(rest.split_once(&format!("</{name}>"))?.0.trim())
+        };
+        let loc = tag("loc").unwrap_or("(no <loc>)");
+        match tag("lastmod") {
+            None => problems.push(format!("sitemap.xml: {loc} has no <lastmod>")),
+            Some(d) if !is_date(d) => problems.push(format!(
+                "sitemap.xml: {loc} has <lastmod> {d}, not YYYY-MM-DD"
+            )),
+            Some(d) => {
+                let is_list = [SITE.to_string(), format!("{SITE}blog/")];
+                if is_list.iter().any(|l| l == loc) && Some(d) != newest_post {
+                    problems.push(format!(
+                        "sitemap.xml: {loc} has <lastmod> {d}, but the newest post is from {}",
+                        newest_post.unwrap_or("(no posts)")
+                    ));
+                }
+            }
+        }
+    }
+    problems
 }
 
 /// All problems, one line each, in URL order.
@@ -442,12 +490,82 @@ mod tests {
         assert_eq!(ld_json("/about/", &Page::parse("<p>")).len(), 1);
     }
 
-    #[test]
-    fn run_skips_what_is_not_indexable() {
+    /// A site in a temp directory with the given sitemap and one post per
+    /// `dt-published` date.
+    fn site_with_sitemap(sitemap: &str, published: &[&str]) -> Site {
+        let dir = std::env::temp_dir().join(format!(
+            "seo-check-sitemap-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("sitemap.xml"), sitemap).unwrap();
         let mut site = Site {
-            dir: Default::default(),
+            dir,
             pages: Default::default(),
         };
+        for (i, date) in published.iter().enumerate() {
+            let html = format!("<time class=dt-published datetime={date}></time>");
+            site.pages
+                .insert(format!("/blog/post-{i}/"), Page::parse(&html));
+        }
+        site
+    }
+
+    fn sitemap(entries: &[(&str, Option<&str>)]) -> String {
+        let urls: String = entries
+            .iter()
+            .map(|(loc, lastmod)| match lastmod {
+                Some(d) => format!("<url><loc>{loc}</loc><lastmod>{d}</lastmod></url>"),
+                None => format!("<url><loc>{loc}</loc></url>"),
+            })
+            .collect();
+        format!(r#"<?xml version="1.0"?><urlset xmlns="x">{urls}</urlset>"#)
+    }
+
+    #[test]
+    fn every_sitemap_url_has_a_lastmod_and_the_lists_have_the_newest_posts() {
+        let published = ["2024-05-01", "2025-03-09T10:00:00+01:00", "2023-01-01"];
+        let good = sitemap(&[
+            ("https://nizzlay.com/", Some("2025-03-09")),
+            ("https://nizzlay.com/blog/", Some("2025-03-09")),
+            ("https://nizzlay.com/now/", Some("2020-01-01")),
+        ]);
+        assert!(sitemap_lastmod(&site_with_sitemap(&good, &published)).is_empty());
+
+        let missing = sitemap(&[
+            ("https://nizzlay.com/", Some("2025-03-09")),
+            ("https://nizzlay.com/blog/", Some("2025-03-09")),
+            ("https://nizzlay.com/now/", None),
+        ]);
+        assert_eq!(
+            sitemap_lastmod(&site_with_sitemap(&missing, &published)).len(),
+            1
+        );
+
+        let malformed = sitemap(&[
+            ("https://nizzlay.com/", Some("2025-03-09")),
+            ("https://nizzlay.com/blog/", Some("2025-03-09")),
+            ("https://nizzlay.com/now/", Some("2020-1-1")),
+        ]);
+        assert_eq!(
+            sitemap_lastmod(&site_with_sitemap(&malformed, &published)).len(),
+            1
+        );
+
+        let stale = sitemap(&[
+            ("https://nizzlay.com/", Some("2024-05-01")),
+            ("https://nizzlay.com/blog/", Some("2025-03-09")),
+        ]);
+        assert_eq!(
+            sitemap_lastmod(&site_with_sitemap(&stale, &published)).len(),
+            1
+        );
+    }
+
+    #[test]
+    fn run_skips_what_is_not_indexable() {
+        let mut site = site_with_sitemap("<urlset></urlset>", &[]);
         site.pages.insert("/now/".into(), Page::parse("<h1>x</h1>"));
         site.pages
             .insert("/404.html".into(), Page::parse("<p>no h1, no og:type"));

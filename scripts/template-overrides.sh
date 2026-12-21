@@ -57,7 +57,19 @@ s|<meta property="og:type" content="{% if section and section.relative_path is s
     'sitemap.xml'
     's|type="text/xsl"?>$|&{%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex_lists = [] -%}{%- set noindex_term_prefixes = [] -%}{%- set taxonomies_by_lang = [[config.default_language, config.taxonomies]] -%}{%- for code, language in config.languages -%}{%- set_global taxonomies_by_lang = [...taxonomies_by_lang, [code, language.taxonomies]] -%}{%- endfor -%}{%- for lang_taxonomies in taxonomies_by_lang -%}{%- for taxonomy in lang_taxonomies[1] -%}{%- set noindex_list = "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- set noindex_terms = "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- if noindex_list or noindex_terms -%}{%- set taxonomy_permalink = get_taxonomy(kind=taxonomy.name, lang=lang_taxonomies[0]) -%}{%- set taxonomy_permalink = taxonomy_permalink.permalink -%}{%- if noindex_list -%}{%- set_global noindex_lists = [...noindex_lists, taxonomy_permalink] -%}{%- endif -%}{%- if noindex_terms -%}{%- set_global noindex_term_prefixes = [...noindex_term_prefixes, taxonomy_permalink] -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- set noindex_sections = [] %}|
 s|^    {%- for sitemap_entry in entries %}$|&{%- set permalink = sitemap_entry.permalink -%}{%- set_global exclude = permalink in noindex_lists -%}{%- if sitemap_entry.extra?.noindex -%}{%- set_global exclude = true -%}{%- set_global noindex_sections = [...noindex_sections, permalink] -%}{%- elif sitemap_entry.extra is none -%}{%- for prefix in noindex_term_prefixes -%}{%- if permalink is starting_with(pat=prefix) and permalink != prefix -%}{%- set_global exclude = true -%}{%- endif -%}{%- endfor -%}{%- for prefix in noindex_sections -%}{%- if permalink is starting_with(pat=prefix) and permalink \| replace(from=prefix, to="") is matching(pat="^[^/]+/[0-9]+/$") -%}{%- set_global exclude = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- if not exclude %}|
-s|^    {%- endfor %}$|    {%- endif %}{%- endfor %}|'
+s|^    {%- endfor %}$|    {%- endif %}{%- endfor %}|
+s|^<urlset .*>$|&{%- set blog_section = get_section(path="blog/_index.md") -%}{%- set newest_post = blog_section.pages \| first -%}{%- set newest_post_date = newest_post.date \| truncate(length=10, end="") -%}{%- set_global stats_generated = "" -%}{%- set stats_csv = load_data(path="data/stats.csv") -%}{%- for record in stats_csv.records -%}{%- if record[0] == "generated" -%}{%- set_global stats_generated = record[1] -%}{%- endif -%}{%- endfor -%}|
+s|^        {%- if sitemap_entry.updated %}$|        {%- set_global lastmod = sitemap_entry.updated -%}{%- if sitemap_entry.permalink == get_url(path="/", trailing_slash=true) or sitemap_entry.permalink == get_url(path="blog/", trailing_slash=true) -%}{%- set_global lastmod = newest_post_date -%}{%- elif sitemap_entry.permalink == get_url(path="stats/", trailing_slash=true) -%}{%- set_global lastmod = stats_generated -%}{%- endif -%}{%- if lastmod %}|
+s|<lastmod>{{ sitemap_entry.updated }}</lastmod>|<lastmod>{{ lastmod }}</lastmod>|'
+    # The last three edits above give every URL a lastmod, because IndexNow's
+    # action only submits URLs with a recent one.
+    # 1. The home page and the blog section list posts, so they change when
+    #    one is published: the date of the newest post (the section sorts by
+    #    date, newest first). Until Zola merges #30 (remove the edits that
+    #    set newest_post then).
+    # 2. /stats/ always gets the date its numbers were generated, even when
+    #    stats.md has an `updated`: the pre-commit hook regenerates them on
+    #    every commit. Site-specific.
     # Tag pages list their posts as an archive (by year, titles only), like the
     # blog archive, instead of with summaries. Keeps tabi's header and feed
     # icon. See templates/components/tag_archive.html.

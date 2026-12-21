@@ -1,5 +1,6 @@
 +++
 title = "Colophon"
+updated = "2026-12-19"
 description = "Behind the scenes of this site: built with Zola and the tabi theme, deployed with GitHub Actions to S3 and CloudFront, and every word written by me."
 template = "info-page.html"
 path = "colophon"
