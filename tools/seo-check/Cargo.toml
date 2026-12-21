@@ -1,0 +1,13 @@
+[package]
+name = "seo-check"
+version = "0.1.0"
+# 2021 rather than 2024, so the older Rust from rustup (1.82, in ~/.cargo/bin)
+# can build it too, should a git app find that one first.
+edition = "2021"
+description = "Checks the built site's SEO basics (og:type, headings, descriptions, ...), for CI and the deploy"
+publish = false
+rust-version = "1.82"
+
+[dependencies]
+scraper = "0.20"
+serde_json = "1"

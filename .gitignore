@@ -5,6 +5,7 @@ resources/
 
 # Rust build output
 tools/stats-data/target/
+tools/seo-check/target/
 
 # OS Files
 ## Windows

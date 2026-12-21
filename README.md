@@ -99,6 +99,30 @@ list changes, update `COMPRESSIBLE` in both the function and
 Only attach the function once a deploy has uploaded `_br/` and `_gz/`;
 otherwise it points every page at files that don't exist yet.
 
+## SEO check
+
+[`tools/seo-check`](tools/seo-check) checks the built site for what the Ahrefs
+site audit flags, so a regression fails the build instead of showing up in the
+next audit. It reads the HTML in `public/` and prints one line per problem, then
+`OK: <n> pages` (the indexable pages: not aliases, `noindex` pages or the 404)
+or the number of problems, and exits 1 if there are any:
+
+```bash
+zola build && cargo build --release --quiet --manifest-path tools/seo-check/Cargo.toml \
+  && tools/seo-check/target/release/seo-check public
+```
+
+The test build and the publish workflow run it after building the site, and a
+problem stops the deploy. It checks that:
+
+- `og:type` is `article` for posts, `profile` for the page named by
+  `profile_page` in `config.toml`, and `website` for everything else;
+- a page has exactly one `<h1>`;
+- a meta description, when there is one, is 110 to 160 characters.
+
+To add a check, write a function in `tools/seo-check/src/checks.rs`, list it in
+`PAGE_CHECKS` or `SITE_CHECKS`, and add a unit test next to it.
+
 ## Updating tabi
 
 ### Automated updates

@@ -27,3 +27,13 @@ jobs:
         uses: shalzz/zola-deploy-action@v0.23.6
         env:
           BUILD_ONLY: true
+
+      - name: Cache SEO check build
+        uses: actions/cache@v6
+        with:
+          path: tools/seo-check/target
+          key: seo-check-${{ runner.os }}-${{ hashFiles('tools/seo-check/Cargo.lock', 'tools/seo-check/src/**') }}
+
+      # Fails on a page the audit would flag (see the README's "SEO check").
+      - name: SEO check
+        run: cargo build --release --quiet --manifest-path tools/seo-check/Cargo.toml && tools/seo-check/target/release/seo-check public

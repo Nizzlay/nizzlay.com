@@ -46,6 +46,10 @@ error_on_missing_language = true
 # Check out the documentation (or the comments below) to learn how to customise tabi:
 # https://welpo.github.io/tabi/blog/mastering-tabi-settings/
 
+# The page about the author, which gets og:type "profile" and ProfilePage
+# structured data.
+profile_page = "pages/about.md"
+
 # Use sans-serif font everywhere.
 # By default, the serif font is only used in articles.
 override_serif_with_sans = false
