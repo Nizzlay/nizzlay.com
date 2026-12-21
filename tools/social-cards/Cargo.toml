@@ -1,0 +1,22 @@
+[package]
+name = "social-cards"
+version = "0.1.0"
+# 2021 rather than 2024, so the older Rust from rustup (1.82, in ~/.cargo/bin)
+# can build it too, should a git app find that one first.
+edition = "2021"
+description = "Renders a 1200x630 social media card per page, and sets it in the page's front matter"
+publish = false
+rust-version = "1.82"
+
+[dependencies]
+base64 = "0.22"
+jpeg-encoder = "0.6"
+# Without the default features: no command line, no threads (so the output
+# can't depend on which thread finishes first) and no zopfli.
+oxipng = { version = "9.1", default-features = false }
+# 0.42 or later, for colour fonts (Noto Color Emoji is COLRv1). Only the
+# fonts the tool loads itself, so no system fonts.
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+toml = "0.9"
+toml_edit = "0.23"
+ttf-parser = "0.25"

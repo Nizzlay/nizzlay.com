@@ -176,6 +176,53 @@ date.
 To add a check, write a function in `tools/seo-check/src/checks.rs`, list it in
 `PAGE_CHECKS` or `SITE_CHECKS`, and add a unit test next to it.
 
+## Social media cards
+
+Each page has its own card for link previews on social media (`og:image`; tabi
+points `twitter:image` at the same file). [`tools/social-cards`](tools/social-cards)
+renders them without a browser. A card is a 1200×630 image on the site's dark
+background:
+
+- on the left, the page's first image, cropped to a square with rounded
+  corners. That's the first Markdown image, `image` shortcode or YouTube/Vimeo
+  video (its thumbnail from `data/videos.toml`), skipping remote images and
+  code. A page without one gets the profile picture;
+- on the right, the title in Inter Bold, wrapped to at most 5 lines and ending
+  in "…" when it's longer, and "nizzlay.com" in orange. Emoji are drawn in
+  colour, from Noto Color Emoji. The home page's title is the site's `title`
+  from `config.toml`.
+
+The size suits every platform: Facebook, LinkedIn, X, Discord and WhatsApp show
+1.91:1 uncropped, Slack crops it to 2:1 and LinkedIn clips the edges, so the
+image and text stay 60 px from every edge. WhatsApp only shows a large preview
+for an image under 300 KB, so no card is bigger than that. A card is a JPEG when
+its image is a photo (a JPEG source, which includes video thumbnails), and a
+PNG otherwise: PNG keeps text and drawings sharp, while a photo in a PNG can
+pass 300 KB. A PNG that's still over 300 KB becomes a JPEG, and a JPEG's quality
+goes down from 80, in steps of 5 to no lower than 60, until it fits. (WebP isn't
+an option, as WhatsApp doesn't show it.)
+
+The tool saves a card as `static/img/social_cards/<name>.png` or `.jpg` (named
+after the page's path under `content/`, such as `blog_<slug>`, `pages_now`, or
+`index` and `blog` for the home page and the blog), deletes the card in the
+other format if there is one, and sets `social_media_card` under `[extra]` in
+the page's front matter. It skips drafts and pages with `render = false`. The
+fonts are in `tools/social-cards/fonts/` (both under the SIL Open Font License)
+and built into the binary, so a card looks the same on any machine. A title
+with a character neither font has is an error, so no card shows a blank box.
+
+To make one page's card, pass its file. After a change to the design
+(`tools/social-cards/src/layout.rs`), make every card again with `--all`:
+
+```bash
+cargo build --release --quiet --manifest-path tools/social-cards/Cargo.toml
+tools/social-cards/target/release/social-cards --all
+```
+
+It prints each card and page it handles, and exits 1, naming the page and the
+problem, when a card can't be made. The same page always gives the same bytes,
+so a card that didn't change doesn't show up in `git status`.
+
 ## Updating tabi
 
 ### Automated updates
