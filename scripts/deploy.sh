@@ -56,4 +56,28 @@ for enc in br gz; do
 done
 sync public/ "s3://$BUCKET" --exclude '_br/*' --exclude '_gz/*'
 
+# Aliases (Zola's redirect pages and the hand-made static/changelog) are
+# uploaded again with --website-redirect, which makes S3's website endpoint
+# answer with a 301 to the target instead of serving the HTML redirect page.
+# The CloudFront function rewrites /over/ to /_br/over/index.html or
+# /_gz/over/index.html, so those keys need the redirect too, and the function
+# stays as it is. The metadata is only set on upload, so this runs after the
+# syncs (which would otherwise upload the files without it).
+tab=$(printf '\t')
+while IFS="$tab" read -r path target; do
+    for dir in public public/_br public/_gz; do
+        args=()
+        case "$dir" in
+            public/_br) args=(--content-encoding br) ;;
+            public/_gz) args=(--content-encoding gzip) ;;
+        esac
+        if [ "$dir" != public ] && grep -qxF -- "$path" "uncompressed-${dir#public/_}"; then
+            args=()
+        fi
+        key="${dir#public}/$path"
+        aws s3 cp "$dir/$path" "s3://$BUCKET/${key#/}" --no-progress \
+            --website-redirect "$target" --cache-control "$OTHER_CACHE" ${args[@]+"${args[@]}"}
+    done
+done < <(scripts/aliases.sh public)
+
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"

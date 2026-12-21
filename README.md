@@ -100,6 +100,19 @@ list changes, update `COMPRESSIBLE` in both the function and
 Only attach the function once a deploy has uploaded `_br/` and `_gz/`;
 otherwise it points every page at files that don't exist yet.
 
+### Redirects
+
+Zola writes each `aliases` entry as an HTML page that redirects with JavaScript,
+which S3 serves with a 200. After the syncs, `scripts/deploy.sh` uploads every
+alias again with `--website-redirect`, so S3's website endpoint answers with a
+301. [`scripts/aliases.sh`](scripts/aliases.sh) lists them (Zola's, plus the
+hand-made `static/changelog/`). The `_br/` and `_gz/` copies get the redirect too,
+because that's where the CloudFront Function sends the request. To check:
+
+```bash
+curl -sI https://nizzlay.com/over/   # HTTP/2 301, location: https://nizzlay.com/about/
+```
+
 ### IndexNow
 
 After a successful publish, `.github/workflows/IndexNow.yml` submits the
