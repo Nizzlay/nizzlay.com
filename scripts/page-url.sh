@@ -12,8 +12,11 @@
 #   - a `path`: /<path>/, without slashes at either end;
 #   - otherwise its `slug`, or else its file name without .md, slugified, in
 #     its section's directory (content/blog/x.md is /blog/x/).
-# Slugifying: transliterate to ASCII, lowercase, each run of characters other
-# than a-z0-9 becomes one "-", no "-" at either end.
+# Slugifying: strip accents, transliterate to ASCII, lowercase, each run of
+# characters other than a-z0-9 becomes one "-", no "-" at either end. Accents
+# are stripped first (NFD decomposition, dropping the combining marks), because
+# macOS's iconv turns "e with grave" into "`e", which would give "cr-eme"
+# instead of Zola's "creme". iconv still handles ss, ae and the like.
 #
 # Avoids bash 4 features, so it runs under the bash macOS ships.
 #
@@ -43,7 +46,8 @@ value() {
 }
 
 slugify() {
-    printf '%s' "$1" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null | tr '[:upper:]' '[:lower:]' \
+    printf '%s' "$1" | perl -CS -MUnicode::Normalize -pe '$_ = NFD($_); s/\p{Mn}//g' \
+        | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null | tr '[:upper:]' '[:lower:]' \
         | sed -e 's/[^a-z0-9][^a-z0-9]*/-/g' -e 's/^-//' -e 's/-$//'
 }
 
