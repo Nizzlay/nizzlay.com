@@ -177,8 +177,8 @@ mod tests {
     #[test]
     fn emoji_are_drawn_in_colour() {
         let fonts = font_database();
-        let with = rasterize(&card_svg("Hi 👋", &grey_uri()).unwrap(), &fonts).unwrap();
-        let without = rasterize(&card_svg("Hi", &grey_uri()).unwrap(), &fonts).unwrap();
+        let with = rasterize(&card_svg("Hi 👋", None, &grey_uri()).unwrap(), &fonts).unwrap();
+        let without = rasterize(&card_svg("Hi", None, &grey_uri()).unwrap(), &fonts).unwrap();
 
         // Where the emoji goes: right of "Hi ", in the title's column, above
         // the footer (whose orange text would count as colour).
@@ -210,7 +210,12 @@ mod tests {
     #[test]
     fn a_card_with_the_profile_picture_is_a_small_png() {
         let profile = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../static/img/profile.svg");
-        let svg = card_svg("Finally, an SVG", &layout::data_uri(&profile).unwrap()).unwrap();
+        let svg = card_svg(
+            "Finally, an SVG",
+            None,
+            &layout::data_uri(&profile).unwrap(),
+        )
+        .unwrap();
         let (bytes, format) = render(&svg, &font_database(), Format::Png).unwrap();
         assert_eq!(format, Format::Png);
         assert_eq!(png_size(&bytes), (WIDTH, HEIGHT));
@@ -234,7 +239,7 @@ mod tests {
             })
             .collect();
         let uri = png_uri(600, 600, |x, y| noise[(y * 600 + x) as usize]);
-        let svg = card_svg("Noise", &uri).unwrap();
+        let svg = card_svg("Noise", None, &uri).unwrap();
         let (bytes, format) = render(&svg, &font_database(), Format::Png).unwrap();
         assert_eq!(format, Format::Jpeg);
         assert_eq!(jpeg_size(&bytes), (WIDTH, HEIGHT));
@@ -243,7 +248,7 @@ mod tests {
 
     #[test]
     fn a_photo_card_is_a_jpeg() {
-        let svg = card_svg("A photo", &grey_uri()).unwrap();
+        let svg = card_svg("A photo", None, &grey_uri()).unwrap();
         let (bytes, format) = render(&svg, &font_database(), Format::Jpeg).unwrap();
         assert_eq!(format, Format::Jpeg);
         assert_eq!(jpeg_size(&bytes), (WIDTH, HEIGHT));
@@ -252,7 +257,12 @@ mod tests {
     #[test]
     fn the_same_svg_gives_the_same_bytes() {
         let fonts = font_database();
-        let svg = card_svg("Same 👋 every time", &grey_uri()).unwrap();
+        let svg = card_svg(
+            "Same 👋 every time",
+            Some("And a description, with 🚲 too."),
+            &grey_uri(),
+        )
+        .unwrap();
         for format in [Format::Png, Format::Jpeg] {
             assert_eq!(
                 render(&svg, &fonts, format).unwrap(),

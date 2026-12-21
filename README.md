@@ -188,9 +188,15 @@ background:
   video (its thumbnail from `data/videos.toml`), skipping remote images and
   code. A page without one gets the profile picture;
 - on the right, the title in Inter Bold, wrapped to at most 5 lines and ending
-  in "…" when it's longer, and "nizzlay.com" in orange. Emoji are drawn in
-  colour, from Noto Color Emoji. The home page's title is the site's `title`
-  from `config.toml`.
+  in "…" when it's longer. The home page's title is the site's `title` from
+  `config.toml`;
+- under a title of at most 2 lines, the page's `description` from its front
+  matter, in grey Inter Regular, wrapped to at most 6 lines (also ending in
+  "…"). A longer title leaves no room for it. The title and description are
+  centred together above the footer;
+- at the bottom right, an orange bar and "Nizzlay.com" in orange.
+
+Emoji are drawn in colour, from Noto Color Emoji.
 
 The size suits every platform: Facebook, LinkedIn, X, Discord and WhatsApp show
 1.91:1 uncropped, Slack crops it to 2:1 and LinkedIn clips the edges, so the
@@ -208,8 +214,9 @@ after the page's path under `content/`, such as `blog_<slug>`, `pages_now`, or
 other format if there is one, and sets `social_media_card` under `[extra]` in
 the page's front matter. It skips drafts and pages with `render = false`. The
 fonts are in `tools/social-cards/fonts/` (both under the SIL Open Font License)
-and built into the binary, so a card looks the same on any machine. A title
-with a character neither font has is an error, so no card shows a blank box.
+and built into the binary, so a card looks the same on any machine. A title or
+description with a character neither font has is an error, so no card shows a
+blank box.
 
 To make one page's card, pass its file. After a change to the design
 (`tools/social-cards/src/layout.rs`), make every card again with `--all`:

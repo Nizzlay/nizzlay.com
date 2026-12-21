@@ -21,6 +21,14 @@ pub fn title(md_path: &Path, front_matter: &str) -> String {
         .unwrap_or_default()
 }
 
+/// The page's meta description: the front matter's `description` (for the
+/// home page too), if it has one.
+pub fn description(front_matter: &str) -> Option<String> {
+    let table: toml::Table = front_matter.parse().ok()?;
+    let description = table.get("description")?.as_str()?.trim();
+    (!description.is_empty()).then(|| description.to_string())
+}
+
 /// The first image in `markdown` (a page's body), in document order: a
 /// Markdown image, an `image` shortcode, or a `youtube`/`vimeo` shortcode's
 /// thumbnail from `data/videos.toml` (`videos`). Remote images and fenced code
@@ -376,6 +384,16 @@ mod tests {
             site.first_image("![Here](here.png)\n"),
             Ok(Some(site.root.join("content/blog/here.png")))
         );
+    }
+
+    #[test]
+    fn the_description_comes_from_the_front_matter() {
+        assert_eq!(
+            description("title = \"A\"\ndescription = \" What it's about. \"\n"),
+            Some("What it's about.".to_string())
+        );
+        assert_eq!(description("title = \"A\"\n"), None);
+        assert_eq!(description("title = \"A\"\ndescription = \"\"\n"), None);
     }
 
     #[test]

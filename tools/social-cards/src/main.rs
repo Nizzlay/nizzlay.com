@@ -1,5 +1,6 @@
 //! Renders a social media card for each page: a 1200×630 image with the
-//! page's first image (or the profile picture), its title and "nizzlay.com".
+//! page's first image (or the profile picture), its title, its description
+//! when the title is short, and "Nizzlay.com".
 //! It saves the card as static/img/social_cards/<name>.png or .jpg, and sets
 //! it as `[extra] social_media_card` in the page's front matter, which tabi
 //! uses for og:image and twitter:image.
@@ -164,12 +165,8 @@ fn make_card(
     let shown = image
         .clone()
         .unwrap_or_else(|| PathBuf::from(PROFILE_PICTURE));
-    let svg = layout::card_svg(&title, &layout::data_uri(&shown)?).map_err(|c| {
-        format!(
-            "its title has {c} (U+{:04X}), which neither Inter nor Noto Color Emoji has",
-            c as u32
-        )
-    })?;
+    let description = source::description(front_matter);
+    let svg = layout::card_svg(&title, description.as_deref(), &layout::data_uri(&shown)?)?;
     let (bytes, format) = render::render(&svg, fonts, render::card_format(image.as_deref()))?;
 
     let name = card_name(md);
