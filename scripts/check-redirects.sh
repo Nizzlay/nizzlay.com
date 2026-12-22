@@ -16,7 +16,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
-changes=$(git diff --cached -M --name-status -- 'content/*.md') || exit 1
+changes=$(git -c core.quotePath=false diff --cached -M --name-status -- 'content/*.md') || exit 1
 [ -n "$changes" ] || exit 0
 
 tab=$(printf '\t')
@@ -27,12 +27,12 @@ while IFS="$tab" read -r status old new; do
         R*) ;;
         *) continue ;;
     esac
-    old_url=$(git show "HEAD:$old" 2>/dev/null | scripts/page-url.sh "$old")
+    old_url=$(git -c core.quotePath=false show "HEAD:$old" 2>/dev/null | scripts/page-url.sh "$old")
     [ -n "$old_url" ] || continue
     new_url=""
     case "$status" in
         D*) ;;
-        *) new_url=$(git show ":$new" 2>/dev/null | scripts/page-url.sh "$new") ;;
+        *) new_url=$(git -c core.quotePath=false show ":$new" 2>/dev/null | scripts/page-url.sh "$new") ;;
     esac
     [ "$old_url" = "$new_url" ] && continue
     old_urls="$old_urls$old_url$tab$old
@@ -44,8 +44,8 @@ EOF2
 [ -n "$old_urls" ] || exit 0
 
 # Every alias in the index, one per line, without slashes at either end.
-aliases=$(git ls-files -- 'content/*.md' | while IFS= read -r f; do
-    git show ":$f" 2>/dev/null | awk '
+aliases=$(git -c core.quotePath=false ls-files -- 'content/*.md' | while IFS= read -r f; do
+    git -c core.quotePath=false show ":$f" 2>/dev/null | awk '
         /^\+\+\+[[:space:]]*$/ { n++; if (n == 2) exit; next }
         n != 1 { next }
         /^aliases[[:space:]]*=/ { inside = 1 }

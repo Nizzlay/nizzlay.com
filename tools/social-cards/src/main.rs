@@ -13,8 +13,10 @@
 //! It handles content/_index.md, content/blog/_index.md, content/blog/*.md
 //! and content/pages/*.md (except content/pages/_index.md), skips drafts and
 //! pages with `render = false`, and ignores any other file. `--all` is every
-//! file it handles. For each page it prints the card's path and the page's
-//! path, one per line (and a card it deleted, see write_card), so the
+//! file it handles. For each page it prints the card's path, and the page's
+//! path only when it rewrote the page (a page whose front matter is already
+//! right isn't printed, so staging doesn't take along edits the owner left
+//! unstaged), one per line (and a card it deleted, see write_card), so the
 //! pre-commit hook can stage them. It exits 1 naming the file and the problem
 //! when a card can't be made.
 
@@ -178,9 +180,23 @@ fn make_card(
         front_matter::set_card(front_matter, &card),
         &markdown[range.end..]
     );
-    if updated != markdown {
-        fs::write(md, updated).map_err(|e| format!("can't write it: {e}"))?;
+    rewrite_page(md, &markdown, &updated, out)
+}
+
+/// Writes the page when its text changed, and only then prints its path, so
+/// the hook stages only the pages the tool rewrote: staging a page whose
+/// front matter is already right would commit any unstaged edits of it
+/// (after `git add -p`, say).
+fn rewrite_page(
+    md: &Path,
+    markdown: &str,
+    updated: &str,
+    out: &mut impl Write,
+) -> Result<(), String> {
+    if updated == markdown {
+        return Ok(());
     }
+    fs::write(md, updated).map_err(|e| format!("can't write it: {e}"))?;
     print_path(out, md)
 }
 
@@ -278,6 +294,28 @@ mod tests {
         ] {
             assert!(!handles(Path::new(md)), "{md}");
         }
+    }
+
+    #[test]
+    fn only_a_rewritten_page_is_printed() {
+        let dir = std::env::temp_dir().join(format!("social-cards-{}-page", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let md = dir.join("post.md");
+        fs::write(&md, "old").unwrap();
+
+        let mut out = Vec::new();
+        rewrite_page(&md, "old", "old", &mut out).unwrap();
+        assert!(out.is_empty());
+        assert_eq!(fs::read_to_string(&md).unwrap(), "old");
+
+        rewrite_page(&md, "old", "new", &mut out).unwrap();
+        assert_eq!(
+            String::from_utf8(out).unwrap(),
+            format!("{}\n", md.display())
+        );
+        assert_eq!(fs::read_to_string(&md).unwrap(), "new");
+        fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

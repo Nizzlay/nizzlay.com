@@ -44,12 +44,17 @@ scripts/check-redirects.sh || error_exit "a page's old URL would stop working (s
 
 # Posts and pages edited in this commit (modified, not newly added; no section indexes),
 # collected before the image steps below rewrite any posts, so a post that only
-# had its images converted doesn't get a new `updated` date.
-staged=$(git diff --cached --name-only --diff-filter=M -- '*.md' ':(exclude)*_index.md')
+# had its images converted doesn't get a new `updated` date. New standalone
+# pages are added too: they have no date, so without `updated` they would have no
+# sitemap <lastmod> (new posts stay out, so a backdated post doesn't get one).
+staged=$(
+    git diff --cached --name-only --no-renames --diff-filter=M -- '*.md' ':(exclude)*_index.md'
+    git diff --cached --name-only --no-renames --diff-filter=A -- 'content/pages/*.md' ':(exclude)*_index.md'
+)
 
 # The pages that get a social media card: every post and page in this commit,
 # new ones included, and the section indexes (the tool picks what it handles).
-cards=$(git diff --cached --name-only --diff-filter=AM -- 'content/*.md')
+cards=$(git diff --cached --name-only --no-renames --diff-filter=AM -- 'content/*.md')
 
 # --- Template overrides -------------------------------------------------------
 
