@@ -9,6 +9,7 @@ tags = ["Critical Thinking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_boring-metro.jpg"
 +++
 
 Elon Musk staat erom bekend geniaal te zijn, en in het geval van PayPal, SpaceX, en Tesla wil ik dat vaak geloven.. Maar The Boring Company kan ik niet volgen.

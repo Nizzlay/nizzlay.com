@@ -5,6 +5,9 @@ description = "Keeping the “Last updated” date of a post accurate is one of 
 
 [taxonomies]
 tags = ["Changelog", "Automation"]
+
+[extra]
+social_media_card = "img/social_cards/blog_post-dates-that-update-themselves.png"
 +++
 
 tabi, the theme I'm using, shows a "Last updated" line under a post's title, when the post has an `updated` date in the frontmatter. Which I never set. Not by hand, and not at all. It feels like one of those chores that just isn't worth doing manually: lots of hassle, little value.

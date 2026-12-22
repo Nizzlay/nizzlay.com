@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_verpakkingen-hersluiten-not-bad.jpg"
 +++
 
 Lifehacks vind je overal en nergens, in alle soorten en maten. 9 van de 10x heet het geen lifehack, maar als lifehacker weet jij wel beter! Luister altijd goed als je moeder of oma iets verteld wat zij handig vinden, het zou zomaar een hack kunnen zijn! Zo is ook dit een mooie lifehack, die ik tegenkwam op [9gag](https://9gag.com/). 9gag is over het algemeen niet echt een site waar je nuttige informatie vind, maar als je goed oplet zou het zomaar kunnen.

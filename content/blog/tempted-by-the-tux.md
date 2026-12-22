@@ -5,6 +5,9 @@ description = "I feel like macOS is getting noticeably worse with every single u
 
 [taxonomies]
 tags = ["Linux", "macOS"]
+
+[extra]
+social_media_card = "img/social_cards/blog_tempted-by-the-tux.png"
 +++
 
 Years, no, decades, ago. Back in the time that Windows XP was state-of-the-art. I was annoyed with the instability of Windows on my PC[^1].

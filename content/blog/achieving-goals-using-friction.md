@@ -8,6 +8,7 @@ tags = ["IndieWeb", "IndieWeb Carnival", "Productivity"]
 
 [extra]
 katex = true
+social_media_card = "img/social_cards/blog_achieving-goals-using-friction.png"
 +++
 
 To achieve any kind of goal in life, no matter how small, an amount of *effort* is required.

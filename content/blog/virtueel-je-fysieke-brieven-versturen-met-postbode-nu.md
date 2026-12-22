@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_virtueel-je-fysieke-brieven-versturen-met-postbode-nu.png"
 +++
 
 [Postbode.nu](https://www.postbode.nu/) is een geniaal concept voor mensen zoals ik die in de digitale wereld leven. Helaas moeten wij digitale werkers nog regelmatig met “ouderwetse” organisaties communiceren, en zij verlangen in sommige gevallen fysieke post. Dit is voor ons natuurlijk veel te veel gedoe, je moet je brief helemaal printen (oppassen dat je er geen papercut aan overhoud, levensgevaarlijk die fysieke brieven!) en vervolgens weg van je werkplek om het in een grote rode hangende doos te doen buiten aan het eind van de straat. Er vanuit gaande dat je al postzegels en enveloppen op voorraad hebt, anders moet je die van te voren ook nog gaan kopen. Gelukkig kan het tegenwoordig een stuk slimmer.

@@ -5,6 +5,9 @@ description = "Compressing images is important, but it's also easy to forget. So
 
 [taxonomies]
 tags = ["Changelog", "Automation"]
+
+[extra]
+social_media_card = "img/social_cards/blog_compressing-images-on-commit.png"
 +++
 
 Since I was working on git hooks anyway, I figured let's automate another chore while I was at it. One that I feel is important, but that's also easy to forget: compressing images.

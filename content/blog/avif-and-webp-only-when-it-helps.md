@@ -5,6 +5,9 @@ description = "Compression only gets you so far. So my images now come in AVIF a
 
 [taxonomies]
 tags = ["Changelog", "Automation"]
+
+[extra]
+social_media_card = "img/social_cards/blog_avif-and-webp-only-when-it-helps.png"
 +++
 
 Compression only gets you so far. Now that every image is [compressed when I commit them](@/blog/compressing-images-on-commit.md), the next step is a different format altogether. AVIF and WebP *can* make the same image a lot smaller than a PNG or JPEG. Can, because it turns out they haven't actually gone to wizard school 🤷‍♂️.

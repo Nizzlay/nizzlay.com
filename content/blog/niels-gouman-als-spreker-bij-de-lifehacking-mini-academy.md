@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup", "Speaking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_niels-gouman-als-spreker-bij-de-lifehacking-mini-academy.png"
 +++
 
 Een tijdje terug had Lifehacking.nl (waar ik één van de vaste auteurs ben) een feestje, ze bestonden alweer 5 jaar! Om dat te vieren werd er een evenement georganiseerd: De Lifehacking Mini Academy Online (LMAO). Een dag vol met taart, pizza, bier, en een bergje toffe sprekers die wat te vertellen hadden over slimme dingen.

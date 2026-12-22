@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_applicaties-synchroniseren-via-dropbox.png"
 +++
 
 Als je meerdere computers hebt is het vaak een gedoe om altijd de juiste bestanden beschikbaar te hebben, dit kan je oplossen door dingen als [Dropbox](https://web.archive.org/web/20100227092146/http://lifehacking.nl:80/web20/dropbox-maakt-bestanden-delen-eenvoudig/) en [Evernote](https://web.archive.org/web/20140111210546/http://lifehacking.nl/web20/evernote/) te gebruiken. Lastiger is het om de applicaties synchroon te houden, er zijn wel applicaties die het ondersteunen om via het web te synchroniseren maar helaas zijn dit lang niet alle applicaties.

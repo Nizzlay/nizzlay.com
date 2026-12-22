@@ -5,6 +5,9 @@ description = "CloudFront compressed this site on the fly, but not very well. No
 
 [taxonomies]
 tags = ["Changelog"]
+
+[extra]
+social_media_card = "img/social_cards/blog_pre-compressed-brotli-and-gzip.png"
 +++
 
 Performance is important to me. At some point it turns into a bit of a vanity metric, still having theoretical value, not something you'd really notice, but I still like pursuing it. Page speed matters for SEO too, and there are plenty of studies showing that faster websites convert better. But that's not *that* relevant for a personal site on which I don't sell anything.

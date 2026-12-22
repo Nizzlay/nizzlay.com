@@ -5,6 +5,9 @@ updated = "2026-10-27"
 description = "Not much of a challenge, more an a-sync interview: why I started blogging, why Zola, how I write my posts, and what I still want to add to this blog."
 
 [taxonomies]
+
+[extra]
+social_media_card = "img/social_cards/blog_blog-questions-challenge.png"
 +++
 
 Apparently this was started by [Brandon](https://web.archive.org/web/20250416002844/https://brandons-journal.com/bear-blog-questions-challenge/), made a bit more generic by [Kev](https://kevquirk.com/blog-questions-challenge), but I saw it first in a post by [Mijndert](https://mijndertstuij.nl/posts/blog-questions-challenge/). A blog questions challenge.

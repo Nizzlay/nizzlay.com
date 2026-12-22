@@ -9,6 +9,7 @@ tags = ["Critical Thinking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_tesla-is-geen-autofabrikant.png"
 +++
 
 Regelmatig lees ik iets over "Tesla is nu meer waard dan autofabrikant `x`".

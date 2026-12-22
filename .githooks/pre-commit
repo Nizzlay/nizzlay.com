@@ -18,6 +18,9 @@
 #    with data/videos.toml, which lists them.
 # 5. Count the commits and get the most popular pages from GoatCounter for the
 #    stats page (see tools/stats-data), and commit them as data/*.csv.
+# 6. Render the social media card of every committed post and page, and set it
+#    in the page's front matter (see tools/social-cards), and commit it with
+#    the page.
 #
 # Adapted from https://osc.garden/blog/zola-date-git-hook/ with these changes:
 #   - images go through ImageOptim's pngquant/oxipng/jpegoptim instead of
@@ -43,6 +46,10 @@ scripts/check-redirects.sh || error_exit "a page's old URL would stop working (s
 # collected before the image steps below rewrite any posts, so a post that only
 # had its images converted doesn't get a new `updated` date.
 staged=$(git diff --cached --name-only --diff-filter=M -- '*.md' ':(exclude)*_index.md')
+
+# The pages that get a social media card: every post and page in this commit,
+# new ones included, and the section indexes (the tool picks what it handles).
+cards=$(git diff --cached --name-only --diff-filter=AM -- 'content/*.md')
 
 # --- Template overrides -------------------------------------------------------
 
@@ -186,8 +193,12 @@ done <<< "$deleted"
 
 # Added or modified images. Already-compressed files come out (nearly) unchanged,
 # so re-running on them is harmless.
+# Social media cards are left out: tools/social-cards optimises them itself, as
+# it needs a card's final size to choose PNG or JPEG and to keep it under
+# 300 KB, and WebP/AVIF copies of a card would never be used.
 images=$(git diff --cached --name-only --no-renames --diff-filter=AM -- \
-    ':(icase)*.png' ':(icase)*.jpg' ':(icase)*.jpeg' ':(icase)*.svg' ':(icase)*.webp')
+    ':(icase)*.png' ':(icase)*.jpg' ':(icase)*.jpeg' ':(icase)*.svg' ':(icase)*.webp' \
+    ':(exclude)static/img/social_cards/*')
 
 while IFS= read -r file; do
     [ -n "$file" ] && [ -f "$file" ] || continue
@@ -342,15 +353,30 @@ done
 # the site is found). The script itself explains the rules.
 if [ "${KEEP_DATES:-}" = 1 ]; then
     echo "pre-commit: KEEP_DATES=1, leaving updated dates as they are"
-    exit 0
+elif [ -n "$staged" ]; then
+    files=$(printf '%s\n' "$staged" | tr '\n' '\0' | xargs -0 scripts/post-dates.sh) \
+        || error_exit "couldn't update the dates (see above)"
+    while IFS= read -r file; do
+        [ -n "$file" ] || continue
+        git add -- "$file" || error_exit "failed to stage $file"
+        echo "pre-commit: updated the date in $file"
+    done <<< "$files"
 fi
 
-[ -n "$staged" ] || exit 0
+# --- Social media cards -------------------------------------------------------
 
-files=$(printf '%s\n' "$staged" | tr '\n' '\0' | xargs -0 scripts/post-dates.sh) \
-    || error_exit "couldn't update the dates (see above)"
-while IFS= read -r file; do
-    [ -n "$file" ] || continue
-    git add -- "$file" || error_exit "failed to stage $file"
-    echo "pre-commit: updated the date in $file"
-done <<< "$files"
+# The last step, after the dates, so a card shows the page as committed. The
+# tool renders a card for each of this commit's pages, sets it in the page's
+# front matter and prints the paths it wrote or deleted, which are staged with
+# the commit (staging a deleted card stages the deletion). It compiles only
+# when its source changed.
+if [ -n "$cards" ]; then
+    cargo build --release --quiet --manifest-path tools/social-cards/Cargo.toml \
+        || error_exit "couldn't build tools/social-cards (see above)"
+    files=$(printf '%s\n' "$cards" | tr '\n' '\0' | xargs -0 tools/social-cards/target/release/social-cards) \
+        || error_exit "couldn't make every social media card (see above); fix that, or commit with --no-verify to skip all checks"
+    while IFS= read -r file; do
+        [ -n "$file" ] || continue
+        git add -- "$file" || error_exit "failed to stage $file"
+    done <<< "$files"
+fi

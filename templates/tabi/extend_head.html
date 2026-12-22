@@ -17,6 +17,16 @@
 {%- set is_home = section?.relative_path and section.relative_path == "_index.md" -%}
 {%- set tags = page?.taxonomies?.tags | default(value=[]) -%}
 
+{#- Open Graph: the card's alt text, the page's title, for og:image and
+    twitter:image. tabi's social_media_images.html outputs the card whenever a
+    social_media_card is set (page, section or config), so this does too.
+    Upstream: #28. -#}
+{%- set card_setting %}{{< evaluate_setting_priority setting="social_media_card" default_global_value="" />}}{% endset -%}
+{%- if card_setting | trim %}
+<meta property="og:image:alt" content="{{ page.title or config.title }}" />
+<meta name="twitter:image:alt" content="{{ page.title or config.title }}" />
+{%- endif %}
+
 {#- Open Graph: the fields that go with og:type. -#}
 {%- if is_post %}
 <meta property="article:published_time" content="{{ page.date }}" />

@@ -9,6 +9,7 @@ tags = ["Lifehacking", "iPhone"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_gebruik-1keyboard-als-virtueel-toetsenbord-op-je-iphone.jpg"
 +++
 
 Vind jij het ook zo'n gedoe om te typen op een touchscreen? Ik vind het wel te doen op mijn iPhone, maar een écht toetsenbord blijft nog steeds vele malen beter. En waar ik me dan regelmatig aan erger is dat je via zo'n schermpje zit te typen, terwijl er een echt toetsenbord binnen handbereik ligt.

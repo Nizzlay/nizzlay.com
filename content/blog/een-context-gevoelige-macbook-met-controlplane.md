@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_een-context-gevoelige-macbook-met-controlplane.png"
 +++
 
 Heb je ook altijd je instellingen van je MacBook thuis anders dan op kantoor? Zet je bluetooth altijd even uit als je in de trein werkt? Je download app op pauze als je niet op je eigen WiFi zit? Best wel een gedoe om dat elke keer handmatig te doen, daarom is er [ControlPlane](http://www.controlplaneapp.com/)!

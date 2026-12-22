@@ -43,6 +43,10 @@ OVERRIDES=(
     #    the rest. tabi calls every page an article, including undated ones
     #    (/now/, /blog/), which Ahrefs reports as "article page missing
     #    machine-readable dates".
+    # 8. Indexable pages get `max-image-preview:large`, the robots tag that
+    #    lets Google show a page's card large, in Discover for example. It
+    #    extends edit 6's noindex block with an else, so it goes with that
+    #    one. Upstream: #29, after welpo/tabi#747.
     'partials/header.html'
     's|<link rel="icon" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
@@ -50,7 +54,8 @@ s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.conte
 s|^    {%- else %}$|    {%- elif section and section.relative_path is starting_with(pat="_index.") %}|
 s|<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" />}}" />|{%- set page_lang = page?.extra?.lang \| default(value=lang) -%}{%- set locale_strings = language_strings -%}{%- if page_lang != lang -%}{%- set locale_strings = load_data(path="i18n/" ~ page_lang ~ ".toml", required=false) or load_data(path="themes/tabi/i18n/" ~ page_lang ~ ".toml", required=false) or {} -%}{%- endif -%}<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" language_strings={locale_strings} />}}" />|
 s|^    {% if is_404 %}$|    {%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}|
-s|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|<meta property="og:type" content="{% if page?.relative_path and page.relative_path == config.extra.profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />|'
+s|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|<meta property="og:type" content="{% if page?.relative_path and page.relative_path == config.extra.profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />|
+s|^        <meta name="robots" content="noindex, follow" />$|&{% else %}<meta name="robots" content="max-image-preview:large" />|'
     # Until tabi merges welpo/tabi#747 (remove these three then): the sitemap
     # leaves out the pages partials/header.html marks noindex. Taxonomy pages
     # and paginated pages have no `extra` in it, so they're found by permalink.

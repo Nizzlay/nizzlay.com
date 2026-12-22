@@ -230,6 +230,22 @@ It prints each card and page it handles, and exits 1, naming the page and the
 problem, when a card can't be made. The same page always gives the same bytes,
 so a card that didn't change doesn't show up in `git status`.
 
+`--all` always exits 1 for now: three posts
+(`project-templates-omnifocus.md`, `spreker-bij-share-your-next.md` and
+`webinar-de-meerwaarde-van-luiheid-bij-de-online-business-school.md`) have
+YouTube videos without a thumbnail in `data/videos.toml`, so their cards can't
+be made. Those posts have no card, and use the blog's. After `--all`, undo its
+change to them with `git checkout -- <file>`; the cards of every other page
+are written either way.
+
+The pre-commit hook makes the card of every post and page in a commit, and
+commits the cards and the front matter changes with it. It doesn't compress
+them, as the tool does that itself. `seo-check` checks every page's card: a
+PNG or JPEG of exactly 1200×630 and at most 300 KB, `twitter:card` set to
+`summary_large_image`, alt texts, and `max-image-preview:large` for robots so
+Google may show it large. Tag pages and the 404 page use the home page's card
+(`social_media_card` in `config.toml`).
+
 ## Updating tabi
 
 ### Automated updates

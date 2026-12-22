@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_shortcat-nog-productiever-met-je-toetsenbord.png"
 +++
 
 Dat sneltoetsen verdomd handig zijn weten wij als Lifehackers natuurlijk al lang! Het duurt namelijk een paar seconden om je hand van je toetsenbord naar je muis te verplaatsen. Vervolgens moet je op een andere manier coördineren om je cursor over het scherm te navigeren. Daarom gebruiken we zo veel mogelijk sneltoetsen, dan hoef je je handen niet te verplaatsen en gebruik je je spiergeheugen in plaats van je hand-oog coördinatie.

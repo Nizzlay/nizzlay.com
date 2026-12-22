@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Automation"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_ondertiteling-downloaden-zonder-te-zoeken.png"
 +++
 
 Stel je hebt een film of serie gedownload. Handmatig opgezocht, of [automatisch laten downloaden](@/blog/automatisch-downloaden.md). Dan is het (in mijn ervaring) meestal zo dat daar geen ondertitels bij zitten. Laat staan Nederlandse ondertitels.

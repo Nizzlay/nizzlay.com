@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Automation"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_automatisch-scansnap-software-starten-keyboard-maestro.png"
 +++
 
 Bij Lifehacking hebben we het al vaker gehad over de [ScanSnap scanner](https://web.archive.org/web/20131029221848/http://lifehacking.nl:80/spullen/kan-een-scanner-ook-een-lifehack-zijn-hintals-het-zoveel-tijd-bespaart-als-deze-zeker/). Een geweldig ding, volgens ons. Met één nadeel: De software moet aanstaan voor hij überhaupt iets wil scannen.

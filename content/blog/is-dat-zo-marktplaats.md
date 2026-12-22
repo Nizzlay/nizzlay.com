@@ -10,6 +10,7 @@ tags = ["Critical Thinking", "Business", "Marketing"]
 [extra]
 lang = "nl"
 katex = true
+social_media_card = "img/social_cards/blog_is-dat-zo-marktplaats.png"
 +++
 
 Vandaag viel me iets nieuws op bij marktplaats. Ze willen eco-credits scoren door aan te geven dat ik goed bezig ben als ik tweedehands spulletjes koop.

@@ -10,6 +10,7 @@ tags = ["Critical Thinking", "21 Learners", "Education"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_21st-century-skills-tedxyouth-kritisch-denken.png"
 +++
 
 ![TEDxYouth@Amsterdam](/TEDx_logo_Youthamsterdam.png)

@@ -7,6 +7,9 @@ description = "The IndieWeb says you should POSSE, so I've set things up for tha
 
 [taxonomies]
 tags = ["Changelog", "IndieWeb"]
+
+[extra]
+social_media_card = "img/social_cards/blog_posse.png"
 +++
 
 The IndieWeb says you should *POSSE*.

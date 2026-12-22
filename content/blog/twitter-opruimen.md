@@ -9,6 +9,7 @@ tags = ["Social Media", "Twitter", "Privacy", "Automation"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_twitter-opruimen.png"
 +++
 
 Sinds het moment dat ik [afscheid heb genomen van Facebook](@/blog/exit-facebook.md) in 2017 twijfel ik over [mijn Twitter account](https://x.com/NielsGouman). Aan de ene kant is Twitter minder vaak in het nieuws met gigantische privacy overtredingen, maar aan de andere kant is het nog steeds een tech gigant met een platform gestuurd door algoritmes en gefinancieerd door advertenties.

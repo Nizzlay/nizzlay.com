@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_klushack-gebruik-een-scanner-om-dingen-altijd-perfect-op-te-hangen-zonder-te-meten.jpg"
 +++
 
 Zelf ben ik aardig wat aan het bijleren in de categorie "Klussen" sinds ik samen met mijn vriendin een bouwval heb gekocht.

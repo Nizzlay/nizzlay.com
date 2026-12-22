@@ -9,6 +9,7 @@ tags = ["OmniFocus", "Getting Things Done"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_omnifocus-2-met-een-compactere-layout.png"
 +++
 
 Versie 2 van [OmniFocus](https://www.omnigroup.com/omnifocus) voor de Mac is inmiddels alweer een tijdje uit. Met een berg nieuwe features, zoals bijvoorbeeld Review en Forecast. Daarnaast is er een geweldige design upgrade.

@@ -9,6 +9,7 @@ tags = ["Critical Thinking", "Business"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_ceo-peter.png"
 +++
 
 Op LinkedIn loopt momenteel een campagne. Vrouwen die [hun naam aanpassen naar Peter](https://womeninc.nl/campagne/mijn-naam-is-peter/), omdat zij vinden dat vrouwen sterk ondervertegenwoordigd zijn als CEO.

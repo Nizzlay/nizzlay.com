@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_lifehacking-academy-2010-train-de-trainer.png"
 +++
 
 Tijdens de eerste workshop ronde van [Lifehacking Academy](http://www.lifehackingacademy.nl/) was er onder andere de Unconference "Train de trainer" van [Herman Kopinga](https://hermankopinga.nl/).

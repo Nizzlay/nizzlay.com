@@ -9,6 +9,7 @@ tags = ["Sport", "Health"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_5-uur-krachttraining-in-20-minuten.jpg"
 +++
 
 Strak en fit in 20 minuten per week! Klinkt ideaal, toch? Voor sommige mensen misschien wel, voor mij persoonlijk wat minder. Persoonlijk heb ik een sportverslaving dus zou ik er helemaal niet blij mee zijn met slechts 20 minuten per week sporten. Maar voor de mensen met tijdgebrek, die niets hebben met sporten, zou ‘elektro spier stimulatie’ training ideaal kunnen zijn.

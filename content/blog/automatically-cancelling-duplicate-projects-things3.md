@@ -5,6 +5,9 @@ description = "I could cancel duplicate recurring projects by hand, but being re
 
 [taxonomies]
 tags = ["Automation", "Things", "Productivity", "Python", "Keyboard Maestro"]
+
+[extra]
+social_media_card = "img/social_cards/blog_automatically-cancelling-duplicate-projects-things3.png"
 +++
 
 I (try to) run my whole life through [Things(3)](https://culturedcode.com/things/), and I've been doing so for many years. Which means I have quite a bunch of recurring tasks and projects. Some of them recur once a year, some of them daily.

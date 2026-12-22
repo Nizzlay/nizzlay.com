@@ -10,6 +10,9 @@ aliases = [
     "author/nizzlay",
     "tag/niels-gouman",
 ]
+
+[extra]
+social_media_card = "img/social_cards/pages_about.png"
 +++
 
 Nizzlay is me, Niels. I'm a 30-something-old[^1] dude from Dordrecht, Netherlands 🇳🇱. Hurray, orange. 

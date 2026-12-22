@@ -9,6 +9,7 @@ tags = ["OmniFocus", "Getting Things Done"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_taken-aanmaken-via-qr-codes.png"
 +++
 
 Vaak zorgen dingen die jij in de 'echte' wereld tegenkomt voor nieuwe taken, die je dan natuurlijk in je digitale (cloud gesynchroniseerde) takenlijstje wilt noteren. En in veel van die gevallen gaat het nog om terugkerende dingen ook. Denk bijvoorbeeld aan: Lege batterijen, of een rommelige kledingkast.

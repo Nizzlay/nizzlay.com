@@ -102,7 +102,7 @@
     {%- endif %}
 
     {%- set noindex_page_types = config.extra.noindex_page_types | default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="max-image-preview:large" />
     {% endif %}
 
     <meta property="og:title" content="{{ page.title or config.title }}" />

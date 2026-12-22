@@ -9,6 +9,7 @@ tags = ["Facebook", "Social Media"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_exit-facebook.jpg"
 +++
 
 Al lange tijd ben ik sceptisch over Facebook.

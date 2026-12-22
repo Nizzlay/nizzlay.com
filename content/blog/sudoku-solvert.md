@@ -9,6 +9,7 @@ tags = ["Tech"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_sudoku-solvert.png"
 +++
 
 Het begon met een zoektocht voor mezelf. Java weer oppakken, eens zien hoe ver ik kom als ik gewoon een project voor mezelf bedenk en er aan begin.

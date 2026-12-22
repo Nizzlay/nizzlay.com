@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_lifehacking-meetup-donderdag-21-maart-2013.png"
 +++
 
 Het is weer zover, er komt een nieuwe Lifehacking meetup! Voor ieder die Lifehacking interessant vindt, en graag eens in contact wil komen met andere Lifehackers organiseren we eens in de zoveel tijd een Lifehacking Meetup.

@@ -17,7 +17,6 @@ pub struct Page {
     /// How many `<h1>` the page has.
     pub h1: usize,
     /// The attributes of every `<img>`.
-    #[allow(dead_code)] // Read by a check a later task adds.
     pub imgs: Vec<BTreeMap<String, String>>,
     /// The text of the `a.p-category` links, a post's tags.
     pub tags: Vec<String>,
@@ -126,7 +125,6 @@ impl Page {
     }
 }
 
-#[allow(dead_code)] // `dir`: later checks look at files next to the pages.
 pub struct Site {
     pub dir: PathBuf,
     /// URL path to page: `blog/x/index.html` is `/blog/x/`, `404.html` is

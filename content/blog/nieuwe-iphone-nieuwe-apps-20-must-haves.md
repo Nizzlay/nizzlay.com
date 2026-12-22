@@ -9,6 +9,7 @@ tags = ["iPhone"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_nieuwe-iphone-nieuwe-apps-20-must-haves.jpg"
 +++
 
 Afgelopen zaterdag werd ik wakker gebeld door de Phone House uit Papendrecht. Vol enthousiasme wisten ze mij te vertellen dat mijn gereserveerde iPhone 4S binnen was, en dat ik de enige op de lijst was die gek genoeg was om een witte 16 GB variant te willen dus kon hem gelijk op komen halen. Hoewel ik half brak op zaterdagochtend niet echt blij was met het feit dat ze me om 9 uur ‘s ochtends gingen bellen was het toch wel goed nieuws 😄

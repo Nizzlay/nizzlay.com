@@ -5,6 +5,9 @@ description = "My avatar only ever existed as a bunch of pixels. Freelancers and
 
 [taxonomies]
 tags = ["AI"]
+
+[extra]
+social_media_card = "img/social_cards/blog_finally-an-svg.png"
 +++
 
 This is probably one of the nerdiest things to care about: a file format. So I guess I'm that kind of nerd, since care I did[^1]. It had been bothering me for ages. Not badly enough that it kept me up at night, but still.. I kept coming back to it from time to time.

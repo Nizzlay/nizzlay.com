@@ -232,7 +232,10 @@ favicon = "/img/profile.svg"
 # Can be set at page or section levels, following the hierarchy: page > section > config. See: https://welpo.github.io/tabi/blog/mastering-tabi-settings/#settings-hierarchy
 # Learn how to create these images in batch and automatically:
 # https://osc.garden/blog/automating-social-media-cards-zola/
-# social_media_card = ""
+# The home page's card, which the tag pages and the 404 page use. Every post and
+# page has its own (see tools/social-cards), except three posts whose videos
+# have no thumbnail, which use the blog's.
+social_media_card = "img/social_cards/index.png"
 
 menu = [
     { name = "Home", url = "", trailing_slash = true },

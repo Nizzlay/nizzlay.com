@@ -5,6 +5,9 @@ description = "tabi 5 came with a bunch of breaking changes, so updating it brok
 
 [taxonomies]
 tags = ["Changelog"]
+
+[extra]
+social_media_card = "img/social_cards/blog_catching-up-with-zola-and-tabi.png"
 +++
 
 I'm watching the [tabi](https://github.com/welpo/tabi) repository on GitHub, getting notification for "All activity". So I got quite excited to receive a notification saying there's a new major release: version 5. Although, with a bunch of breaking changes. But how bad can it be, really? I just didn't expect it would *actually* break anything for me. I figured, well, I don't do anything that fancy, how bad can it be?

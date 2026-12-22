@@ -8,6 +8,9 @@ aliases = [
     "contact",
     "connect",
 ]
+
+[extra]
+social_media_card = "img/social_cards/pages_hello.png"
 +++
 
 The more we know about each other's communication preferences, the smoother contact will go[^0]. So I try to be transparent about how I prefer to be in touch, and why.

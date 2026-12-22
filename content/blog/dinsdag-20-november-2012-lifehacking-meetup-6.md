@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_dinsdag-20-november-2012-lifehacking-meetup-6.png"
 +++
 
 Altijd al gedacht dat wij van Lifehacking.nl best wel super toffe gasten zijn? Jaloers op alle skills die wij toepassen? En lijkt het je tof om gelijkgezinden te ontmoeten? Dat komt goed uit, want daarvoor organiseren we regelmatig de Lifehacking Meetups voor.

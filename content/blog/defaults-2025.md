@@ -5,6 +5,9 @@ updated = "2025-01-16"
 description = "My default apps in 2025, inspired by Hemispheric Views and catalogued by Robb Knight: Obsidian, Things3, Fantastical, Firefox, Alfred and Overcast."
 
 [taxonomies]
+
+[extra]
+social_media_card = "img/social_cards/blog_defaults-2025.png"
 +++
 
 Default apps. Inspired by [Hemispheric Views](https://listen.hemisphericviews.com/097), and [catalogued](https://defaults.rknight.me/) by [Robb Knight](https://rknight.me/). 

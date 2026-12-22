@@ -9,6 +9,7 @@ tags = ["Focus"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_rust-en-concentratie-met-ommwriter.jpg"
 +++
 
 Een geniaal stukje software dat nog heel nieuw, maar wel helemaal geweldig is: [Ommwriter](https://ommwriter.com/).

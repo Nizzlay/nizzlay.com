@@ -4,6 +4,9 @@ updated = "2026-12-19"
 description = "Behind the scenes of this site: built with Zola and the tabi theme, deployed with GitHub Actions to S3 and CloudFront, and every word written by me."
 template = "info-page.html"
 path = "colophon"
+
+[extra]
+social_media_card = "img/social_cards/pages_colophon.png"
 +++
 
 A colophon is usually the last page of a book, giving some meta details about the book, such as the author, publisher, and editor. I quite like seeing a similar behind-the-scenes for websites, and it makes for a decent place to give credit where credit is due. 

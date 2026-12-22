@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_donderdag-11-oktober-2012-lifehacking-meetup-5.png"
 +++
 
 Denk je al een tijdje “Joh die gasten van Lifehacking.nl zijn best wel tof!”, en lijkt het je tof om gelijk gezinden te ontmoeten? Dan is er op 11 oktober een hele toffe kans voor je. Volgende week donderdag is het namelijk weer zo ver. Na een korte zomervakantie zijn we weer terug. De Lifehacking Meetup #5 (Deze keer georganiseerd door een fanatieke lezer: [Welmoed Verhagen](https://www.welmoedverhagen.nl/)). Dé meetup voor Lifehackers en andere mensen die [Strategisch Lui](https://strategischlui.nl/) willen zijn.

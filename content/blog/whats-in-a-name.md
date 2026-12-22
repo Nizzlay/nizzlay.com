@@ -5,6 +5,9 @@ description = "Why Nizzlay? It started as Nizzle in high school, when Snoop Dogg
 
 [taxonomies]
 tags = []
+
+[extra]
+social_media_card = "img/social_cards/blog_whats-in-a-name.png"
 +++
 
 Previously, I used my full name for my website, as well as for my online profiles. Which is not *Nizzlay*, obviously.

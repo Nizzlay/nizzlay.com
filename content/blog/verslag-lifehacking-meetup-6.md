@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Meetup"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_verslag-lifehacking-meetup-6.png"
 +++
 
 Afgelopen 20 november was het zover, toen was alweer de [6e Lifehacking Meetup](@/blog/dinsdag-20-november-2012-lifehacking-meetup-6.md). Dit keer 'georganiseerd' door mij, nouja voor zover er iets georganiseerd was dan.

@@ -9,6 +9,7 @@ tags = ["Tech", "Privacy"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_vervang-dropbox-stack.png"
 +++
 
 Het synchroniseren van mappen over verschillende devices is best handig. Zo kun je altijd bij je bestanden, inclusief de laatste wijzigingen, ongeacht welk apparaat je op dit moment gebruikt.

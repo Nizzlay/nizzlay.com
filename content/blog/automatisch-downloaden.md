@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Automation"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_automatisch-downloaden.png"
 +++
 
 TV kijken gelijk staat aan zo’n [16 uur inefficiëntie per week](https://web.archive.org/web/20220930225306/https://lifehacking.nl/televisie-16-uur-inefficientie-per-week/). “Maar sommige series zijn zo leuk!” Ok, daar ben ik het in sommige gevallen wel mee eens. Geen probleem dan zorgen we toch dat die afleveringen automatisch gedownload worden zodat je dat kan kijken, zonder reclame, wanneer het jou uitkomt. 😉

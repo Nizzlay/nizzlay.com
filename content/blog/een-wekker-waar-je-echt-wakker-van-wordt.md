@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_een-wekker-waar-je-echt-wakker-van-wordt.jpg"
 +++
 
 De meeste mensen hebben een enorme haat/liefde verhouding met hun wekker, en vooral met de snooze functie. Aan de ene kant wil je graag om een bepaalde tijd wakker gemaakt worden. Of nouja, je wilt eigenlijk vooral om een bepaalde tijd _uit bed_.

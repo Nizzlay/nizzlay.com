@@ -7,6 +7,9 @@ path = "wishlist"
 aliases = [
     "wensenlijstje",
 ]
+
+[extra]
+social_media_card = "img/social_cards/pages_wishlist.png"
 +++
 
 If I have, in some way, provided value for you, and you would like to give back, this is a list of things, in random order, as inspiration.

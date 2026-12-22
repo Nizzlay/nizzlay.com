@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_last-fm-spotify-lastify.png"
 +++
 
 De echte diehard [Spotify](https://open.spotify.com/) & [Last.FM](https://www.last.fm/) gebruikers denken nu "HA! Maar dat wist ik al lang, dat staat gewoon [op de site van Spotify!](https://www.spotify.com/nl/about/spotify-on-the-web/spotify-last-fm/)" Nou ehm, ja, daar staat ook een Lastify, maar die is bij lange na niet zo tof als de [Lastify](https://web.archive.org/web/20101206011135/http://www.lastify.nl:80/) die ik bedoel.

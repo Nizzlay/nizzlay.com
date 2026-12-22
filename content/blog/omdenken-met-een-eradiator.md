@@ -9,6 +9,7 @@ tags = ["Flip Thinking", "Critical Thinking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_omdenken-met-een-eradiator.jpg"
 +++
 
 Briljant vind ik het. Kijken naar iets wat ergens op een plek "over" is, of zelfs een probleem, en dat dan beschikbaar maken op een plek waar er vraag naar is.

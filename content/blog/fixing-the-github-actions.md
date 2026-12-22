@@ -5,6 +5,9 @@ description = "My GitHub Actions had been failing for months without me noticing
 
 [taxonomies]
 tags = ["Changelog"]
+
+[extra]
+social_media_card = "img/social_cards/blog_fixing-the-github-actions.png"
 +++
 
 Normally every week or so, GitHub sends me an email saying that there's a new version of tabi (the theme on this site). That's an action running on a schedule, opening a pull request whenever there's an update.

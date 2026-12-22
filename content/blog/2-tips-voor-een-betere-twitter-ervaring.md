@@ -9,6 +9,7 @@ tags = ["Twitter", "Social Media"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_2-tips-voor-een-betere-twitter-ervaring.png"
 +++
 
 Inmiddels is het hele Twitter gebeuren wel bekend, zo niet lees deze artikels maar even: [Meerwaarde van Twitter](@/blog/de-meerwaarde-van-twitter.md), [Leer de kracht van Twitter te gebruiken](https://web.archive.org/web/20100128024649/http://lifehacking.nl:80/web20/leer-de-kracht-van-twitter-te-gebruiken/), [Haal meer uit Twitter](https://web.archive.org/web/20100722081505/http://lifehacking.nl:80/web20/haal-meer-uit-twitter/), [Uitlegparty: Twitter voor gevorderden](https://web.archive.org/web/20090803141125/http://www.bright.nl:80/uitlegparty-twitter-voor-gevorderden). Goed, de mensen die nog niet up-to-date waren zijn dat dan nu ook. Dan heb ik in deze post nog 2 handige tips waarmee je jou twitter ervaring kan verbeteren.

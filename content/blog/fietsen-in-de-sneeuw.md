@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_fietsen-in-de-sneeuw.jpg"
 +++
 
 ..Dat gaat voor geen meter! Zelf ben ik iemand die dan regelmatig onderuit ligt, of besluit liever een uur te gaan lopen. Maar er is een oplossing hoe je wél kan fietsen in de sneeuw!

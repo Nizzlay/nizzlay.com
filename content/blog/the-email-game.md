@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Email"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_the-email-game.png"
 +++
 
 Ben jij ook dagelijks onnodig veel tijd kwijt aan het verwerken van jouw e-mail? Tijd die je (voor je gevoel) nuttiger had kunnen besteden. Soms ben je de hele dag zo in de weer met alleen e-mail dat je aan het eind van de dag denkt "Wat heb ik nou eigenlijk bereikt?".

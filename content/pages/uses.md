@@ -7,6 +7,9 @@ path = "uses"
 aliases = [
     "tools",
 ]
+
+[extra]
+social_media_card = "img/social_cards/pages_uses.png"
 +++
 
 I'm always fascinated to see how others work, and which tools they use. Using great tools has a massive impact on my work enjoyment. So let me share the stuff I painstakingly picked to use for achieving my goals. Inspired by [uses.tech](https://uses.tech/).

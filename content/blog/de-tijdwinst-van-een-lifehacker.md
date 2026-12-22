@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_de-tijdwinst-van-een-lifehacker.png"
 +++
 
 Als lifehackers zijn wij vaak bezig met productiviteit, en proberen om dingen voortaan automatisch te laten verlopen. Als gevolg daarvan krijgen we natuurlijk ook meer dan regelmatig reacties van mensen die deze tik niet hebben “Joh Niels, jij zit zoveel te klojo’en, kan je die tijd niet beter besteden in het daadwerkelijk uitvoeren van je taak?”

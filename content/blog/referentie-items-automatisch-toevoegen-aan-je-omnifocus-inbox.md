@@ -9,6 +9,7 @@ tags = ["OmniFocus", "Getting Things Done"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_referentie-items-automatisch-toevoegen-aan-je-omnifocus-inbox.png"
 +++
 
 Heb je dat ook wel eens? Je hebt een bestand waarvan je weet dat het referentie is voor een taak in je GTD systeem. Dus je verplaatst netjes het bestand naar een mapje 'Referentie', en vergeet het vervolgens. Vervolgens kom je er pas bij je volgende Weekly Review achter dat je natuurlijk ook wel even een taak had moeten aanmaken, en in de notitie van die taak had moeten verwijzen naar dat bestand.

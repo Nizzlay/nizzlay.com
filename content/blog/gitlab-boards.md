@@ -9,6 +9,7 @@ tags = ["Product Management", "Software Development", "SaaS", "Processes", "Busi
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_gitlab-boards.png"
 +++
 
 Product management in mijn werk doe ik voornamelijk via Gitlab. Op basis van wat boards, en een flow, die ik zelf heb bedacht. Grotendeels agile/scrum, met wat lessen uit mijn GTD verleden. Volledig transparant voor het gehele team.

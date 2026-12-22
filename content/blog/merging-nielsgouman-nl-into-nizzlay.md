@@ -5,6 +5,9 @@ description = "For years I had two personal websites: NielsGouman.nl in Dutch, a
 
 [taxonomies]
 tags = ["IndieWeb"]
+
+[extra]
+social_media_card = "img/social_cards/blog_merging-nielsgouman-nl-into-nizzlay.png"
 +++
 
 The end of an era. For years, I've had two personal websites. NielsGouman.nl, in Dutch, and Nizzlay.com, in English. Now there's just one: everything from NielsGouman.nl has moved here.

@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Getting Things Done"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_draai-je-to-do-lijstje-eens-om-een-to-dont-lijstje.jpg"
 +++
 
 Wij lifehackers hebben onze taken prima op orde, alles staat netjes in ons GTD systeem genoteerd. Alles wat we moeten doen tussen nu en 80 jaar. In prima GTD stijl noteren we alles wat in ons opkomt, en hacken al die taken zodat we het ook nog af denken te krijgen. Maar denk je ook wel eens na over de dingen die je echt niet gaat doen? Heb je ook zo'n nette lijst met taken waarvan je hebt besloten je er nooit mee te gaan bemoeien?

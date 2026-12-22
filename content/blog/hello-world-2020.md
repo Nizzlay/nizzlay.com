@@ -9,6 +9,7 @@ tags = ["Tech"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_hello-world-2020.png"
 +++
 
 Hoppaaaa! 😄

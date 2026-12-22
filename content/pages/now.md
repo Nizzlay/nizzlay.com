@@ -9,6 +9,9 @@ aliases = [
     "tweede-evaluatie-van-voornemens-2010",
     "diensten",
 ]
+
+[extra]
+social_media_card = "img/social_cards/pages_now.png"
 +++
 
 ## Location

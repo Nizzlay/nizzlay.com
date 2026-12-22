@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Twitter", "Social Media"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_tweetbot-de-twitter-app-tegen-information-overload.png"
 +++
 
 Regelmatig kreeg ik te horen dat ik [Tweetbot](https://tapbots.com/tweetbot/) moest gebruiken voor Twitter op de iPhone.

@@ -5,6 +5,7 @@
 
 use crate::page::{Page, Site};
 use serde_json::{json, Value};
+use std::path::Path;
 
 /// The page about the author, whose og:type is "profile". Must match
 /// config.toml's `extra.profile_page` ("pages/about.md").
@@ -13,8 +14,16 @@ pub const PROFILE_URL: &str = "/about/";
 pub type PageCheck = fn(&str, &Page) -> Vec<String>;
 pub type SiteCheck = fn(&Site) -> Vec<String>;
 
-pub const PAGE_CHECKS: &[PageCheck] = &[og_type, one_h1, description_length, og_fields, ld_json, img_alt];
-pub const SITE_CHECKS: &[SiteCheck] = &[sitemap_lastmod];
+pub const PAGE_CHECKS: &[PageCheck] = &[
+    og_type,
+    one_h1,
+    description_length,
+    og_fields,
+    ld_json,
+    img_alt,
+    ld_image,
+];
+pub const SITE_CHECKS: &[SiteCheck] = &[sitemap_lastmod, social_cards];
 
 /// A blog post: `/blog/<slug>/`.
 pub fn is_post(url: &str) -> bool {
@@ -225,6 +234,114 @@ fn blog_posting(page: &Page) -> Option<Value> {
     Some(posting)
 }
 
+/// The most a card may weigh, the same limit as tools/social-cards (WhatsApp
+/// only shows a large preview for an image under 300 KB), and its size.
+const CARD_MAX_BYTES: u64 = 300_000;
+const CARD_SIZE: (usize, usize) = (1200, 630);
+
+/// Every page that isn't an alias, the 404 and the noindex pages included,
+/// has a card that's ready to be shown large, and says what it is:
+/// - `og:image` is a file of the site, a PNG or JPEG whose content matches
+///   its extension, exactly 1200x630 and at most 300 KB;
+/// - `twitter:card` is `summary_large_image`, and the card's alt text (for
+///   `og:image` and `twitter:image`) is the page's title;
+/// - robots is `max-image-preview:large`, which lets Google show the card
+///   large (in Discover, for example), or `noindex, follow` when the page is
+///   not indexable.
+fn social_cards(site: &Site) -> Vec<String> {
+    let mut problems = Vec::new();
+    for (url, page) in site.pages.iter().filter(|(_, page)| !is_alias(page)) {
+        problems.extend(card_problems(&site.dir, url, page));
+    }
+    problems
+}
+
+fn card_problems(dir: &Path, url: &str, page: &Page) -> Vec<String> {
+    let mut problems = Vec::new();
+    match page.meta("og:image") {
+        None => problems.push(format!("{url}: no og:image")),
+        Some(image) => {
+            if let Err(problem) = check_card_file(dir, image) {
+                problems.push(format!("{url}: og:image {image}: {problem}"));
+            }
+        }
+    }
+    if page.meta("twitter:card") != Some("summary_large_image") {
+        problems.push(format!(
+            "{url}: twitter:card is {:?}, want \"summary_large_image\"",
+            page.meta("twitter:card")
+        ));
+    }
+    let title = page.meta("og:title");
+    for key in ["og:image:alt", "twitter:image:alt"] {
+        if title.is_none() || page.meta(key) != title {
+            problems.push(format!(
+                "{url}: {key} is {:?}, want the og:title {title:?}",
+                page.meta(key)
+            ));
+        }
+    }
+    let want = if is_indexable(url, page) {
+        "max-image-preview:large"
+    } else {
+        "noindex, follow"
+    };
+    if page.meta("robots") != Some(want) {
+        problems.push(format!(
+            "{url}: robots is {:?}, want {want:?}",
+            page.meta("robots")
+        ));
+    }
+    problems
+}
+
+/// The file of a card's URL, found in the site directory without its `?h=`.
+fn check_card_file(dir: &Path, image: &str) -> Result<(), String> {
+    let path = image
+        .strip_prefix(SITE)
+        .ok_or("not on this site")?
+        .split(['?', '#'])
+        .next()
+        .unwrap_or_default();
+    let bytes = std::fs::read(dir.join(path)).map_err(|e| format!("can't be read: {e}"))?;
+    let extension = path.rsplit('.').next().unwrap_or_default();
+    match (imagesize::image_type(&bytes), extension) {
+        (Ok(imagesize::ImageType::Png), "png") => {}
+        (Ok(imagesize::ImageType::Jpeg), "jpg") => {}
+        (Ok(_) | Err(_), _) => return Err(format!("is not a {extension} file")),
+    }
+    let size = imagesize::blob_size(&bytes).map_err(|e| format!("has no size: {e}"))?;
+    if (size.width, size.height) != CARD_SIZE {
+        return Err(format!("is {}x{}, want 1200x630", size.width, size.height));
+    }
+    if bytes.len() as u64 > CARD_MAX_BYTES {
+        return Err(format!("is {} bytes, over {CARD_MAX_BYTES}", bytes.len()));
+    }
+    Ok(())
+}
+
+/// A post's BlogPosting names the same card as its og:image, as the same
+/// absolute URL (tabi resolves a relative card path against the page's
+/// directory, the JSON-LD has to do the same).
+fn ld_image(url: &str, page: &Page) -> Vec<String> {
+    if !is_post(url) {
+        return vec![];
+    }
+    let image = page
+        .ld
+        .iter()
+        .find(|block| block["@type"] == "BlogPosting")
+        .and_then(|block| block["image"].as_str());
+    if image == page.meta("og:image") {
+        vec![]
+    } else {
+        vec![format!(
+            "{url}: BlogPosting image is {image:?}, want the og:image {:?}",
+            page.meta("og:image")
+        )]
+    }
+}
+
 /// IndexNow (.github/workflows/IndexNow.yml) submits the sitemap's URLs by
 /// their `<lastmod>`, so every URL needs one, a date (`YYYY-MM-DD`). The home
 /// page and the blog list posts, so theirs is the newest post's date.
@@ -328,8 +445,14 @@ mod tests {
         assert!(img_alt("/a/", &Page::parse(r#"<img src=a alt="a cat">"#)).is_empty());
         assert!(img_alt("/a/", &Page::parse("<p>no images")).is_empty());
         assert_eq!(img_alt("/a/", &Page::parse("<img src=a>")).len(), 1);
-        assert_eq!(img_alt("/a/", &Page::parse(r#"<img src=a alt="">"#)).len(), 1);
-        assert_eq!(img_alt("/a/", &Page::parse(r#"<img src=a alt="  ">"#)).len(), 1);
+        assert_eq!(
+            img_alt("/a/", &Page::parse(r#"<img src=a alt="">"#)).len(),
+            1
+        );
+        assert_eq!(
+            img_alt("/a/", &Page::parse(r#"<img src=a alt="  ">"#)).len(),
+            1
+        );
     }
 
     fn described(chars: usize) -> Page {
@@ -584,12 +707,192 @@ mod tests {
         );
     }
 
+    /// A site in a temp directory with the given files (path under the site,
+    /// bytes) and pages (URL, HTML), named after the test.
+    fn card_site(name: &str, files: &[(&str, Vec<u8>)], pages: &[(&str, &str)]) -> Site {
+        let dir = std::env::temp_dir().join(format!("seo-check-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        for (path, bytes) in files {
+            let file = dir.join(path);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, bytes).unwrap();
+        }
+        let mut site = Site {
+            dir,
+            pages: Default::default(),
+        };
+        for (url, html) in pages {
+            site.pages.insert(url.to_string(), Page::parse(html));
+        }
+        site
+    }
+
+    /// The header of a PNG that says it is `w` x `h`, padded to `len` bytes.
+    fn png(w: u32, h: u32, len: usize) -> Vec<u8> {
+        let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        bytes.extend(w.to_be_bytes());
+        bytes.extend(h.to_be_bytes());
+        bytes.extend([8, 2, 0, 0, 0]);
+        bytes.resize(len, 0);
+        bytes
+    }
+
+    /// The same for a JPEG, which has the size in its start-of-frame marker.
+    fn jpeg(w: u16, h: u16) -> Vec<u8> {
+        let mut bytes = vec![0xFF, 0xD8, 0xFF, 0xC0, 0, 17, 8];
+        bytes.extend(h.to_be_bytes());
+        bytes.extend(w.to_be_bytes());
+        bytes.extend([3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1]);
+        bytes
+    }
+
+    /// A page with a card and everything else about it that's right.
+    fn card_page(image: &str, robots: &str) -> String {
+        format!(
+            r#"<meta name="robots" content="{robots}"><meta property="og:title" content="T">
+            <meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
+            <meta property="og:image:alt" content="T"><meta name="twitter:image:alt" content="T">"#
+        )
+    }
+
+    fn cards(name: &str, files: &[(&str, Vec<u8>)], html: &str) -> Vec<String> {
+        social_cards(&card_site(name, files, &[("/x/", html)]))
+    }
+
+    const CARD: &str = "https://nizzlay.com/img/card.png?h=0123456789abcdef";
+    const MAX: &str = "max-image-preview:large";
+
+    #[test]
+    fn a_page_with_a_good_card_has_no_problems() {
+        let files = [("img/card.png", png(1200, 630, 1000))];
+        assert!(cards("good-png", &files, &card_page(CARD, MAX)).is_empty());
+        let files = [("img/card.jpg", jpeg(1200, 630))];
+        let image = "https://nizzlay.com/img/card.jpg?h=0123456789abcdef";
+        assert!(cards("good-jpg", &files, &card_page(image, MAX)).is_empty());
+    }
+
+    #[test]
+    fn the_card_must_exist_and_be_a_real_1200_by_630_image_under_300_kb() {
+        let bad: [(&str, Vec<u8>); 5] = [
+            ("wrong size", png(1200, 600, 1000)),
+            ("too big", png(1200, 630, 300_001)),
+            ("jpeg named png", jpeg(1200, 630)),
+            ("not an image", b"hello".to_vec()),
+            ("a webp", b"RIFF\0\0\0\0WEBPVP8 ".to_vec()),
+        ];
+        for (what, bytes) in bad {
+            let files = [("img/card.png", bytes)];
+            let got = cards(
+                &format!("bad-{}", what.replace(' ', "-")),
+                &files,
+                &card_page(CARD, MAX),
+            );
+            assert_eq!(got.len(), 1, "{what}: {got:?}");
+        }
+        assert_eq!(cards("missing-file", &[], &card_page(CARD, MAX)).len(), 1);
+        assert_eq!(
+            cards(
+                "no-og-image",
+                &[],
+                "<meta name=robots content=max-image-preview:large>"
+            )
+            .len(),
+            4
+        );
+    }
+
+    #[test]
+    fn a_page_needs_a_large_summary_card_and_alt_texts_that_are_its_title() {
+        let files = [("img/card.png", png(1200, 630, 1000))];
+        let page = card_page(CARD, MAX);
+        for (broken, name) in [
+            (page.replace("summary_large_image", "summary"), "summary"),
+            (
+                page.replace(
+                    r#"og:image:alt" content="T""#,
+                    r#"og:image:alt" content="x""#,
+                ),
+                "og-alt",
+            ),
+            (
+                page.replace(
+                    r#"twitter:image:alt" content="T""#,
+                    r#"twitter:image:alt" content="""#,
+                ),
+                "tw-alt",
+            ),
+        ] {
+            assert_eq!(cards(name, &files, &broken).len(), 1, "{name}");
+        }
+    }
+
+    #[test]
+    fn robots_is_max_image_preview_when_indexable_and_noindex_follow_when_not() {
+        let files = [("img/card.png", png(1200, 630, 1000))];
+        for (robots, ok) in [
+            (MAX, true),
+            ("noindex, follow", true),
+            ("noindex", false),
+            ("max-image-preview:large, index", false),
+            ("max-image-preview:standard", false),
+        ] {
+            let got = cards("robots", &files, &card_page(CARD, robots));
+            assert_eq!(got.is_empty(), ok, "{robots}: {got:?}");
+        }
+        let no_robots = card_page(CARD, MAX).replace("robots", "generator");
+        assert_eq!(cards("no-robots", &files, &no_robots).len(), 1);
+    }
+
+    #[test]
+    fn aliases_have_no_card_but_the_404_and_noindex_pages_do() {
+        let files = [("img/card.png", png(1200, 630, 1000))];
+        let alias = r#"<noscript><meta http-equiv="refresh" content="0; url=/x/"></noscript>"#;
+        let site = card_site(
+            "alias-404",
+            &files,
+            &[
+                ("/old/", alias),
+                ("/404.html", &card_page(CARD, "noindex, follow")),
+                ("/tags/a/", "<meta name=robots content='noindex, follow'>"),
+            ],
+        );
+        let got = social_cards(&site);
+        assert_eq!(got.len(), 4, "{got:?}");
+        assert!(got.iter().all(|p| p.starts_with("/tags/a/")));
+    }
+
+    #[test]
+    fn a_blogposting_image_is_the_og_image() {
+        let page = |ld: &str| {
+            Page::parse(&format!(
+                r#"<meta property="og:image" content="https://nizzlay.com/a.png">
+                <script type="application/ld+json">{ld}</script>"#
+            ))
+        };
+        let url = "/blog/x/";
+        let good = r#"{"@type":"BlogPosting","image":"https://nizzlay.com/a.png"}"#;
+        assert!(ld_image(url, &page(good)).is_empty());
+        let other = r#"{"@type":"BlogPosting","image":"https://nizzlay.com/blog/x/a.png"}"#;
+        assert_eq!(ld_image(url, &page(other)).len(), 1);
+        let none = r#"{"@type":"BlogPosting"}"#;
+        assert_eq!(ld_image(url, &page(none)).len(), 1);
+        assert!(ld_image("/now/", &page(other)).is_empty());
+    }
+
     #[test]
     fn run_skips_what_is_not_indexable() {
-        let mut site = site_with_sitemap("<urlset></urlset>", &[]);
-        site.pages.insert("/now/".into(), Page::parse("<h1>x</h1>"));
+        let files = [
+            ("img/card.png", png(1200, 630, 1000)),
+            ("sitemap.xml", b"<urlset></urlset>".to_vec()),
+        ];
+        let mut site = card_site("run-skips", &files, &[]);
+        let now = format!("<h1>x</h1>{}", card_page(CARD, MAX));
+        site.pages.insert("/now/".into(), Page::parse(&now));
+        // No h1 and no og:type: not checked, as it's not in search results.
+        let not_found = format!("<p>{}", card_page(CARD, "noindex, follow"));
         site.pages
-            .insert("/404.html".into(), Page::parse("<p>no h1, no og:type"));
-        assert_eq!(run(&site).len(), 1);
+            .insert("/404.html".into(), Page::parse(&not_found));
+        let got = run(&site);
+        assert_eq!(got.len(), 1, "{got:?}");
     }
 }

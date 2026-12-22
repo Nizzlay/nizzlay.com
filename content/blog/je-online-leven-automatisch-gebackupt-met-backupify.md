@@ -9,6 +9,7 @@ tags = ["Lifehacking"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_je-online-leven-automatisch-gebackupt-met-backupify.png"
 +++
 
 Tegenwoordig gebruiken we allemaal steeds meer 'web2.0' diensten, zoals: Flickr, Twitter, Delicious, Zoho, Google Docs, Photobucket, Basecamp, Gmail, en ga zo maar door. Handig aan deze diensten zijn onder andere dat jij je niet druk hoeft te maken om de back-ups, zelf heb ik wel eens de uitspraak

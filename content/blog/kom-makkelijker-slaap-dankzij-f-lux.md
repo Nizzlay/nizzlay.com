@@ -9,6 +9,7 @@ tags = ["Lifehacking", "Health"]
 
 [extra]
 lang = "nl"
+social_media_card = "img/social_cards/blog_kom-makkelijker-slaap-dankzij-f-lux.png"
 +++
 
 Een wekker hebben [waar je écht van wakker wordt](@/blog/een-wekker-waar-je-echt-wakker-van-wordt.md), en je [slaapritme tweaken](https://strategischlui.nl/slaapritme-tweaken/) is leuk, maar dan moet je natuurlijk wel eerst in slaap komen. Heb je 's avonds vaak moeite om in slaap te komen? Dat zou zomaar eens kunnen komen omdat je (te) laat nog achter je laptop bezig was.
