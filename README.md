@@ -123,15 +123,15 @@ action only submits URLs by their `<lastmod>`, those from the last 2 days
 URL in the sitemap needs one; the SEO check fails when one is missing:
 
 - a page or post: its `updated`, or else its `date`. A page without a `date`
-  (such as `content/pages/now.md`) needs an `updated`, which you change when
-  you change the page;
+  (such as `content/pages/now.md`) needs an `updated`, which the pre-commit
+  hook sets, for a new page as well as an edited one (`scripts/post-dates.sh`);
 - the home page and `/blog/`: the date of the newest post;
 - `/stats/`: the date the stats were generated (`data/stats.csv`), which the
   pre-commit hook updates on every commit.
 
 These come from `templates/sitemap.xml`, see `scripts/template-overrides.sh`.
 
-### Redirects
+### Redirect guard
 
 The pre-commit hook's first step, [`scripts/check-redirects.sh`](scripts/check-redirects.sh),
 stops a commit that would break a page's URL: a page or post that is deleted,
@@ -157,16 +157,25 @@ zola build && cargo build --release --quiet --manifest-path tools/seo-check/Carg
 The test build and the publish workflow run it after building the site, and a
 problem stops the deploy. It checks that:
 
-- `og:type` is `article` for posts, `profile` for the page named by
-  `profile_page` in `config.toml`, and `website` for everything else;
-- posts have the `article:*` Open Graph fields (published and modified time,
+- `og:type` is `article` for articles, `profile` for the page named by
+  `profile_page` in `config.toml`, and `website` for everything else. An
+  article is a post (`/blog/<slug>/`) or any other page with a `date`, so a
+  dated standalone page is one too;
+- articles have the `article:*` Open Graph fields (published and modified time,
   author, section, tags), the profile page has `profile:*`, and no other page
   has either;
-- every JSON-LD block parses, a post has one `BlogPosting`, the home page the
+- every JSON-LD block parses, an article has one `BlogPosting`, the home page the
   `WebSite` and its author (a `Person`), `/about/` a `ProfilePage`, and no other
   page has any;
+- an article's `BlogPosting` `image` is the same as its `og:image`;
 - a page has exactly one `<h1>`;
-- a meta description, when there is one, is 110 to 160 characters.
+- a meta description, when there is one, is 110 to 160 characters;
+- every `<img>` has a non-empty `alt`;
+- every URL in `sitemap.xml` has a `<lastmod>` (see IndexNow above);
+- every page has a social media card (see below): `og:image` is a PNG or JPEG
+  of the site, 1200×630 and at most 300 KB, `twitter:card` is
+  `summary_large_image`, the alt texts are the page's title;
+- robots is `max-image-preview:large`, or `noindex, follow` for a noindex page.
 
 Those fields and the JSON-LD come from `templates/tabi/extend_head.html`, which
 reads the names from `[extra.hcard]` and the `mastodon` and `linkedin` entries of
@@ -226,17 +235,19 @@ cargo build --release --quiet --manifest-path tools/social-cards/Cargo.toml
 tools/social-cards/target/release/social-cards --all
 ```
 
-It prints each card and page it handles, and exits 1, naming the page and the
+It prints each card it wrote, and each page it rewrote (one whose front matter
+already names its card isn't printed, so the hook doesn't stage it and
+commit any edits of it you left unstaged), and exits 1, naming the page and the
 problem, when a card can't be made. The same page always gives the same bytes,
 so a card that didn't change doesn't show up in `git status`.
 
-`--all` always exits 1 for now: three posts
+`--all` reports 3 expected errors and exits 1, for now: three posts
 (`project-templates-omnifocus.md`, `spreker-bij-share-your-next.md` and
 `webinar-de-meerwaarde-van-luiheid-bij-de-online-business-school.md`) have
 YouTube videos without a thumbnail in `data/videos.toml`, so their cards can't
-be made. Those posts have no card, and use the blog's. After `--all`, undo its
-change to them with `git checkout -- <file>`; the cards of every other page
-are written either way.
+be made. Those posts have no card, and use the blog's. `--all` stops at each
+of them before writing it, so there is nothing to undo, and the cards of every
+other page are written either way.
 
 The pre-commit hook makes the card of every post and page in a commit, and
 commits the cards and the front matter changes with it. It doesn't compress

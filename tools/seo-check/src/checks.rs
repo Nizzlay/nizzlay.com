@@ -32,6 +32,31 @@ pub fn is_post(url: &str) -> bool {
         .is_some_and(|slug| !slug.is_empty() && !slug.contains('/'))
 }
 
+/// An article, by spec: a blog post, or any other page with a date (the
+/// templates emit `article:published_time` for a page with a `date`). A dated
+/// standalone page, such as a privacy policy, is an article too.
+pub fn is_dated(url: &str, page: &Page) -> bool {
+    is_post(url) || page.meta("article:published_time").is_some()
+}
+
+/// The publication and modification dates a dated page should state. A post
+/// shows them in its h-entry markup, which the meta tags have to match; a
+/// standalone page shows no h-entry (info-page.html), so the meta tags are
+/// the only source.
+fn dates<'a>(url: &str, page: &'a Page) -> (Option<&'a str>, Option<&'a str>) {
+    if is_post(url) {
+        (
+            page.times.get("dt-published").map(String::as_str),
+            page.times.get("dt-updated").map(String::as_str),
+        )
+    } else {
+        (
+            page.meta("article:published_time"),
+            page.meta("article:modified_time"),
+        )
+    }
+}
+
 /// Zola's page for an alias: a redirect, whose meta refresh sits inside
 /// `<noscript>`, which a parser reads as text. Zola leaves the attribute's
 /// quotes on in the version of the page without a script (an alias to a
@@ -52,10 +77,10 @@ pub fn is_indexable(url: &str, page: &Page) -> bool {
 }
 
 fn og_type(url: &str, page: &Page) -> Vec<String> {
-    let want = if is_post(url) {
-        "article"
-    } else if url == PROFILE_URL {
+    let want = if url == PROFILE_URL {
         "profile"
+    } else if is_dated(url, page) {
+        "article"
     } else {
         "website"
     };
@@ -108,7 +133,7 @@ fn person() -> Value {
     })
 }
 
-/// The Open Graph fields that go with the og:type: `article:*` on posts and
+/// The Open Graph fields that go with the og:type: `article:*` on articles and
 /// `profile:*` on the profile page, and nothing of either elsewhere.
 fn og_fields(url: &str, page: &Page) -> Vec<String> {
     let mut problems = Vec::new();
@@ -118,9 +143,8 @@ fn og_fields(url: &str, page: &Page) -> Vec<String> {
             problems.push(format!("{url}: {key} is {got:?}, want {want:?}"));
         }
     };
-    let post = is_post(url);
-    let published = page.times.get("dt-published").map(String::as_str);
-    let updated = page.times.get("dt-updated").map(String::as_str);
+    let post = is_dated(url, page);
+    let (published, updated) = dates(url, page);
     expect("article:published_time", published.filter(|_| post));
     expect("article:modified_time", updated.filter(|_| post));
     expect(
@@ -159,8 +183,8 @@ fn ld_json(url: &str, page: &Page) -> Vec<String> {
         .iter()
         .map(|e| format!("{url}: JSON-LD does not parse: {e}"))
         .collect();
-    let want: Vec<Value> = if is_post(url) {
-        match blog_posting(page) {
+    let want: Vec<Value> = if is_dated(url, page) {
+        match blog_posting(url, page) {
             Some(posting) => vec![posting],
             None => {
                 problems.push(format!(
@@ -200,13 +224,14 @@ fn ld_json(url: &str, page: &Page) -> Vec<String> {
 }
 
 /// What a post's BlogPosting should say, from the rest of the page.
-fn blog_posting(page: &Page) -> Option<Value> {
+fn blog_posting(url: &str, page: &Page) -> Option<Value> {
+    let (published, updated) = dates(url, page);
     let canonical = page.canonical.as_deref()?;
     let mut posting = json!({
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": page.meta("og:title")?,
-        "datePublished": page.times.get("dt-published")?,
+        "datePublished": published?,
         "inLanguage": page.lang,
         "url": canonical,
         "mainEntityOfPage": canonical,
@@ -214,10 +239,7 @@ fn blog_posting(page: &Page) -> Option<Value> {
         "publisher": {"@id": PERSON_ID},
     });
     let optional = [
-        (
-            "dateModified",
-            page.times.get("dt-updated").map(|t| json!(t)),
-        ),
+        ("dateModified", updated.map(|t| json!(t))),
         ("description", page.meta("description").map(|d| json!(d))),
         ("articleSection", page.tags.first().map(|t| json!(t))),
         (
@@ -324,7 +346,7 @@ fn check_card_file(dir: &Path, image: &str) -> Result<(), String> {
 /// absolute URL (tabi resolves a relative card path against the page's
 /// directory, the JSON-LD has to do the same).
 fn ld_image(url: &str, page: &Page) -> Vec<String> {
-    if !is_post(url) {
+    if !is_dated(url, page) {
         return vec![];
     }
     let image = page
@@ -497,6 +519,50 @@ mod tests {
         assert!(!is_post("/blog/"));
         assert!(!is_post("/blog/page/2/"));
         assert!(!is_post("/about/"));
+    }
+
+    /// A dated standalone page, as the templates render it: the dates are in
+    /// the meta tags only, as info-page.html has no h-entry.
+    const DATED_HEAD: &str = r#"<html lang=en><link rel=canonical href="https://nizzlay.com/privacy/">
+        <meta property="og:title" content="Privacy"><meta property="og:type" content="article">
+        <meta property="article:published_time" content="2023-10-31">
+        <meta property="article:modified_time" content="2024-01-02">
+        <meta property="article:author" content="https://nizzlay.com/about/">"#;
+    const DATED_LD: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting",
+        "headline":"Privacy","datePublished":"2023-10-31","dateModified":"2024-01-02","inLanguage":"en",
+        "url":"https://nizzlay.com/privacy/","mainEntityOfPage":"https://nizzlay.com/privacy/",
+        "author":{"@type":"Person","@id":"https://nizzlay.com/#person","name":"Niels Gouman","url":"https://nizzlay.com/"},
+        "publisher":{"@id":"https://nizzlay.com/#person"}}</script>"#;
+
+    #[test]
+    fn a_dated_standalone_page_is_an_article() {
+        let page = Page::parse(&format!("{DATED_HEAD}<h1>x</h1>{DATED_LD}"));
+        assert!(is_dated("/privacy/", &page));
+        assert!(og_type("/privacy/", &page).is_empty());
+        assert!(og_fields("/privacy/", &page).is_empty());
+        assert!(ld_json("/privacy/", &page).is_empty());
+        assert!(ld_image("/privacy/", &page).is_empty());
+        // Its BlogPosting is required, not just allowed.
+        let bare = Page::parse(&format!("{DATED_HEAD}<h1>x</h1>"));
+        assert_eq!(ld_json("/privacy/", &bare).len(), 1);
+        let website = Page::parse(
+            &format!("{DATED_HEAD}<h1>x</h1>{DATED_LD}")
+                .replace("content=\"article\"", "content=\"website\""),
+        );
+        assert_eq!(og_type("/privacy/", &website).len(), 1);
+    }
+
+    #[test]
+    fn an_undated_standalone_page_is_a_website_without_json_ld() {
+        let page = Page::parse(
+            r#"<meta property="og:type" content="website"><link rel=canonical href="https://nizzlay.com/now/"><h1>x</h1>"#,
+        );
+        assert!(!is_dated("/now/", &page));
+        assert!(og_type("/now/", &page).is_empty());
+        assert!(og_fields("/now/", &page).is_empty());
+        assert!(ld_json("/now/", &page).is_empty());
+        let with_ld = Page::parse(&format!("<h1>x</h1>{DATED_LD}"));
+        assert_eq!(ld_json("/now/", &with_ld).len(), 1);
     }
 
     const POST_HEAD: &str = r#"<html lang=nl><link rel=canonical href="https://nizzlay.com/blog/a/">
