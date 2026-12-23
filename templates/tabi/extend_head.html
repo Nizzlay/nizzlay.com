@@ -11,7 +11,19 @@
     A post is a page with a date, the home page is the section `_index.md`
     and the profile page is `extra.profile_page`. A post's `dateModified` and
     `article:modified_time` follow its visible "Updated on" date
-    (`page.updated`), so both say the same thing. -#}
+    (`page.updated`), so both say the same thing.
+
+    The JSON-LD says what each kind of page is, with one block per page:
+    - a post: a BlogPosting;
+    - the home page: a WebSite and the Person, as a @graph;
+    - the profile page: a ProfilePage with the Person;
+    - any other page: a WebPage, or the schema.org type in its
+      `[extra] schema_type` (a ContactPage or AboutPage, say), part of the
+      WebSite;
+    - a section other than the home page, the list of a taxonomy and each of
+      its terms: a CollectionPage, part of the WebSite.
+    The 404 page has none. Alias redirects are written without this template.
+    Upstream: candidate 26. -#}
 {%- set hcard = config.extra.hcard | default(value={}) -%}
 {%- set is_post = page?.date -%}
 {%- set is_profile = page?.relative_path and page.relative_path == config.extra.profile_page -%}
@@ -70,9 +82,10 @@
 
 {#- JSON-LD: the author, and what each kind of page is. The block's text goes
     out with each "<" written as \u003c (the same JSON), so a "</script>" or
-    "<!--" in a title, description or tag can't end the script early.
+    "<!--" in a title, description or tag can't end the script early. The 404
+    page is the only one with neither a page, a section nor a current_url.
     Upstream: candidate 26. -#}
-{%- if is_post or is_home or is_profile %}
+{%- if page?.permalink or section?.permalink or current_url %}
 {%- set site_url = config.base_url ~ "/" -%}
 {%- set person_id = config.base_url ~ "/#person" -%}
 {%- set website_id = config.base_url ~ "/#website" -%}
@@ -145,12 +158,48 @@
     {{ person | safe }}
   ]
 }
-{%- else %}
+{%- elif is_profile %}
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": {{ page.permalink | json_encode | safe }},
   "mainEntity": {{ person | safe }}
+}
+{%- else %}
+{#- Every other page. A page is a WebPage unless its `[extra] schema_type`
+    says otherwise; a section or taxonomy page is a CollectionPage. The name is
+    the page's og:title, the same expression tabi's header uses. -#}
+{%- set permalink = page?.permalink | default(value=section?.permalink) | default(value=current_url) -%}
+{%- set page_name = page?.title or config.title -%}
+{%- set page_description = page?.description | default(value=section?.description) -%}
+{%- set lang_code = page?.extra?.lang | default(value=config.default_language) -%}
+{
+  "@context": "https://schema.org",
+  "@type": {% if page %}{{ page?.extra?.schema_type | default(value="WebPage") | json_encode | safe }}{% else %}"CollectionPage"{% endif %},
+  "@id": {{ permalink | json_encode | safe }},
+  "url": {{ permalink | json_encode | safe }},
+  "name": {{ page_name | json_encode | safe }},
+  {%- if page_description %}
+  "description": {{ page_description | json_encode | safe }},
+  {%- endif %}
+  {%- if page?.updated %}
+  "dateModified": {{ page.updated | json_encode | safe }},
+  {%- endif %}
+  "inLanguage": {{ lang_code | json_encode | safe }},
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": {{ website_id | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }},
+    "url": {{ site_url | json_encode | safe }}
+  }
+  {%- if page %},
+  "author": {
+    "@type": "Person",
+    "@id": {{ person_id | json_encode | safe }},
+    "name": {{ hcard.full_name | default(value=config.author) | json_encode | safe }},
+    "url": {{ site_url | json_encode | safe }}
+  }
+  {%- endif %}
 }
 {%- endif %}
 {%- endset %}

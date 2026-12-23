@@ -10,6 +10,7 @@ aliases = [
 ]
 
 [extra]
+schema_type = "ContactPage"
 social_media_card = "img/social_cards/pages_hello.png"
 +++
 

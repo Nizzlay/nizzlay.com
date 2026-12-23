@@ -223,8 +223,12 @@ the new tabi. It checks that:
   author, section, tags), the profile page has `profile:*`, and no other page
   has either;
 - every JSON-LD block parses, an article has one `BlogPosting`, the home page the
-  `WebSite` and its author (a `Person`), `/about/` a `ProfilePage`, and no other
-  page has any;
+  `WebSite` and its author (a `Person`), and `/about/` a `ProfilePage`. Every
+  other page has exactly one block, of type `WebPage`, `ContactPage`,
+  `AboutPage` or `CollectionPage`, whose `@id` and `url` are the page's
+  canonical URL, whose `name` is its `og:title`, whose `isPartOf` is the
+  `WebSite` (`https://nizzlay.com/#website`) and whose `description` is the
+  meta description, when there is one;
 - an article's `BlogPosting` `image` is the same as its `og:image`;
 - a page has exactly one `<h1>`;
 - a meta description, when there is one, is 110 to 160 characters;
@@ -238,7 +242,16 @@ the new tabi. It checks that:
 Those fields and the JSON-LD come from `templates/tabi/extend_head.html`, which
 reads the names from `[extra.hcard]` and the `mastodon` and `linkedin` entries of
 `socials` in `config.toml`. A post's modified time is its visible "Updated on"
-date.
+date. A standalone page is a `WebPage` unless its front matter sets a
+schema.org type, as `content/pages/hello.md` does:
+
+```toml
+[extra]
+schema_type = "ContactPage"
+```
+
+Sections (such as `/blog/`), `/tags/` and each tag's page are always a
+`CollectionPage`. The 404 page has no JSON-LD.
 
 To add a check, write a function in `tools/seo-check/src/checks.rs`, list it in
 `PAGE_CHECKS` or `SITE_CHECKS`, and add a unit test next to it.

@@ -123,6 +123,7 @@ fn description_length(url: &str, page: &Page) -> Vec<String> {
 
 const SITE: &str = "https://nizzlay.com/";
 const PERSON_ID: &str = "https://nizzlay.com/#person";
+const WEBSITE_ID: &str = "https://nizzlay.com/#website";
 
 fn person() -> Value {
     json!({
@@ -176,7 +177,7 @@ fn og_fields(url: &str, page: &Page) -> Vec<String> {
 
 /// The JSON-LD: every block parses; a post is described by one BlogPosting,
 /// the home page by the site and its author, `/about/` by a ProfilePage, and
-/// no other page has any.
+/// every other page by one block of a page type (see `standalone_ld`).
 fn ld_json(url: &str, page: &Page) -> Vec<String> {
     let mut problems: Vec<String> = page
         .ld_errors
@@ -198,7 +199,7 @@ fn ld_json(url: &str, page: &Page) -> Vec<String> {
             "@context": "https://schema.org",
             "@graph": [
                 {
-                    "@type": "WebSite", "@id": "https://nizzlay.com/#website", "url": SITE,
+                    "@type": "WebSite", "@id": WEBSITE_ID, "url": SITE,
                     "name": "Nizzlay", "inLanguage": "en", "publisher": {"@id": PERSON_ID},
                 },
                 person(),
@@ -210,7 +211,8 @@ fn ld_json(url: &str, page: &Page) -> Vec<String> {
             "@type": "ProfilePage", "url": "https://nizzlay.com/about/", "mainEntity": person(),
         })]
     } else {
-        vec![]
+        problems.extend(standalone_ld(url, page));
+        return problems;
     };
     // Parse errors are reported above; compare what did parse.
     if page.ld != want {
@@ -219,6 +221,57 @@ fn ld_json(url: &str, page: &Page) -> Vec<String> {
             Value::Array(page.ld.clone()),
             Value::Array(want)
         ));
+    }
+    problems
+}
+
+/// The types a page other than the home page, a post and the profile page
+/// may have: `[extra] schema_type` on a standalone page (default WebPage), and
+/// CollectionPage on sections and taxonomy pages.
+const PAGE_TYPES: &[&str] = &["WebPage", "ContactPage", "AboutPage", "CollectionPage"];
+
+/// What every other page's one JSON-LD block says: a page type, the page's own
+/// URL as `@id` and `url`, its og:title as `name`, the website it is part of,
+/// and the meta description when it has one.
+fn standalone_ld(url: &str, page: &Page) -> Vec<String> {
+    let [block] = page.ld.as_slice() else {
+        // Blocks that did not parse are reported by the caller.
+        return if page.ld.is_empty() && !page.ld_errors.is_empty() {
+            vec![]
+        } else {
+            vec![format!(
+                "{url}: want exactly one JSON-LD block, found {}",
+                page.ld.len()
+            )]
+        };
+    };
+    let mut problems = Vec::new();
+    let kind = block["@type"].as_str();
+    if !kind.is_some_and(|k| PAGE_TYPES.contains(&k)) {
+        problems.push(format!(
+            "{url}: JSON-LD @type is {kind:?}, want one of {PAGE_TYPES:?}"
+        ));
+    }
+    let mut expect = |key: &str, got: Option<&str>, want: Option<&str>| {
+        if got != want {
+            problems.push(format!("{url}: JSON-LD {key} is {got:?}, want {want:?}"));
+        }
+    };
+    let canonical = page.canonical.as_deref();
+    expect("@id", block["@id"].as_str(), canonical);
+    expect("url", block["url"].as_str(), canonical);
+    expect("name", block["name"].as_str(), page.meta("og:title"));
+    expect(
+        "isPartOf.@id",
+        block["isPartOf"]["@id"].as_str(),
+        Some(WEBSITE_ID),
+    );
+    if let Some(description) = page.meta("description") {
+        expect(
+            "description",
+            block["description"].as_str(),
+            Some(description),
+        );
     }
     problems
 }
@@ -552,17 +605,118 @@ mod tests {
         assert_eq!(og_type("/privacy/", &website).len(), 1);
     }
 
+    /// A standalone page's head: canonical, og:title and a description.
+    const STANDALONE_HEAD: &str = r#"<html lang=en><link rel=canonical href="https://nizzlay.com/now/">
+        <meta property="og:title" content="Now"><meta property="og:type" content="website">
+        <meta name=description content="What I am up to">"#;
+
+    fn standalone_json(kind: &str, url: &str) -> String {
+        format!(
+            r#"<script type="application/ld+json">{{"@context":"https://schema.org","@type":"{kind}",
+            "@id":"{url}","url":"{url}","name":"Now","description":"What I am up to","inLanguage":"en",
+            "isPartOf":{{"@type":"WebSite","@id":"https://nizzlay.com/#website","name":"Nizzlay","url":"https://nizzlay.com/"}},
+            "author":{{"@type":"Person","@id":"https://nizzlay.com/#person","name":"Niels Gouman","url":"https://nizzlay.com/"}}}}</script>"#
+        )
+    }
+
+    fn standalone(ld: &str) -> Page {
+        Page::parse(&format!("{STANDALONE_HEAD}<h1>x</h1>{ld}"))
+    }
+
     #[test]
-    fn an_undated_standalone_page_is_a_website_without_json_ld() {
-        let page = Page::parse(
-            r#"<meta property="og:type" content="website"><link rel=canonical href="https://nizzlay.com/now/"><h1>x</h1>"#,
-        );
+    fn an_undated_standalone_page_is_a_webpage() {
+        let page = standalone(&standalone_json("WebPage", "https://nizzlay.com/now/"));
         assert!(!is_dated("/now/", &page));
         assert!(og_type("/now/", &page).is_empty());
         assert!(og_fields("/now/", &page).is_empty());
         assert!(ld_json("/now/", &page).is_empty());
-        let with_ld = Page::parse(&format!("<h1>x</h1>{DATED_LD}"));
-        assert_eq!(ld_json("/now/", &with_ld).len(), 1);
+    }
+
+    #[test]
+    fn a_standalone_page_without_json_ld_is_a_problem() {
+        let problems = ld_json("/now/", &standalone(""));
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("exactly one"), "{problems:?}");
+    }
+
+    #[test]
+    fn a_standalone_page_has_exactly_one_block() {
+        let ld = standalone_json("WebPage", "https://nizzlay.com/now/");
+        let problems = ld_json("/now/", &standalone(&format!("{ld}{ld}")));
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("exactly one"), "{problems:?}");
+    }
+
+    #[test]
+    fn a_standalone_page_names_its_own_url() {
+        let wrong = standalone(&standalone_json("WebPage", "https://nizzlay.com/uses/"));
+        // Both @id and url are wrong.
+        assert_eq!(ld_json("/now/", &wrong).len(), 2);
+    }
+
+    #[test]
+    fn a_standalone_page_has_the_og_title_as_its_name() {
+        let ld =
+            standalone_json("WebPage", "https://nizzlay.com/now/").replace("\"Now\"", "\"Then\"");
+        let problems = ld_json("/now/", &standalone(&ld));
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("/now/: JSON-LD name"), "{problems:?}");
+    }
+
+    #[test]
+    fn a_standalone_page_is_part_of_the_website() {
+        let ld = standalone_json("WebPage", "https://nizzlay.com/now/")
+            .replace("nizzlay.com/#website", "nizzlay.com/#site");
+        let problems = ld_json("/now/", &standalone(&ld));
+        assert_eq!(problems.len(), 1);
+        assert!(
+            problems[0].contains("/now/: JSON-LD isPartOf.@id"),
+            "{problems:?}"
+        );
+    }
+
+    #[test]
+    fn a_standalone_page_has_the_meta_description() {
+        let ld = standalone_json("WebPage", "https://nizzlay.com/now/")
+            .replace("What I am up to", "Something else");
+        let problems = ld_json("/now/", &standalone(&ld));
+        assert_eq!(problems.len(), 1);
+        assert!(
+            problems[0].contains("/now/: JSON-LD description"),
+            "{problems:?}"
+        );
+        // Without a meta description, none is required.
+        let no_description = standalone_json("WebPage", "https://nizzlay.com/now/")
+            .replace(r#""description":"What I am up to","#, "");
+        let html =
+            STANDALONE_HEAD.replace(r#"<meta name=description content="What I am up to">"#, "");
+        let page = Page::parse(&format!("{html}<h1>x</h1>{no_description}"));
+        assert!(ld_json("/now/", &page).is_empty());
+    }
+
+    #[test]
+    fn a_contact_page_is_allowed() {
+        let ld = standalone_json("ContactPage", "https://nizzlay.com/now/");
+        assert!(ld_json("/now/", &standalone(&ld)).is_empty());
+    }
+
+    #[test]
+    fn a_section_is_a_collectionpage() {
+        let head = STANDALONE_HEAD
+            .replace("/now/", "/blog/")
+            .replace("\"Now\"", "\"Blog\"");
+        let ld = standalone_json("CollectionPage", "https://nizzlay.com/blog/")
+            .replace("\"Now\"", "\"Blog\"");
+        let page = Page::parse(&format!("{head}<h1>x</h1>{ld}"));
+        assert!(ld_json("/blog/", &page).is_empty());
+    }
+
+    #[test]
+    fn a_standalone_page_of_another_type_is_a_problem() {
+        let ld = standalone_json("Article", "https://nizzlay.com/now/");
+        let problems = ld_json("/now/", &standalone(&ld));
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("/now/: JSON-LD @type"), "{problems:?}");
     }
 
     const POST_HEAD: &str = r#"<html lang=nl><link rel=canonical href="https://nizzlay.com/blog/a/">
@@ -676,7 +830,8 @@ mod tests {
     #[test]
     fn invalid_json_ld_is_a_problem() {
         let page = Page::parse(r#"<script type="application/ld+json">{oops</script>"#);
-        assert_eq!(ld_json("/now/", &page).len(), 1);
+        let problems = ld_json("/now/", &page);
+        assert!(problems.iter().any(|p| p.contains("does not parse")));
     }
 
     #[test]
@@ -688,7 +843,8 @@ mod tests {
         let html = format!(r#"<script type="application/ld+json">{graph}</script>"#);
         assert!(ld_json("/", &Page::parse(&html)).is_empty());
         assert_eq!(ld_json("/", &Page::parse("<p>")).len(), 1);
-        assert_eq!(ld_json("/now/", &Page::parse(&html)).len(), 1);
+        // The home page's graph is not a standalone page's block.
+        assert!(!ld_json("/now/", &Page::parse(&html)).is_empty());
     }
 
     #[test]
@@ -958,7 +1114,10 @@ mod tests {
         let not_found = format!("<p>{}", card_page(CARD, "noindex, follow"));
         site.pages
             .insert("/404.html".into(), Page::parse(&not_found));
+        // /now/ has no og:type and no JSON-LD; the 404 has neither and is
+        // not reported.
         let got = run(&site);
-        assert_eq!(got.len(), 1, "{got:?}");
+        assert_eq!(got.len(), 2, "{got:?}");
+        assert!(got.iter().all(|p| p.starts_with("/now/")), "{got:?}");
     }
 }
