@@ -1,6 +1,6 @@
 {
   "Name": "nizzlay-security-headers",
-  "Comment": "nizzlay.com: managed CORS-and-SecurityHeaders headers plus HSTS preload, COOP, Permissions-Policy, no Server header",
+  "Comment": "nizzlay.com: managed CORS-and-SecurityHeaders headers plus HSTS preload, COOP, Permissions-Policy, no S3 Server header",
   "CorsConfig": {
     "AccessControlAllowOrigins": { "Quantity": 1, "Items": ["*"] },
     "AccessControlAllowHeaders": { "Quantity": 1, "Items": ["*"] },
@@ -33,7 +33,7 @@
       },
       {
         "Header": "Permissions-Policy",
-        "Value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), browsing-topics=()",
+        "Value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=()",
         "Override": true
       }
     ]

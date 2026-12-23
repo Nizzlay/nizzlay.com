@@ -121,25 +121,28 @@ stronger headers:
 - `Cross-Origin-Opener-Policy: same-origin` cuts the link between a page and
   any cross-origin window it opens or is opened from.
 - `Permissions-Policy` switches off camera, microphone, geolocation, payment,
-  usb, serial, hid, bluetooth, midi and browsing-topics. Fullscreen, autoplay,
-  encrypted-media, picture-in-picture, the motion sensors and clipboard-write
-  are left alone, because the YouTube and Vimeo embeds use them.
-- CORS allows `*` for GET and HEAD, as the managed policy did.
-- The `Server: AmazonS3` header is removed, because it only tells visitors what
-  runs the site.
+  usb, serial, hid, bluetooth and midi. Fullscreen, autoplay, encrypted-media,
+  picture-in-picture, the motion sensors and clipboard-write are left alone,
+  because the YouTube and Vimeo embeds use them. (Chrome no longer knows
+  `browsing-topics` and warns about it in the console, so it isn't listed.)
+- CORS allows `*` for simple GET and HEAD requests, like the managed policy.
+- S3's `Server: AmazonS3` header is removed. CloudFront then sends its own
+  `Server: CloudFront`, which can't be removed.
 
-The policy is attached to both distributions, nizzlay.com and www. The JSON is
-the source of truth and is applied by hand, like the CloudFront Function. To
-change it, get the current ETag, then update:
+The policy, `nizzlay-security-headers` (`c9d9e536-f0cc-405f-9acd-141134d3ac4b`),
+is attached to both distributions: nizzlay.com, and the one for www and
+`*.nizzlay.com`. The JSON is the source of truth and is applied by hand, like
+the CloudFront Function. To change it, get the current ETag, then update:
 
 ```bash
-aws cloudfront get-response-headers-policy-config --id <id>
-aws cloudfront update-response-headers-policy --id <id> --if-match <etag> \
+aws cloudfront get-response-headers-policy-config --id c9d9e536-f0cc-405f-9acd-141134d3ac4b
+aws cloudfront update-response-headers-policy --id c9d9e536-f0cc-405f-9acd-141134d3ac4b --if-match <etag> \
   --response-headers-policy-config file://cloudfront/response-headers-policy.json
 ```
 
-The domain is submitted for HSTS preload at <https://hstspreload.org>. Undoing
-that takes months, and every subdomain must keep working over HTTPS.
+The HSTS header carries `preload`, so the domain can be submitted for HSTS
+preload at <https://hstspreload.org>. Once browsers ship it, undoing that takes
+months, and every subdomain must keep working over HTTPS.
 
 The Content-Security-Policy stays a `<meta>` tag, which is identical on every
 page. A header copy would go stale whenever tabi changes an inline-style hash,
