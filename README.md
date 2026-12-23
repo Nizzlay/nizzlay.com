@@ -315,7 +315,10 @@ The site serves its own copy of GoatCounter's `count.js`, in
 `static/js/count.js`, so pages don't load it from gc.zgo.at. Every Monday,
 [`update-goatcounter.yml`](.github/workflows/update-goatcounter.yml) compares
 it with GoatCounter's current one and opens a pull request when it changed. It
-uses the same permission as the tabi updates above. To update it by hand:
+uses the same permission as the tabi updates above. The copy in `static/js/`
+stays GoatCounter's original, which is what that comparison needs; the publish
+workflow minifies the built copy (with the pinned esbuild 0.28.2), keeping its
+two comment lines with the license notice. To update it by hand:
 
 ```bash
 curl -fsS -o static/js/count.js https://gc.zgo.at/count.js

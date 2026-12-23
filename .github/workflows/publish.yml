@@ -20,6 +20,16 @@ jobs:
           tool: zola@0.23.6
       - name: Build
         run: zola build
+      # The repo keeps GoatCounter's count.js as published, because
+      # update-goatcounter.yml compares it with the original byte for byte. The
+      # served copy is minified here instead, so it's smaller. The first two
+      # lines are GoatCounter's comment with its ISC license notice, which the
+      # license asks to keep and which esbuild would drop. Pinned, so a new
+      # esbuild release can't change the output unnoticed.
+      - name: Minify count.js
+        run: |
+          { head -n 2 public/js/count.js; npx --yes esbuild@0.28.2 public/js/count.js --minify --log-level=warning; } > "$RUNNER_TEMP/count.js"
+          mv "$RUNNER_TEMP/count.js" public/js/count.js
       # Brotli (quality 11) and zopfli (the smallest gzip) copies of every text
       # file, in public/_br/ and public/_gz/ under their original paths, so S3
       # still guesses the right Content-Type. The CloudFront Function in
