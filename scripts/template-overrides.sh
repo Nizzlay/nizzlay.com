@@ -115,6 +115,17 @@ s|^1. Provide the link to the webmention data in the at webmention.io.$|1. (The 
     # GoatCounter changes it. Cache-busted, as scripts are cached for a year.
     'partials/analytics.html'
     's|src="https://gc.zgo.at/count.js"|src="{{ get_url(path="js/count.js", cachebust=true) }}"|'
+    # Until tabi merges upstream candidate 34 (remove these three edits then):
+    # the profile images (the home banner, the home page's h-card and the
+    # hidden h-card on posts) get decoding="async". sitespeed.io's Coach flags
+    # images without a decoding hint, and decoding off the main thread keeps
+    # the page responsive.
+    'partials/home_banner.html'
+    's|id="banner-home-img" src=|id="banner-home-img" decoding="async" src=|'
+    'partials/hcard.html'
+    's|^\( *\)class="u-photo"$|\1class="u-photo" decoding="async"|'
+    'partials/hcard_small.html'
+    's|class="u-photo" src=|class="u-photo" decoding="async" src=|'
 )
 
 mode="${1:-check}"
