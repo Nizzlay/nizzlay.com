@@ -84,17 +84,6 @@ s|<lastmod>{{ sitemap_entry.updated }}</lastmod>|<lastmod>{{ lastmod }}</lastmod
     # stops at the tag's name.
     'tags/list.html'
     's|{{ term.name }} </a>|{{- term.name -}}</a>|'
-    # These edits, and main_page_posts_list.html's below: until tabi merges
-    # welpo/tabi#743 (remove these then). The home page has one <h1>, the
-    # banner's title: page_header gets a heading_level, and "Latest posts"
-    # below the banner is an <h2>. It looks the same, as .section-title sets
-    # its size, weight and margins.
-    'components/page_header.html'
-    's|show_feed_icon = false) %}|show_feed_icon = false, heading_level = 1) %}|
-s|<h1 class="title-container section-title bottom-divider">|<h{{ heading_level }} class="title-container section-title bottom-divider">|
-s|</h1>|</h{{ heading_level }}>|'
-    'partials/main_page_posts_list.html'
-    's|{{< page_header title={section.title} />}}|{%- set heading_level = 1 -%}{%- if section?.extra?.header -%}{%- set heading_level = 2 -%}{%- endif -%}{{< page_header title={section.title} heading_level={heading_level} />}}|'
     # 1. script-src allows the speculation rules (config.toml's
     #    extra.speculation_rules, which templates/tabi/extend_body.html puts on
     #    every page) by the hash of their text, so it can't go out of date.
