@@ -105,7 +105,7 @@
         <meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="max-image-preview:large" />
     {% endif %}
 
-    <meta property="og:title" content="{{ page.title or config.title }}" />
+    {%- set og_base = "/" -%}{%- if lang != config.default_language -%}{%- set og_base = "/" ~ lang ~ "/" -%}{%- endif -%}{%- set og_title = config.title -%}{%- if page.title -%}{%- set og_title = page.title -%}{%- elif current_path and current_path == og_base -%}{%- elif section.title -%}{%- set og_title = section.title -%}{%- elif term.name -%}{%- set og_title = term.name -%}{%- elif taxonomy.name -%}{%- set og_title = language_strings[taxonomy.name] | default(value=taxonomy.name) | capitalize -%}{%- endif -%}<meta property="og:title" content="{{ og_title }}" />
     <meta property="og:type" content="{% if page?.relative_path and page.relative_path == config.extra.profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />
 
     {# Image for social media sharing #}

@@ -30,14 +30,14 @@
 {%- set is_home = section?.relative_path and section.relative_path == "_index.md" -%}
 {%- set tags = page?.taxonomies?.tags | default(value=[]) -%}
 
-{#- Open Graph: the card's alt text, the page's title, for og:image and
+{#- Open Graph: the card's alt text, the og:title, for og:image and
     twitter:image. tabi's social_media_images.html outputs the card whenever a
     social_media_card is set (page, section or config), so this does too.
     Upstream: #28. -#}
 {%- set card_setting %}{{< evaluate_setting_priority setting="social_media_card" default_global_value="" />}}{% endset -%}
 {%- if card_setting | trim %}
-<meta property="og:image:alt" content="{{ page.title or config.title }}" />
-<meta name="twitter:image:alt" content="{{ page.title or config.title }}" />
+<meta property="og:image:alt" content="{{ og_title | default(value=page?.title or config.title) }}" />
+<meta name="twitter:image:alt" content="{{ og_title | default(value=page?.title or config.title) }}" />
 {%- endif %}
 
 {#- Open Graph: the fields that go with og:type. -#}
@@ -168,9 +168,10 @@
 {%- else %}
 {#- Every other page. A page is a WebPage unless its `[extra] schema_type`
     says otherwise; a section or taxonomy page is a CollectionPage. The name is
-    the page's og:title, the same expression tabi's header uses. -#}
+    the page's og:title: partials/header.html sets `og_title` (a section's or
+    tag's title included), so the two can't differ. -#}
 {%- set permalink = page?.permalink | default(value=section?.permalink) | default(value=current_url) -%}
-{%- set page_name = page?.title or config.title -%}
+{%- set page_name = og_title | default(value=page?.title or config.title) -%}
 {%- set page_description = page?.description | default(value=section?.description) -%}
 {%- set lang_code = page?.extra?.lang | default(value=config.default_language) -%}
 {

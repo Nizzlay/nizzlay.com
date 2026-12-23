@@ -12,6 +12,8 @@ pub struct Page {
     /// The HTML as it was, for what a parser hides (a meta refresh inside
     /// `<noscript>` is text to it).
     pub raw: String,
+    /// The text of `<title>`, when the page has one.
+    pub title: Option<String>,
     /// `<meta>` tags as (lowercased name, property or http-equiv, content).
     pub meta: Vec<(String, String)>,
     /// How many `<h1>` the page has.
@@ -90,6 +92,10 @@ impl Page {
 
         Page {
             raw: html.to_string(),
+            title: doc
+                .select(&selector("title"))
+                .next()
+                .map(|t| t.text().collect::<String>()),
             meta,
             h1: doc.select(&selector("h1")).count(),
             imgs,
@@ -187,6 +193,7 @@ mod tests {
             <link rel=canonical href=https://x/><img src=a.png alt=b>"#,
         );
         assert_eq!(page.lang, "nl");
+        assert_eq!(page.title, None);
         assert_eq!(page.meta("og:type"), Some("article"));
         assert_eq!(page.h1, 1);
         assert_eq!(page.tags, ["tag"]);

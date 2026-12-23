@@ -47,6 +47,14 @@ OVERRIDES=(
     #    lets Google show a page's card large, in Discover for example. It
     #    extends edit 6's noindex block with an else, so it goes with that
     #    one. Upstream: #29, after welpo/tabi#747.
+    # 9. Until tabi merges upstream candidate 35 (remove this edit then):
+    #    og:title is the title <title> shows, without the site's name, so
+    #    sections and taxonomy pages (/blog/, /tags/, a tag) are shared as
+    #    "Blog", "Tags", "Twitter", not as "Nizzlay". tabi's og:title is
+    #    `page.title or config.title`, and only pages have a `page`. The
+    #    cascade is partials/title.html's: the home page keeps the site's
+    #    name, then the section's title, the tag's name, the taxonomy's name.
+    #    The JSON-LD name follows og:title (upstream candidate 26).
     'partials/header.html'
     's|<link rel="icon" href="{{ get_url(path=config.extra.favicon) }}"/>|<link rel="icon" href="{{ get_url(path=config.extra.favicon, cachebust=true) }}"/>|
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
@@ -55,7 +63,8 @@ s|^    {%- else %}$|    {%- elif section and section.relative_path is starting_w
 s|<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" />}}" />|{%- set page_lang = page?.extra?.lang \| default(value=lang) -%}{%- set locale_strings = language_strings -%}{%- if page_lang != lang -%}{%- set locale_strings = load_data(path="i18n/" ~ page_lang ~ ".toml", required=false) or load_data(path="themes/tabi/i18n/" ~ page_lang ~ ".toml", required=false) or {} -%}{%- endif -%}<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" language_strings={locale_strings} />}}" />|
 s|^    {% if is_404 %}$|    {%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}|
 s|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|<meta property="og:type" content="{% if page?.relative_path and page.relative_path == config.extra.profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />|
-s|^        <meta name="robots" content="noindex, follow" />$|&{% else %}<meta name="robots" content="max-image-preview:large" />|'
+s|^        <meta name="robots" content="noindex, follow" />$|&{% else %}<meta name="robots" content="max-image-preview:large" />|
+s|<meta property="og:title" content="{{ page.title or config.title }}" />|{%- set og_base = "/" -%}{%- if lang != config.default_language -%}{%- set og_base = "/" ~ lang ~ "/" -%}{%- endif -%}{%- set og_title = config.title -%}{%- if page.title -%}{%- set og_title = page.title -%}{%- elif current_path and current_path == og_base -%}{%- elif section.title -%}{%- set og_title = section.title -%}{%- elif term.name -%}{%- set og_title = term.name -%}{%- elif taxonomy.name -%}{%- set og_title = language_strings[taxonomy.name] \| default(value=taxonomy.name) \| capitalize -%}{%- endif -%}<meta property="og:title" content="{{ og_title }}" />|'
     # Until tabi merges welpo/tabi#747 (remove these three then): the sitemap
     # leaves out the pages partials/header.html marks noindex. Taxonomy pages
     # and paginated pages have no `extra` in it, so they're found by permalink.

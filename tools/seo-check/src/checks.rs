@@ -19,6 +19,7 @@ pub const PAGE_CHECKS: &[PageCheck] = &[
     one_h1,
     description_length,
     og_fields,
+    og_title,
     ld_json,
     img_alt,
     ld_image,
@@ -173,6 +174,27 @@ fn og_fields(url: &str, page: &Page) -> Vec<String> {
         ));
     }
     problems
+}
+
+/// What `<title>` puts between the page's title and the site's name (tabi's
+/// `extra.separator`, with a space each side), as built.
+const TITLE_SEPARATOR: &str = " \u{2022} ";
+
+/// `og:title` is the page's title as `<title>` shows it, without the site's
+/// name: the text before the first separator, or all of it when there is none
+/// (the home page). A page without both has nothing to compare.
+fn og_title(url: &str, page: &Page) -> Vec<String> {
+    let (Some(title), Some(og)) = (page.title.as_deref(), page.meta("og:title")) else {
+        return vec![];
+    };
+    let want = title.split(TITLE_SEPARATOR).next().unwrap_or(title);
+    if og == want {
+        vec![]
+    } else {
+        vec![format!(
+            "{url}: og:title is {og:?}, want {want:?} (from <title> {title:?})"
+        )]
+    }
 }
 
 /// The JSON-LD: every block parses; a post is described by one BlogPosting,
@@ -501,6 +523,30 @@ mod tests {
         assert_eq!(og("/now/", "article").len(), 1);
         assert_eq!(og("/blog/", "article").len(), 1);
         assert_eq!(og("/about/", "article").len(), 1);
+    }
+
+    #[test]
+    fn og_title_follows_the_title() {
+        let page = |title: &str, og: &str| {
+            Page::parse(&format!(
+                r#"<title>{title}</title><meta property="og:title" content="{og}">"#
+            ))
+        };
+        // A section sharing the site's name: the bug this check is for.
+        let problems = og_title("/blog/", &page("Blog \u{2022} Nizzlay", "Nizzlay"));
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("want \"Blog\""), "{problems:?}");
+        assert!(og_title("/blog/", &page("Blog \u{2022} Nizzlay", "Blog")).is_empty());
+        // No separator: the whole title, as on the home page.
+        assert!(og_title("/", &page("Nizzlay", "Nizzlay")).is_empty());
+        assert_eq!(og_title("/", &page("Nizzlay", "Home")).len(), 1);
+        // Nothing to compare without both.
+        assert!(og_title("/x/", &Page::parse("<title>A \u{2022} B</title>")).is_empty());
+        assert!(og_title(
+            "/x/",
+            &Page::parse(r#"<meta property="og:title" content="A">"#)
+        )
+        .is_empty());
     }
 
     #[test]
