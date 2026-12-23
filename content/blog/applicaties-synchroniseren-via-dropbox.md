@@ -1,6 +1,7 @@
 +++
 title = "Applicaties synchroniseren via Dropbox"
 date = "2010-03-04"
+updated = "2026-12-23"
 description = "Zo houd ik TextExpander en Things gelijk op twee Macs: zet de datamap van de app in Dropbox en leg er een symlink naar terug. Stap voor stap."
 aliases = ["/posts/applicaties-synchroniseren-via-dropbox/"]
 
@@ -22,7 +23,7 @@ Hoe moet dit? Ik zal het uitleggen met als voorbeeld TextExpander. 🙂
 
 ## Vooraf
 
-1. Installeer Dropbox (referral link, gratis 250MB extra) op beide computers
+1. Installeer Dropbox op beide computers
 2. Installeer de applicatie op beide computers
 3. Zorg dat de applicaties dezelfde versie zijn (weet niet of dit verplicht is, maar is sowieso handig)
 
