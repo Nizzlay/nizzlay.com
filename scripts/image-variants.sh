@@ -4,7 +4,9 @@
 # 808 px wide (tabi's 1000 px layout minus 2 * 6rem), and a browser scales a
 # wider image down. foo.jpg gets foo-800w.jpg, 800 px wide with the same aspect
 # ratio. The `image` component (templates/components/image.html) serves it
-# through `srcset`, and high-density screens still get the full-size image.
+# through `srcset` (with a 800 px slot, just under the column, so that standard
+# screens pick the copy), and high-density screens still get the full-size
+# image.
 #
 # A copy is rewritten every time, so an edited original gets a fresh one.
 # Narrower images, other formats and copies themselves (-800w) are skipped

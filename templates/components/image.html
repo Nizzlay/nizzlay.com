@@ -11,9 +11,12 @@
     pre-commit hook makes (scripts/image-variants.sh). The article column is
     808 px wide, so a standard screen would only scale the full-size image
     down; `srcset` lets it download the copy instead, while high-density
-    screens still get the full size. `sizes` says that the image is 808 px
+    screens still get the full size. `sizes` says that the image is 800 px
     wide on a screen at least 1000 px wide, and as wide as the screen below
-    that. Each source gets the copy only if it exists in that format. Without a
+    that. The slot is 800 px, just under the 808 px column, so that a
+    standard screen (1x) picks the 800w copy: a browser takes the smallest
+    candidate whose density is at least the device's, and an 808 px slot
+    would make the copy 0.99x. It's shown 8 px wider than it is. Each source gets the copy only if it exists in that format. Without a
     copy, the markup is as for any image.
 
     The hook also rewrites Markdown images to this component once versions
@@ -38,7 +41,7 @@
 {%- set ext = (path | split(pat="."))[-1] -%}
 {%- set copy_path = stem ~ "-800w." ~ ext -%}
 {%- set copy_meta = get_image_metadata(path=copy_path, allow_missing=true) -%}
-{%- set sizes = "(min-width: 1000px) 808px, 100vw" -%}
+{%- set sizes = "(min-width: 1000px) 800px, 100vw" -%}
 
 <picture>
 {%- for format in ["avif", "webp"] -%}
