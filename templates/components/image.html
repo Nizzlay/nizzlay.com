@@ -6,6 +6,16 @@
     hook only keeps a WebP smaller than the original and an AVIF smaller than
     both, which makes the fixed AVIF, WebP, original order smallest first.
 
+    An image wider than 900 px also has a copy that is 800 px wide, named
+    <stem>-800w.<ext> (and with the same AVIF/WebP versions), which the
+    pre-commit hook makes (scripts/image-variants.sh). The article column is
+    808 px wide, so a standard screen would only scale the full-size image
+    down; `srcset` lets it download the copy instead, while high-density
+    screens still get the full size. `sizes` says that the image is 808 px
+    wide on a screen at least 1000 px wide, and as wide as the screen below
+    that. Each source gets the copy only if it exists in that format. Without a
+    copy, the markup is as for any image.
+
     The hook also rewrites Markdown images to this component once versions
     exist, so posts can be written in plain Markdown:
     {{< image src="/foo.png" alt="Description" />}} -#}
@@ -25,14 +35,23 @@
     {%- set meta = get_image_metadata(path=path) -%}
 {%- endif -%}
 {%- set stem = (path | split(pat="."))[:-1] | join(sep=".") -%}
+{%- set ext = (path | split(pat="."))[-1] -%}
+{%- set copy_path = stem ~ "-800w." ~ ext -%}
+{%- set copy_meta = get_image_metadata(path=copy_path, allow_missing=true) -%}
+{%- set sizes = "(min-width: 1000px) 808px, 100vw" -%}
 
 <picture>
 {%- for format in ["avif", "webp"] -%}
     {%- set variant = stem ~ "." ~ format -%}
     {%- if variant != path and get_image_metadata(path=variant, allow_missing=true) -%}
+        {%- set copy_variant = stem ~ "-800w." ~ format -%}
+        {%- if copy_meta and get_image_metadata(path=copy_variant, allow_missing=true) -%}
+        <source type="image/{{ format }}" srcset="{{ get_url(path=copy_variant, cachebust=true) }} 800w, {{ get_url(path=variant, cachebust=true) }} {{ meta.width }}w" sizes="{{ sizes }}">
+        {%- else -%}
         <source type="image/{{ format }}" srcset="{{ get_url(path=variant, cachebust=true) }}">
+        {%- endif -%}
     {%- endif -%}
 {%- endfor -%}
-<img src="{{ get_url(path=path, cachebust=true) }}" alt="{{ alt | escape }}"{% if title %} title="{{ title | escape }}"{% endif %} width="{{ meta.width }}" height="{{ meta.height }}"{% if lazy_loading %} loading="lazy"{% endif %} decoding="async">
+<img src="{{ get_url(path=path, cachebust=true) }}"{% if copy_meta %} srcset="{{ get_url(path=copy_path, cachebust=true) }} 800w, {{ get_url(path=path, cachebust=true) }} {{ meta.width }}w" sizes="{{ sizes }}"{% endif %} alt="{{ alt | escape }}"{% if title %} title="{{ title | escape }}"{% endif %} width="{{ meta.width }}" height="{{ meta.height }}"{% if lazy_loading %} loading="lazy"{% endif %} decoding="async">
 </picture>
 {% endcomponent image %}

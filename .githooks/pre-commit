@@ -7,6 +7,9 @@
 #    using the tools bundled with ImageOptim.app, SVGO for SVG and cwebp for
 #    WebP. PNGs and JPEGs also get AVIF/WebP versions, kept only when smaller
 #    (see templates/components/image.html).
+#    PNGs and JPEGs wider than 900 px also get an 800 px copy for standard
+#    screens, which is compressed and gets versions like any image (see
+#    scripts/image-variants.sh).
 # 2. Keep the `updated` field of committed posts and standalone pages in sync
 #    with their last modified date, so tabi's "Last updated" line stays
 #    accurate without editing it by hand (see scripts/post-dates.sh).
@@ -207,6 +210,29 @@ done <<< "$deleted"
 images=$(git diff --cached --name-only --no-renames --diff-filter=AM -- \
     ':(icase)*.png' ':(icase)*.jpg' ':(icase)*.jpeg' ':(icase)*.svg' ':(icase)*.webp' \
     ':(exclude)static/img/social_cards/*')
+
+# PNGs and JPEGs wider than the article column get an 800 px copy (foo.png ->
+# foo-800w.png) for standard screens, made from the untouched original, before
+# its own lossy pass (see scripts/image-variants.sh). The copies join the list
+# below, so they're compressed and get versions like any image, and are staged.
+# They're then served through `srcset` by templates/components/image.html.
+copies=""
+while IFS= read -r file; do
+    case "$file" in
+        *.[Pp][Nn][Gg]|*.[Jj][Pp][Gg]|*.[Jj][Pp][Ee][Gg])
+            [ -f "$file" ] || continue
+            copy_out=$(scripts/image-variants.sh "$file") \
+                || error_exit "scripts/image-variants.sh failed on $file"
+            [ -z "$copy_out" ] && continue
+            git add -- "$copy_out" || error_exit "failed to stage $copy_out"
+            # A copy that's staged itself is already in the list.
+            printf '%s\n' "$images" | grep -qxF -- "$copy_out" || copies="$copies$copy_out
+"
+            ;;
+    esac
+done <<< "$images"
+[ -z "$copies" ] || images="$images
+$copies"
 
 while IFS= read -r file; do
     [ -n "$file" ] && [ -f "$file" ] || continue
