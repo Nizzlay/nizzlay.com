@@ -5,7 +5,8 @@
     Both parts are written to become tabi features: they use only config and
     front matter (author, extra.hcard, extra.socials, extra.profile_page and
     a post's `[extra] lang`), so each can go when its upstream PR merges. The
-    Open Graph part: welpo/tabi#27. The JSON-LD part: welpo/tabi#26.
+    Open Graph part: upstream candidate 27. The JSON-LD part: upstream
+    candidate 26.
 
     A post is a page with a date, the home page is the section `_index.md`
     and the profile page is `extra.profile_page`. A post's `dateModified` and
@@ -47,7 +48,25 @@
 <meta property="profile:username" content="{{ hcard.p_nickname }}" />
 {%- endif %}
 
-{#- JSON-LD: the author, and what each kind of page is. -#}
+{#- The webmention link, with the condition page.html uses to show webmentions.
+    It belongs in <head> (rel=webmention isn't valid in <body>), so
+    partials/webmentions.html leaves it out. Only posts: the site's other pages
+    use their own template (info-page.html), which has no webmentions, and a
+    template can't tell which page template is in use. Upstream: candidate
+    33. -#}
+{%- if is_post %}
+{%- set global_webmentions_enabled = config.extra.webmentions.enable | default(value=false) -%}
+{%- set page_webmentions_enabled = page?.extra?.webmentions | default(value=global_webmentions_enabled) -%}
+{%- set webmentions_enabled = global_webmentions_enabled and page_webmentions_enabled != false or page_webmentions_enabled == true -%}
+{%- if webmentions_enabled %}
+<link rel="webmention" href="https://webmention.io/{{ config.extra.webmentions.domain }}/webmention" />
+{%- endif %}
+{%- endif %}
+
+{#- JSON-LD: the author, and what each kind of page is. The block's text goes
+    out with each "<" written as \u003c (the same JSON), so a "</script>" or
+    "<!--" in a title, description or tag can't end the script early.
+    Upstream: candidate 26. -#}
 {%- if is_post or is_home or is_profile %}
 {%- set site_url = config.base_url ~ "/" -%}
 {%- set person_id = config.base_url ~ "/#person" -%}
@@ -72,7 +91,7 @@
   "url": {{ site_url | json_encode | safe }},
   "sameAs": {{ sameas | safe }}
 }{% endset %}
-<script type="application/ld+json">
+{%- set json_ld %}
 {%- if is_post %}
 {%- set lang_code = page.extra.lang | default(value=config.default_language) -%}
 {%- set image_card %}{{< evaluate_setting_priority setting="social_media_card" default_global_value="" />}}{% endset -%}
@@ -129,5 +148,6 @@
   "mainEntity": {{ person | safe }}
 }
 {%- endif %}
-</script>
+{%- endset %}
+<script type="application/ld+json">{{ json_ld | trim | replace(from="<", to="\\u003c") | safe }}</script>
 {%- endif %}

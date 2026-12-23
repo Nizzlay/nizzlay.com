@@ -84,6 +84,22 @@ s|<lastmod>{{ sitemap_entry.updated }}</lastmod>|<lastmod>{{ lastmod }}</lastmod
     # stops at the tag's name.
     'tags/list.html'
     's|{{ term.name }} </a>|{{- term.name -}}</a>|'
+    # Until tabi merges upstream candidate 32 (remove this edit then): the
+    # h-card block moves from inside <ul class="meta"> to right after it. A
+    # <span> isn't allowed as a child of <ul>, so the page wasn't valid HTML.
+    # The condition is the same and the block stays in the h-entry article, so
+    # microformats parsers still find the post's author.
+    'page.html'
+    '/^            {%- if config.extra.hcard and config.extra.hcard.enable and/,/^            {%- endif -%}$/d
+s|^        </ul>$|&{%- if config.extra.hcard and config.extra.hcard.enable and ( not author_list or author_list is containing(pat=config.author)) -%}{% include "partials/hcard_small.html" %}{%- endif -%}|'
+    # Until tabi merges upstream candidate 33 (remove this edit then): the
+    # <link rel="webmention"> goes out in <head>, from the site's
+    # templates/tabi/extend_head.html, not here in <body>, where rel=webmention
+    # isn't valid. The partial's comment said it belongs in the head.
+    'partials/webmentions.html'
+    '/^<link rel="webmention" /d
+1s|^{# Incorporate webmention.io links and script into the page head.$|{# Incorporate webmention.io links and script into the page.|
+s|^1. Provide the link to the webmention data in the at webmention.io.$|1. (The link to the webmention data at webmention.io goes in the page head.)|'
     # 1. script-src allows the speculation rules (config.toml's
     #    extra.speculation_rules, which templates/tabi/extend_body.html puts on
     #    every page) by the hash of their text, so it can't go out of date.
