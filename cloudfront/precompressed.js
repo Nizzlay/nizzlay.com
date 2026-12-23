@@ -10,6 +10,7 @@
 // Viewer response: as the response for such a file depends on the viewer's
 // Accept-Encoding, it gets `Vary: Accept-Encoding`, which S3 can't send, so
 // other caches on the way don't hand one viewer's encoding to another.
+// It also deletes the `Server: CloudFront` header CloudFront adds.
 // (CloudFront skips this for responses with status 400 or higher.)
 //
 // Deployed by hand, see README.md ("Pre-compressed files").
@@ -51,6 +52,10 @@ function compressible(uri) {
 function handler(event) {
     if (event.context.eventType === 'viewer-response') {
         var response = event.response;
+        // The response headers policy removes S3's `Server`, but CloudFront
+        // then adds its own `Server: CloudFront`. This removes that, for
+        // every response (CloudFront skips this event for status 400+).
+        delete response.headers['server'];
         if (compressible(event.request.uri) === null) return response;
         var vary = response.headers['vary'];
         if (!vary) {

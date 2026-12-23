@@ -311,6 +311,9 @@ allowed_domains = [
     { directive = "font-src", domains = ["'self'", "data:"] },
     { directive = "img-src", domains = ["'self'", "https://*", "data:"] },
     { directive = "media-src", domains = ["'self'"] },
+    # The site never uses <object> or <embed>. Without this, default-src 'self'
+    # would allow them from the site itself.
+    { directive = "object-src", domains = ["'none'"] },
     # Zola aligns Markdown table columns (`:--`, `:-:`, `--:`) with a style
     # attribute. 'unsafe-hashes' and these hashes allow exactly those three
     # attributes, as the minified HTML writes them, and no other inline style.
