@@ -70,23 +70,41 @@ sync public/ "s3://$BUCKET" --exclude '_br/*' --exclude '_gz/*'
 # /_gz/over/index.html, so those keys need the redirect too, and the function
 # stays as it is. The metadata is only set on upload, so this runs after the
 # syncs (which would otherwise upload the files without it).
+#
+# The uploads run in parallel, 2 per CPU: 207 of them took 110 s one at a time
+# and 18 s at 16 at a time (23 Dec 2026, 8 cores). Starting the AWS CLI is
+# CPU-bound (about 0.5 s per call), so more than 2 per CPU gains nothing. The
+# job list is built first, as NUL-separated records of source, key, target and
+# content encoding ("none" for no encoding, as BSD and GNU xargs -0 differ on
+# empty items). If an upload fails, xargs exits non-zero, which stops the
+# script before the invalidation; aws prints its own error.
+jobs=$(( $(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4) * 2 ))
+export BUCKET OTHER_CACHE
 tab=$(printf '\t')
-while IFS="$tab" read -r path target; do
-    for dir in public public/_br public/_gz; do
-        args=()
-        case "$dir" in
-            public/_br) args=(--content-encoding br) ;;
-            public/_gz) args=(--content-encoding gzip) ;;
-        esac
-        if [ "$dir" != public ] && grep -qxF -- "$path" "uncompressed-${dir#public/_}"; then
-            args=()
-        fi
-        key="${dir#public}/$path"
-        aws s3 cp "$dir/$path" "s3://$BUCKET/${key#/}" --no-progress \
-            --website-redirect "$target" --cache-control "$OTHER_CACHE" ${args[@]+"${args[@]}"}
-    done
-done <<EOF
+{
+    while IFS="$tab" read -r path target; do
+        for dir in public public/_br public/_gz; do
+            encoding=none
+            case "$dir" in
+                public/_br) encoding=br ;;
+                public/_gz) encoding=gzip ;;
+            esac
+            if [ "$dir" != public ] && grep -qxF -- "$path" "uncompressed-${dir#public/_}"; then
+                encoding=none
+            fi
+            key="${dir#public}/$path"
+            printf '%s\0%s\0%s\0%s\0' "$dir/$path" "${key#/}" "$target" "$encoding"
+        done
+    done <<EOF
 $aliases
 EOF
+} | xargs -0 -n 4 -P "$jobs" sh -c '
+    if [ "$4" = none ]; then
+        aws s3 cp "$1" "s3://$BUCKET/$2" --no-progress \
+            --website-redirect "$3" --cache-control "$OTHER_CACHE"
+    else
+        aws s3 cp "$1" "s3://$BUCKET/$2" --no-progress \
+            --website-redirect "$3" --cache-control "$OTHER_CACHE" --content-encoding "$4"
+    fi' sh
 
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"

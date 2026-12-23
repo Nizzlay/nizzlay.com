@@ -107,7 +107,10 @@ which S3 serves with a 200. After the syncs, `scripts/deploy.sh` uploads every
 alias again with `--website-redirect`, so S3's website endpoint answers with a
 301. [`scripts/aliases.sh`](scripts/aliases.sh) lists them (Zola's, plus the
 hand-made `static/changelog/`). The `_br/` and `_gz/` copies get the redirect too,
-because that's where the CloudFront Function sends the request. To check:
+because that's where the CloudFront Function sends the request. The 207
+uploads run in parallel, 2 per CPU: starting the AWS CLI is CPU-bound (about
+0.5 s per call), so one at a time took 110 s and 16 at a time 18 s, and more
+than 2 per CPU gains nothing. To check:
 
 ```bash
 curl -sI https://nizzlay.com/over/   # HTTP/2 301, location: https://nizzlay.com/about/
