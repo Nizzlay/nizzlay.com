@@ -101,6 +101,50 @@ list changes, update `COMPRESSIBLE` in both the function and
 Only attach the function once a deploy has uploaded `_br/` and `_gz/`;
 otherwise it points every page at files that don't exist yet.
 
+### Security headers
+
+CloudFront adds these response headers, from the policy in
+[`cloudfront/response-headers-policy.json`](cloudfront/response-headers-policy.json).
+It keeps what the managed *CORS-and-SecurityHeadersPolicy* sent and adds
+stronger headers:
+
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+  makes browsers use HTTPS only, for two years, on every subdomain too.
+- `Referrer-Policy: strict-origin-when-cross-origin` sends other sites only the
+  origin, never the path. The same policy is in a `<meta>` tag, because some
+  checkers only read the DOM.
+- `X-Content-Type-Options: nosniff` stops browsers guessing a file's type.
+- `X-Frame-Options: SAMEORIGIN` keeps other sites from framing the pages.
+- `X-XSS-Protection: 0` turns off the old XSS filter. The managed policy's
+  `1; mode=block` is deprecated, and OWASP recommends 0, because the filter
+  itself could be abused.
+- `Cross-Origin-Opener-Policy: same-origin` cuts the link between a page and
+  any cross-origin window it opens or is opened from.
+- `Permissions-Policy` switches off camera, microphone, geolocation, payment,
+  usb, serial, hid, bluetooth, midi and browsing-topics. Fullscreen, autoplay,
+  encrypted-media, picture-in-picture, the motion sensors and clipboard-write
+  are left alone, because the YouTube and Vimeo embeds use them.
+- CORS allows `*` for GET and HEAD, as the managed policy did.
+- The `Server: AmazonS3` header is removed, because it only tells visitors what
+  runs the site.
+
+The policy is attached to both distributions, nizzlay.com and www. The JSON is
+the source of truth and is applied by hand, like the CloudFront Function. To
+change it, get the current ETag, then update:
+
+```bash
+aws cloudfront get-response-headers-policy-config --id <id>
+aws cloudfront update-response-headers-policy --id <id> --if-match <etag> \
+  --response-headers-policy-config file://cloudfront/response-headers-policy.json
+```
+
+The domain is submitted for HSTS preload at <https://hstspreload.org>. Undoing
+that takes months, and every subdomain must keep working over HTTPS.
+
+The Content-Security-Policy stays a `<meta>` tag, which is identical on every
+page. A header copy would go stale whenever tabi changes an inline-style hash,
+and the two policies would then block each other's styles.
+
 ### Redirects
 
 Zola writes each `aliases` entry as an HTML page that redirects with JavaScript,

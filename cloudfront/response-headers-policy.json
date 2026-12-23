@@ -1,0 +1,45 @@
+{
+  "Name": "nizzlay-security-headers",
+  "Comment": "nizzlay.com: managed CORS-and-SecurityHeaders headers plus HSTS preload, COOP, Permissions-Policy, no Server header",
+  "CorsConfig": {
+    "AccessControlAllowOrigins": { "Quantity": 1, "Items": ["*"] },
+    "AccessControlAllowHeaders": { "Quantity": 1, "Items": ["*"] },
+    "AccessControlAllowMethods": { "Quantity": 2, "Items": ["GET", "HEAD"] },
+    "AccessControlAllowCredentials": false,
+    "OriginOverride": false
+  },
+  "SecurityHeadersConfig": {
+    "StrictTransportSecurity": {
+      "AccessControlMaxAgeSec": 63072000,
+      "IncludeSubdomains": true,
+      "Preload": true,
+      "Override": true
+    },
+    "ReferrerPolicy": {
+      "ReferrerPolicy": "strict-origin-when-cross-origin",
+      "Override": false
+    },
+    "ContentTypeOptions": { "Override": true },
+    "FrameOptions": { "FrameOption": "SAMEORIGIN", "Override": false },
+    "XSSProtection": { "Protection": false, "Override": true }
+  },
+  "CustomHeadersConfig": {
+    "Quantity": 2,
+    "Items": [
+      {
+        "Header": "Cross-Origin-Opener-Policy",
+        "Value": "same-origin",
+        "Override": true
+      },
+      {
+        "Header": "Permissions-Policy",
+        "Value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), browsing-topics=()",
+        "Override": true
+      }
+    ]
+  },
+  "RemoveHeadersConfig": {
+    "Quantity": 1,
+    "Items": [{ "Header": "Server" }]
+  }
+}
