@@ -1,6 +1,6 @@
 //! Checks the built site's SEO basics (see checks.rs), so a regression stops
 //! the commit instead of waiting for the next audit. The pre-commit hook runs
-//! it through scripts/seo-check.sh.
+//! it through scripts/check-site.sh.
 //! Prints one line per problem, then a summary; exits 1 if there are problems.
 //!
 //! Usage: tools/seo-check/target/release/seo-check <site-dir>

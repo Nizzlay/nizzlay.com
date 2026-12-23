@@ -154,7 +154,7 @@ next audit. It reads the HTML of a built site and prints one line per problem, t
 or the number of problems, and exits 1 if there are any:
 
 ```bash
-scripts/seo-check.sh
+scripts/check-site.sh
 ```
 
 The script builds the site into a temporary directory (not `public/`) and checks
@@ -192,6 +192,16 @@ date.
 
 To add a check, write a function in `tools/seo-check/src/checks.rs`, list it in
 `PAGE_CHECKS` or `SITE_CHECKS`, and add a unit test next to it.
+
+## HTML validation
+
+The same script, `scripts/check-site.sh`, also validates every page of the build
+with the W3C checker, [vnu](https://validator.github.io/validator/) (`brew
+install vnu`), errors only. On 23 Dec 2026 it found two tabi bugs on every post,
+which is why it's in the hook. Its info warnings, such as the CSP note on
+JSON-LD data blocks, are ignored. Errors read like
+`"blog/x/index.html":21.1169-21.1205: error: ...`. Without vnu, the hook skips
+this check with a note on stderr.
 
 ## Social media cards
 
