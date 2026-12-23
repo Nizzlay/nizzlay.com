@@ -176,24 +176,50 @@ fn og_fields(url: &str, page: &Page) -> Vec<String> {
     problems
 }
 
-/// What `<title>` puts between the page's title and the site's name (tabi's
-/// `extra.separator`, with a space each side), as built.
-const TITLE_SEPARATOR: &str = " \u{2022} ";
+/// The page's own title, from `<title>`: the site's name (og:site_name) comes
+/// first or last, depending on tabi's `invert_title_order`, with the separator
+/// token between it and the title. The separator is whatever one
+/// whitespace-delimited token sits there, so any `extra.separator` works and a
+/// title that contains the separator itself stays whole. A title that is just
+/// the site's name (the home page) is its own page title.
+fn title_without_site<'a>(title: &'a str, site: &str) -> Option<&'a str> {
+    if title == site {
+        return Some(title);
+    }
+    if let Some(rest) = title.strip_suffix(site) {
+        return rest
+            .trim_end()
+            .rsplit_once(char::is_whitespace)
+            .map(|(head, _)| head.trim_end());
+    }
+    if let Some(rest) = title.strip_prefix(site) {
+        return rest
+            .trim_start()
+            .split_once(char::is_whitespace)
+            .map(|(_, tail)| tail.trim_start());
+    }
+    None
+}
 
 /// `og:title` is the page's title as `<title>` shows it, without the site's
-/// name: the text before the first separator, or all of it when there is none
-/// (the home page). A page without both has nothing to compare.
+/// name and separator. A page without a `<title>`, an `og:title` or an
+/// `og:site_name` has nothing to compare.
 fn og_title(url: &str, page: &Page) -> Vec<String> {
-    let (Some(title), Some(og)) = (page.title.as_deref(), page.meta("og:title")) else {
+    let (Some(title), Some(og), Some(site)) = (
+        page.title.as_deref(),
+        page.meta("og:title"),
+        page.meta("og:site_name"),
+    ) else {
         return vec![];
     };
-    let want = title.split(TITLE_SEPARATOR).next().unwrap_or(title);
-    if og == want {
-        vec![]
-    } else {
-        vec![format!(
+    match title_without_site(title, site) {
+        Some(want) if want == og => vec![],
+        Some(want) => vec![format!(
             "{url}: og:title is {og:?}, want {want:?} (from <title> {title:?})"
-        )]
+        )],
+        None => vec![format!(
+            "{url}: <title> {title:?} doesn't start or end with the site name {site:?}"
+        )],
     }
 }
 
@@ -525,28 +551,74 @@ mod tests {
         assert_eq!(og("/about/", "article").len(), 1);
     }
 
+    fn og_title_problems(title: &str, og: &str) -> Vec<String> {
+        let page = Page::parse(&format!(
+            r#"<title>{title}</title><meta property="og:title" content="{og}">
+            <meta property="og:site_name" content="Nizzlay">"#
+        ));
+        og_title("/x/", &page)
+    }
+
     #[test]
     fn og_title_follows_the_title() {
-        let page = |title: &str, og: &str| {
-            Page::parse(&format!(
-                r#"<title>{title}</title><meta property="og:title" content="{og}">"#
-            ))
-        };
         // A section sharing the site's name: the bug this check is for.
-        let problems = og_title("/blog/", &page("Blog \u{2022} Nizzlay", "Nizzlay"));
+        let problems = og_title_problems("Blog \u{2022} Nizzlay", "Nizzlay");
         assert_eq!(problems.len(), 1);
         assert!(problems[0].contains("want \"Blog\""), "{problems:?}");
-        assert!(og_title("/blog/", &page("Blog \u{2022} Nizzlay", "Blog")).is_empty());
-        // No separator: the whole title, as on the home page.
-        assert!(og_title("/", &page("Nizzlay", "Nizzlay")).is_empty());
-        assert_eq!(og_title("/", &page("Nizzlay", "Home")).len(), 1);
-        // Nothing to compare without both.
-        assert!(og_title("/x/", &Page::parse("<title>A \u{2022} B</title>")).is_empty());
+        assert!(og_title_problems("Blog \u{2022} Nizzlay", "Blog").is_empty());
+    }
+
+    #[test]
+    fn og_title_ignores_which_separator_the_site_uses() {
+        assert!(og_title_problems("Blog | Nizzlay", "Blog").is_empty());
+        assert_eq!(og_title_problems("Blog | Nizzlay", "Nizzlay").len(), 1);
+        assert!(og_title_problems("Blog - Nizzlay", "Blog").is_empty());
+    }
+
+    #[test]
+    fn og_title_with_the_site_name_first() {
+        assert!(og_title_problems("Nizzlay \u{2022} Blog", "Blog").is_empty());
+        assert_eq!(
+            og_title_problems("Nizzlay \u{2022} Blog", "Nizzlay").len(),
+            1
+        );
+    }
+
+    #[test]
+    fn og_title_keeps_a_separator_inside_the_page_title() {
+        assert!(og_title_problems("A \u{2022} B \u{2022} Nizzlay", "A \u{2022} B").is_empty());
+        assert_eq!(
+            og_title_problems("A \u{2022} B \u{2022} Nizzlay", "A").len(),
+            1
+        );
+    }
+
+    #[test]
+    fn og_title_on_the_home_page_is_the_whole_title() {
+        assert!(og_title_problems("Nizzlay", "Nizzlay").is_empty());
+        assert_eq!(og_title_problems("Nizzlay", "Home").len(), 1);
+    }
+
+    #[test]
+    fn og_title_needs_a_title_og_title_and_site_name() {
+        let site = r#"<meta property="og:site_name" content="Nizzlay">"#;
         assert!(og_title(
             "/x/",
-            &Page::parse(r#"<meta property="og:title" content="A">"#)
+            &Page::parse(&format!("<title>A \u{2022} Nizzlay</title>{site}"))
         )
         .is_empty());
+        assert!(og_title(
+            "/x/",
+            &Page::parse(&format!(r#"<meta property="og:title" content="A">{site}"#))
+        )
+        .is_empty());
+        assert!(og_title(
+            "/x/",
+            &Page::parse(r#"<title>A</title><meta property="og:title" content="A">"#)
+        )
+        .is_empty());
+        // A title without the site's name can't be read.
+        assert_eq!(og_title_problems("Other", "Other").len(), 1);
     }
 
     #[test]

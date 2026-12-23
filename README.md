@@ -229,9 +229,11 @@ the new tabi. It checks that:
   canonical URL, whose `name` is its `og:title`, whose `isPartOf` is the
   `WebSite` (`https://nizzlay.com/#website`) and whose `description` is the
   meta description, when there is one;
-- `og:title` is the title `<title>` shows without the site's name (the text
-  before the first ` • `, or all of it on the home page), so a section or tag is
-  shared as "Blog" or "Twitter", not as "Nizzlay";
+- `og:title` is the page's title as `<title>` shows it: `<title>` without the
+  site's name (`og:site_name`) and the separator next to it, whichever end of
+  `<title>` they are on and whatever the separator. The home page's is the site's
+  name. A section or tag is so shared as "Blog" or "Twitter", not as "Nizzlay".
+  The header's `og_title` mirrors tabi's `partials/title.html`;
 - an article's `BlogPosting` `image` is the same as its `og:image`;
 - a page has exactly one `<h1>`;
 - a meta description, when there is one, is 110 to 160 characters;
