@@ -20,14 +20,6 @@ jobs:
           tool: zola@0.23.6
       - name: Build
         run: zola build
-      - name: Cache SEO check build
-        uses: actions/cache@v6
-        with:
-          path: tools/seo-check/target
-          key: seo-check-${{ runner.os }}-${{ hashFiles('tools/seo-check/Cargo.lock', 'tools/seo-check/src/**') }}
-      # A problem stops the deploy.
-      - name: SEO check
-        run: cargo build --release --quiet --manifest-path tools/seo-check/Cargo.toml && tools/seo-check/target/release/seo-check public
       # Brotli (quality 11) and zopfli (the smallest gzip) copies of every text
       # file, in public/_br/ and public/_gz/ under their original paths, so S3
       # still guesses the right Content-Type. The CloudFront Function in

@@ -51,6 +51,7 @@ Start blogging in minutes with [Zola](https://www.getzola.org/) and [tabi](https
 3. Run `git submodule update --init --recursive`
 4. Run `zola serve --extra-watch-path data`. Without `--extra-watch-path`, it doesn't notice changes to `data/` (the video thumbnails, see `scripts/video-thumbnails.sh`, and the stats below) until you restart it.
    - The stats page's commits and most popular pages are in `data/*.csv`, which the pre-commit hook updates on every commit with `tools/stats-data` (built with Rust: `brew install rust`). It reads the GoatCounter API key from `GOATCOUNTER_API_KEY` or the Keychain (`security add-generic-password -U -a nizzlay.com -s goatcounter-api-key -w`, which asks for the key). A missing or wrong key stops the commit; offline, the commit goes through with the most popular pages from last time. To update them without committing, run `cargo run --release --manifest-path tools/stats-data/Cargo.toml`.
+   - The pre-commit hook's last step builds the site and runs the SEO check (see "SEO check").
    - The pre-commit hook keeps the `updated` date of edited posts and standalone pages (`content/pages/`) in sync with the file's last modified date (see `scripts/post-dates.sh`). Posts edited on their publish day get none. To commit an edit without it counting as an update (a typo fix, say), run `KEEP_DATES=1 git commit ...`.
 5. Visit http://127.0.0.1:1111. You should see [this](https://tabi-start.pages.dev/).
 
@@ -147,18 +148,22 @@ page's `aliases`. For a page that should really be gone, commit with
 ## SEO check
 
 [`tools/seo-check`](tools/seo-check) checks the built site for what the Ahrefs
-site audit flags, so a regression fails the build instead of showing up in the
-next audit. It reads the HTML in `public/` and prints one line per problem, then
+site audit flags, so a regression stops the commit instead of showing up in the
+next audit. It reads the HTML of a built site and prints one line per problem, then
 `OK: <n> pages` (the indexable pages: not aliases, `noindex` pages or the 404)
 or the number of problems, and exits 1 if there are any:
 
 ```bash
-zola build && cargo build --release --quiet --manifest-path tools/seo-check/Cargo.toml \
-  && tools/seo-check/target/release/seo-check public
+scripts/seo-check.sh
 ```
 
-The test build and the publish workflow run it after building the site, and a
-problem stops the deploy. It checks that:
+The script builds the site into a temporary directory (not `public/`) and checks
+that. The pre-commit hook runs it as its last step, on the whole working folder,
+untracked pages included; `draft = true` keeps a page out. CI doesn't run it, so
+tabi and GoatCounter update pull requests aren't checked on GitHub. After
+merging one, pull with `git pull --recurse-submodules` (or set
+`git config submodule.recurse true`), so the next commit checks the site against
+the new tabi. It checks that:
 
 - `og:type` is `article` for articles, `profile` for the page named by
   `profile_page` in `config.toml`, and `website` for everything else. An

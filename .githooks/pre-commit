@@ -21,6 +21,9 @@
 # 6. Render the social media card of every committed post and page, and set it
 #    in the page's front matter (see tools/social-cards), and commit it with
 #    the page.
+# 7. Build the site and run the SEO check on it (see scripts/seo-check.sh). It
+#    checks the working folder, not only the commit, so an unfinished page can
+#    stop a commit unless it is marked `draft = true`.
 #
 # Adapted from https://osc.garden/blog/zola-date-git-hook/ with these changes:
 #   - images go through ImageOptim's pngquant/oxipng/jpegoptim instead of
@@ -385,3 +388,11 @@ if [ -n "$cards" ]; then
         git add -- "$file" || error_exit "failed to stage $file"
     done <<< "$files"
 fi
+
+# --- SEO check ----------------------------------------------------------------
+
+# The last step: builds the working folder, untracked pages included, into a
+# temporary directory and checks it (about half a second). A page that isn't
+# ready is kept out with `draft = true`.
+scripts/seo-check.sh \
+    || error_exit "the SEO check found problems (see above). It checks the whole working folder, untracked pages too: fix them, mark an unfinished page draft = true, or commit with --no-verify to skip all checks"
