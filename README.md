@@ -82,7 +82,7 @@ tiny ones) gets a copy of the original there instead, without
 `Content-Encoding`. The CloudFront Function in
 [`cloudfront/precompressed.js`](cloudfront/precompressed.js) serves them,
 based on the viewer's `Accept-Encoding`, and adds `Vary: Accept-Encoding` to
-their responses. It also deletes the `Server: CloudFront` header. It's attached to the distribution's default behaviour as both
+their responses. It's attached to the distribution's default behaviour as both
 the viewer request and the viewer response function, and set up by hand:
 
 ```bash
@@ -128,8 +128,9 @@ stronger headers:
   `browsing-topics` and warns about it in the console, so it isn't listed.)
 - CORS allows `*` for simple GET and HEAD requests, like the managed policy.
 - S3's `Server: AmazonS3` header is removed. CloudFront then adds its own
-  `Server: CloudFront`, which the CloudFront Function deletes, so responses
-  below 400 carry none (CloudFront skips viewer-response functions for errors).
+  `Server: CloudFront`, which can't be removed: a CloudFront Function deleting
+  it in the viewer response was tried (23 Dec 2026), and CloudFront adds it
+  back afterwards.
 
 The policy, `nizzlay-security-headers` (`c9d9e536-f0cc-405f-9acd-141134d3ac4b`),
 is attached to both distributions: nizzlay.com, and the one for www and
