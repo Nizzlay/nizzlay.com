@@ -1,6 +1,7 @@
 +++
 title = "Een wekker waar je écht wakker van wordt"
 date = "2013-11-25"
+updated = "2026-12-23"
 description = "Wekkers die je pas uitzet als je uit bed bent: een helikopterwekker, Clocky die van je wegrijdt, en de app Step Out die je eerst 30 stappen laat lopen."
 aliases = ["/posts/een-wekker-waar-je-echt-wakker-van-wordt/"]
 
@@ -22,7 +23,7 @@ Een (halve) oplossing hiervoor is om bijvoorbeeld een [helikopter wekker](https:
 
 Die wekker blijft af gaan tot je dat helikoptertje weer terug op de wekker hebt geplaatst.
 
-Maar (gebaseerd op het filmpje) dit is nog redelijk makkelijk. Een nog veel lastigere wekker is '[Clocky](https://clocky.com/products/clocky)', of '[Tocky](https://web.archive.org/web/20131118111953/http://www.nandahome.com:80/products/tocky/)'. Die rent van je weg zodra hij af gaat.
+Maar (gebaseerd op het filmpje) dit is nog redelijk makkelijk. Een nog veel lastigere wekker is '[Clocky](https://clocky.com/products/clocky)'. Die rent van je weg zodra hij af gaat.
 
 {{< youtube id="izWCU4Y61o4" />}}
 
