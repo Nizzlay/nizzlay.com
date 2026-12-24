@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Keeps the `updated` field of the given Markdown files in sync with their last
-# modified date, so tabi's "Last updated" line stays accurate without editing it
-# by hand (used by the pre-commit hook).
+# modified time, so tabi's "Last updated" line stays accurate without editing it
+# by hand (used by the pre-commit hook). The value is the local time to the
+# minute, "2026-12-21T15:54".
 #
 #   - A file with a `date` (a post): when it was last modified on another day
-#     than it was published, `updated` becomes that day, in the quoting style of
-#     `date`. A new field goes on the line below `date`. A file edited on its
-#     publish day needs no `updated`.
+#     than it was published, `updated` becomes that time. A new field goes on
+#     the line below `date`. A file edited on its publish day needs no
+#     `updated`.
 #   - A file in content/pages/ without a `date` (a standalone page): `updated`
-#     is its last modified day, as a new field below `title`. It has no publish
+#     is its last modified time, as a new field below `title`. It has no publish
 #     day to compare with, so it always gets one.
 #   - Anything else (section indexes, other files) is left alone.
 #
@@ -31,20 +32,19 @@ for file in "$@"; do
         *_index.md) continue ;;
     esac
 
-    last_modified=$(date -r "$file" +'%Y-%m-%d')
+    day=$(date -r "$file" +'%Y-%m-%d')
+    last_modified=$(date -r "$file" +'%Y-%m-%dT%H:%M')
+    # Always quoted: an unquoted time without seconds isn't valid TOML 1.0.
+    new_value="\"$last_modified\""
     date_line=$(grep -m 1 '^date = ' "$file")
-    # The field the new `updated` goes below, and its value's quoting style.
+    # The field the new `updated` goes below.
     if [ -n "$date_line" ]; then
         anchor='date'
         published=$(printf '%s\n' "$date_line" | unquote)
         # A `date` with a time (2026-10-22T14:37:45+02:00) is compared by day.
         published=${published:0:10}
         # A post edited on the day it was published needs no `updated` field.
-        [ "$published" = "$last_modified" ] && continue
-        case "$date_line" in
-            *'"'*) new_value="\"$last_modified\"" ;;
-            *)     new_value="$last_modified" ;;
-        esac
+        [ "$published" = "$day" ] && continue
     else
         case "$file" in
             content/pages/*.md) ;;
@@ -52,7 +52,6 @@ for file in "$@"; do
         esac
         grep -q '^title = ' "$file" || continue
         anchor='title'
-        new_value="\"$last_modified\""
     fi
 
     updated_line=$(grep -m 1 '^updated = ' "$file")

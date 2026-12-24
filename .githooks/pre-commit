@@ -11,7 +11,7 @@
 #    screens, which is compressed and gets versions like any image (see
 #    scripts/image-variants.sh).
 # 2. Keep the `updated` field of committed posts and standalone pages in sync
-#    with their last modified date, so tabi's "Last updated" line stays
+#    with their last modified time, so tabi's "Last updated" line stays
 #    accurate without editing it by hand (see scripts/post-dates.sh).
 #    KEEP_DATES=1 git commit ... skips this, for edits that aren't updates.
 # 3. Check the site's copies of tabi templates against tabi + their edits (see
