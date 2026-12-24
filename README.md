@@ -151,6 +151,29 @@ The Content-Security-Policy stays a `<meta>` tag, which is identical on every
 page. A header copy would go stale whenever tabi changes an inline-style hash,
 and the two policies would then block each other's styles.
 
+### DNS CAA
+
+The domain's CAA records, in
+[`route53/caa.json`](route53/caa.json), tell certificate authorities which of
+them may issue certificates for nizzlay.com and its subdomains:
+
+- `0 issue "amazon.com"`: Amazon (ACM), for the CloudFront certificates of
+  nizzlay.com and `*.nizzlay.com`, which renew automatically;
+- `0 issue "letsencrypt.org"`: Let's Encrypt, for `stats.nizzlay.com`, a CNAME
+  to GoatCounter, which gets its certificate there. GoatCounter's own CAA
+  record covers it today, as CAs follow the CNAME, but without one they'd fall
+  back to these;
+- `0 issuewild "amazon.com"`: only Amazon may issue a wildcard.
+
+A new service on a subdomain that gets its certificate from another CA needs
+that CA added here first. The DNS is in Route 53, and the JSON is applied by
+hand:
+
+```bash
+aws route53 change-resource-record-sets --hosted-zone-id Z00126951P0PVEPWAVHFS \
+  --change-batch file://route53/caa.json
+```
+
 ### Redirects
 
 Zola writes each `aliases` entry as an HTML page that redirects with JavaScript,

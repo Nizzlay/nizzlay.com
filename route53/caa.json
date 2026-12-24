@@ -1,0 +1,18 @@
+{
+  "Comment": "CAA: only Amazon (ACM, the CloudFront certificates) and Let's Encrypt (GoatCounter's stats.nizzlay.com) may issue certificates; only Amazon may issue wildcards. See README, DNS CAA.",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "nizzlay.com.",
+        "Type": "CAA",
+        "TTL": 3600,
+        "ResourceRecords": [
+          { "Value": "0 issue \"amazon.com\"" },
+          { "Value": "0 issue \"letsencrypt.org\"" },
+          { "Value": "0 issuewild \"amazon.com\"" }
+        ]
+      }
+    }
+  ]
+}

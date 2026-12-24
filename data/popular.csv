@@ -2,7 +2,7 @@ period,path,visitors
 all,/,992
 all,/about/,144
 all,/uses/,130
-all,/blog/,128
+all,/blog/,129
 all,/blog/defaults-2025/,121
 all,/hello/,118
 all,/blog/automatically-cancelling-duplicate-projects-things3/,117
@@ -27,7 +27,7 @@ all,/tags/indieweb-carnival/,6
 2026,/,395
 2026,/uses/,58
 2026,/about/,46
-2026,/blog/,38
+2026,/blog/,39
 2026,/blog/automatically-cancelling-duplicate-projects-things3/,35
 2026,/hello/,35
 2026,/now/,28
