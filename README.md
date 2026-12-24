@@ -173,12 +173,14 @@ After a successful publish, `.github/workflows/IndexNow.yml` submits the
 sitemap's URLs to IndexNow (Bing, Yandex and others) with
 [bojieyang/indexnow-action](https://github.com/bojieyang/indexnow-action). The
 action only submits URLs by their `<lastmod>`, those from the last 2 days
-(`since: 2`, as a `lastmod` has no time), and skips the ones without. So every
-URL in the sitemap needs one; the SEO check fails when one is missing:
+(`since: 2`, as a `lastmod` that's only a date counts from midnight), and skips
+the ones without. So every URL in the sitemap needs one; the SEO check fails
+when one is missing or malformed:
 
-- a page or post: its `updated`, or else its `date`. A page without a `date`
-  (such as `content/pages/now.md`) needs an `updated`, which the pre-commit
-  hook sets, for a new page as well as an edited one (`scripts/post-dates.sh`);
+- a page or post: its `updated` (a date and time), or else its `date`. A page
+  without a `date` (such as `content/pages/now.md`) needs an `updated`, which
+  the pre-commit hook sets, for a new page as well as an edited one
+  (`scripts/post-dates.sh`);
 - the home page and `/blog/`: the date of the newest post;
 - `/stats/`: the date the stats were generated (`data/stats.csv`), which the
   pre-commit hook updates on every commit.

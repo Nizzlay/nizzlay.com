@@ -19,6 +19,7 @@ jobs:
         with:
           sitemap-location: 'https://nizzlay.com/sitemap.xml'
           key: ${{ secrets.INDEXNOW_KEY }}
-          # A lastmod has no time, so a commit made in the evening and
-          # deployed after midnight UTC falls outside a 1-day window.
+          # Some lastmods are only a date (the home page's, a post's without
+          # `updated`), so a commit made in the evening and deployed after
+          # midnight UTC would fall outside a 1-day window.
           since: 2

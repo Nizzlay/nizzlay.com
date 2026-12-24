@@ -466,8 +466,10 @@ fn ld_image(url: &str, page: &Page) -> Vec<String> {
 }
 
 /// IndexNow (.github/workflows/IndexNow.yml) submits the sitemap's URLs by
-/// their `<lastmod>`, so every URL needs one, a date (`YYYY-MM-DD`). The home
-/// page and the blog list posts, so theirs is the newest post's date.
+/// their `<lastmod>`, so every URL needs one: a date (`YYYY-MM-DD`), or a date
+/// and time with a time zone (`YYYY-MM-DDThh:mm[:ss]` plus `Z` or `±hh:mm`),
+/// as Zola writes a page's `updated` (2026-12-21T15:54:00Z). The home page and
+/// the blog list posts, so theirs is the newest post's date.
 fn sitemap_lastmod(site: &Site) -> Vec<String> {
     let Ok(xml) = std::fs::read_to_string(site.dir.join("sitemap.xml")) else {
         return vec!["sitemap.xml: can't be read".to_string()];
@@ -479,12 +481,36 @@ fn sitemap_lastmod(site: &Site) -> Vec<String> {
         .filter_map(|(_, page)| page.times.get("dt-published"))
         .filter_map(|time| time.get(..10))
         .max();
-    let is_date = |d: &str| {
-        d.len() == 10
-            && d.char_indices().all(|(i, c)| match i {
-                4 | 7 => c == '-',
-                _ => c.is_ascii_digit(),
+    // `d` stands for a digit; every other character must match itself.
+    let shaped = |s: &str, pattern: &str| {
+        s.len() == pattern.len()
+            && s.chars().zip(pattern.chars()).all(|(c, p)| {
+                if p == 'd' {
+                    c.is_ascii_digit()
+                } else {
+                    c == p
+                }
             })
+    };
+    let is_lastmod = |d: &str| {
+        if !d.is_ascii() {
+            return false;
+        }
+        if shaped(d, "dddd-dd-dd") {
+            return true;
+        }
+        let (clock, zoned) = match d.strip_suffix('Z') {
+            Some(clock) => (clock, true),
+            None if d.len() > 6 => {
+                let (clock, zone) = d.split_at(d.len() - 6);
+                (
+                    clock,
+                    shaped(&zone[1..], "dd:dd") && zone.starts_with(['+', '-']),
+                )
+            }
+            None => return false,
+        };
+        zoned && (shaped(clock, "dddd-dd-ddTdd:dd") || shaped(clock, "dddd-dd-ddTdd:dd:dd"))
     };
 
     let mut problems = Vec::new();
@@ -496,8 +522,8 @@ fn sitemap_lastmod(site: &Site) -> Vec<String> {
         let loc = tag("loc").unwrap_or("(no <loc>)");
         match tag("lastmod") {
             None => problems.push(format!("sitemap.xml: {loc} has no <lastmod>")),
-            Some(d) if !is_date(d) => problems.push(format!(
-                "sitemap.xml: {loc} has <lastmod> {d}, not YYYY-MM-DD"
+            Some(d) if !is_lastmod(d) => problems.push(format!(
+                "sitemap.xml: {loc} has <lastmod> {d}, not YYYY-MM-DD or YYYY-MM-DDThh:mm±hh:mm"
             )),
             Some(d) => {
                 let is_list = [SITE.to_string(), format!("{SITE}blog/")];
@@ -1045,6 +1071,35 @@ mod tests {
             sitemap_lastmod(&site_with_sitemap(&stale, &published)).len(),
             1
         );
+    }
+
+    #[test]
+    fn a_lastmod_may_have_a_time_with_its_time_zone() {
+        let published = ["2025-03-09"];
+        let lists = [
+            ("https://nizzlay.com/", Some("2025-03-09")),
+            ("https://nizzlay.com/blog/", Some("2025-03-09")),
+        ];
+        let with = |lastmod: &str| {
+            let mut entries = lists.to_vec();
+            entries.push(("https://nizzlay.com/now/", Some(lastmod)));
+            sitemap_lastmod(&site_with_sitemap(&sitemap(&entries), &published))
+        };
+        for good in [
+            "2026-12-21T15:54:00+01:00",
+            "2026-12-21T15:54+02:00",
+            "2026-12-21T14:54:00Z",
+        ] {
+            assert!(with(good).is_empty(), "{good}");
+        }
+        for bad in [
+            "2026-12-21T15:54:00",
+            "2026-12-21T15:54:00+0100",
+            "2026-12-21 15:54+01:00",
+            "2026-12-21T15+01:00",
+        ] {
+            assert_eq!(with(bad).len(), 1, "{bad}");
+        }
     }
 
     /// A site in a temp directory with the given files (path under the site,
