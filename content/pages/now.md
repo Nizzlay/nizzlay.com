@@ -1,6 +1,6 @@
 +++
 title = "Now"
-updated = "2026-12-19"
+updated = "2026-12-21T15:54"
 description = "What I'm up to now: DIY'ing our house, product management at Leave Dates, cardioboxing, kettlebells, CrossFit, and a Slow Carb diet."
 template = "info-page.html"
 path = "now"

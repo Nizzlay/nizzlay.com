@@ -1,7 +1,7 @@
 +++
 title = "Blog Questions Challenge"
 date = "2025-01-14"
-updated = "2026-10-27"
+updated = "2026-12-21T15:54"
 description = "Not much of a challenge, more an a-sync interview: why I started blogging, why Zola, how I write my posts, and what I still want to add to this blog."
 
 [taxonomies]

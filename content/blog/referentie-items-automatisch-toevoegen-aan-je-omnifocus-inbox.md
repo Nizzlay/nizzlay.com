@@ -1,6 +1,7 @@
 +++
 title = "Referentie items automatisch toevoegen aan je OmniFocus inbox"
 date = "2013-09-01"
+updated = "2026-12-21T15:54"
 description = "Label een bestand paars, en Hazel zet het in je referentiemap en maakt met een AppleScript een taak in je OmniFocus inbox, met het bestand als bijlage."
 aliases = ["/posts/referentie-items-automatisch-toevoegen-aan-je-omnifocus-inbox/"]
 

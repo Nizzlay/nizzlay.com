@@ -1,7 +1,7 @@
 +++
 title = "Hello, World!"
 date = "2025-01-08"
-updated = "2026-12-18"
+updated = "2026-12-21T15:54"
 description = "Here we are, again. Another version of my personal home on the internet, in English this time, on a new domain. Built with Zola and the tabi theme."
 
 [taxonomies]

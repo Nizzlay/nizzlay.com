@@ -1,6 +1,7 @@
 +++
 title = "Tempted by the Tux"
 date = "2025-01-21"
+updated = "2026-12-19T21:54"
 description = "I feel like macOS is getting noticeably worse with every single update, and Linux is tempting me again. But my M1 MacBook Pro makes switching hard."
 
 [taxonomies]

@@ -1,6 +1,7 @@
 +++
 title = "Hello World!"
 date = "2020-09-29"
+updated = "2026-12-21T15:54"
 description = "Ik begin mijn website opnieuw, want de oude content ben ik kwijt. Nu met Hugo en het cactus-theme, op S3 en CloudFront, via Bitbucket."
 aliases = ["/posts/hello-world/"]
 

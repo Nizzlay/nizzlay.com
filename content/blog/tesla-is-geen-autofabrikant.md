@@ -1,6 +1,7 @@
 +++
 title = "Tesla is geen autofabrikant"
 date = "2017-04-11"
+updated = "2026-12-19T21:54"
 description = "Tesla naast andere autofabrikanten zetten klopt niet. Zonnepanelen, batterijen, laadpalen, zelfrijdende auto's: eigenlijk is het meer een energiebedrijf."
 aliases = ["/posts/tesla-is-geen-autofabrikant/", "/tesla-is-geen-autofabrikant/"]
 

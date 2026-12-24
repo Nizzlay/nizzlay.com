@@ -1,7 +1,7 @@
 +++
 title = "Een wekker waar je écht wakker van wordt"
 date = "2013-11-25"
-updated = "2026-12-23"
+updated = "2026-12-23T16:56"
 description = "Wekkers die je pas uitzet als je uit bed bent: een helikopterwekker, Clocky die van je wegrijdt, en de app Step Out die je eerst 30 stappen laat lopen."
 aliases = ["/posts/een-wekker-waar-je-echt-wakker-van-wordt/"]
 

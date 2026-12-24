@@ -1,6 +1,7 @@
 +++
 title = "Fixing the GitHub Actions"
 date = "2026-10-21"
+updated = "2026-12-19T21:54"
 description = "My GitHub Actions had been failing for months without me noticing, so I fixed them, dropped a dependency, and finally got proper cache headers."
 
 [taxonomies]

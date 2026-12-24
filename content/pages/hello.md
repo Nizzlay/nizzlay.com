@@ -1,6 +1,6 @@
 +++
 title = "Hello"
-updated = "2026-12-19"
+updated = "2026-12-19T21:54"
 description = "How I prefer to be contacted, and why. Email is best, text messages are fine, social media and phone calls not so much. And please, no guest posts."
 template = "info-page.html"
 path = "hello"

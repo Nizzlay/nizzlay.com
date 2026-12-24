@@ -1,6 +1,7 @@
 +++
 title = "Gebruik 1Keyboard als virtueel toetsenbord op je iPhone"
 date = "2012-01-17"
+updated = "2026-12-21T15:54"
 description = "Met 1Keyboard voor OS X Lion wordt het toetsenbord van mijn Mac een bluetooth-toetsenbord voor mijn iPhone en iPad, te wisselen met een sneltoets."
 aliases = ["/posts/gebruik-1keyboard-als-virtueel-toetsenbord-op-je-iphone/"]
 

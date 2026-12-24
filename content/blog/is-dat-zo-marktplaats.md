@@ -1,6 +1,7 @@
 +++
 title = "Is dat zo, Marktplaats?"
 date = "2022-10-18"
+updated = "2026-12-21T15:54"
 description = "Marktplaats zegt dat mijn tweedehands aankoop 26,9 kg CO2 scheelt, net als van Amsterdam naar Breda rijden. Ik rekende die rit na en kwam op zo'n 16 kg."
 aliases = ["/posts/is-dat-zo-marktplaats/"]
 

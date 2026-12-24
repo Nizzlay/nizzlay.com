@@ -1,7 +1,7 @@
 +++
 title = "POSSE"
 date = "2025-01-23"
-updated = "2025-01-24"
+updated = "2026-12-21T15:54"
 aliases = ["/blog/changes-2025-01-23/"]
 description = "The IndieWeb says you should POSSE, so I've set things up for that: new posts go to Mastodon and Twitter, and search engines get a ping via IndexNow."
 

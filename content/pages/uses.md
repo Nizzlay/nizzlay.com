@@ -1,6 +1,6 @@
 +++
 title = "Uses"
-updated = "2026-12-19"
+updated = "2025-08-13T22:30"
 description = "The stuff I painstakingly picked to use: a MacBook Pro and fancy keyboards, Things 3, Obsidian and Keyboard Maestro, plus an X3 home gym and kettlebells."
 template = "info-page.html"
 path = "uses"

@@ -1,6 +1,7 @@
 +++
 title = "Automatisch ScanSnap software starten met Keyboard Maestro"
 date = "2013-10-25"
+updated = "2026-12-21T15:54"
 description = "Mijn ScanSnap scant niets zolang de software niet draait. Keyboard Maestro start die zodra ik de klep opendoe en sluit hem weer af. Download mijn macro's."
 aliases = ["/posts/automatisch-scansnap-software-starten-keyboard-maestro/"]
 

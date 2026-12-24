@@ -1,6 +1,7 @@
 +++
 title = "Catching up with Zola and tabi"
 date = "2026-10-22"
+updated = "2026-11-30T21:27"
 description = "tabi 5 came with a bunch of breaking changes, so updating it broke this site. Here's what it took to get it building again."
 
 [taxonomies]

@@ -1,6 +1,7 @@
 +++
 title = "Omdenken met een eRadiator"
 date = "2017-05-30"
+updated = "2026-12-21T15:54"
 description = "Nerdalize hangt cloudservers als eRadiator bij je thuis. Hun warmte hoeft niet weggekoeld te worden, maar verwarmt je huis. Alleen: wat doe je in de zomer?"
 aliases = ["/posts/omdenken-met-een-eradiator/"]
 

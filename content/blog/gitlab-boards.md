@@ -1,6 +1,7 @@
 +++
 title = "Welke Gitlab boards ik gebruik als productmanager"
 date = "2021-06-26"
+updated = "2026-12-21T15:54"
 description = "Mijn drie GitLab-boards voor backlog refinement, sprintplanning en development, met scoped labels, Someday/Maybe uit GTD en 3-point estimates als weight."
 aliases = ["/posts/gitlab-boards/"]
 

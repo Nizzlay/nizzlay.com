@@ -1,6 +1,7 @@
 +++
 title = "Automatically cancelling duplicate projects in Things"
 date = "2025-02-11"
+updated = "2026-10-22T16:15"
 description = "I could cancel duplicate recurring projects by hand, but being reminded of past failures is not a great feeling. So a Python script does it for me."
 
 [taxonomies]

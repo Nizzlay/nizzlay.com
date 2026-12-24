@@ -1,6 +1,7 @@
 +++
 title = "Finally, an SVG"
 date = "2026-11-14"
+updated = "2026-12-19T21:54"
 description = "My avatar only ever existed as a bunch of pixels. Freelancers and online converters couldn't turn it into the SVG I wanted, but now I've managed."
 
 [taxonomies]

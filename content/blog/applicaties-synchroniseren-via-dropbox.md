@@ -1,7 +1,7 @@
 +++
 title = "Applicaties synchroniseren via Dropbox"
 date = "2010-03-04"
-updated = "2026-12-23"
+updated = "2026-12-23T16:53"
 description = "Zo houd ik TextExpander en Things gelijk op twee Macs: zet de datamap van de app in Dropbox en leg er een symlink naar terug. Stap voor stap."
 aliases = ["/posts/applicaties-synchroniseren-via-dropbox/"]
 

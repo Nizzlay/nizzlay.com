@@ -1,7 +1,7 @@
 +++
 title = "Default apps: 2025"
 date = "2025-01-15"
-updated = "2025-01-16"
+updated = "2025-01-16T15:37"
 description = "My default apps in 2025, inspired by Hemispheric Views and catalogued by Robb Knight: Obsidian, Things3, Fantastical, Firefox, Alfred and Overcast."
 
 [taxonomies]

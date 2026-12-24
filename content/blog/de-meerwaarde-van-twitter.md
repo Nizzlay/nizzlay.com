@@ -1,6 +1,7 @@
 +++
 title = "De meerwaarde van Twitter"
 date = "2009-11-23"
+updated = "2026-12-21T15:54"
 description = "Mijn uitleg voor wie Twitter niet snapt: vragen aan je netwerk, sms-geld besparen, retweets, 140 tekens, Twitter Search en tips voor bedrijven."
 aliases = ["/posts/de-meerwaarde-van-twitter/", "/de-meerwaarde-van-twitter", "/meerwaarde-van-twitter"]
 
