@@ -13,13 +13,7 @@ cd "$(dirname "$0")/.."
 
 # Template path (relative to templates/) and the sed edits applied to tabi's
 # copy, one per line; each must still change tabi's file.
-# The first two use a post's `[extra] lang` (e.g. "nl" for Dutch posts) for its
-# language metadata, while the rest of the site stays in the default language.
 OVERRIDES=(
-    'base.html'
-    's|<html lang="{{ lang }}"|<html lang="{{ page?.extra?.lang \| default(value=lang) }}"|'
-    'atom.xml'
-    's|<entry xml:lang="{{ page.lang }}">|<entry xml:lang="{{ page.extra.lang \| default(value=page.lang) }}">|'
     # 1. The favicon is cache-busted, like the banner and h-card, which use the
     #    same file (img/profile.svg).
     # 2. tabi loads the code highlighting stylesheet on every page; only load it
@@ -30,24 +24,20 @@ OVERRIDES=(
     #    gave ~100 pages the same one, in English on Dutch posts too. Search
     #    engines write a snippet from the page instead. The site's description
     #    is still the home page's, when content/_index.md has none.
-    # 5. Until tabi merges welpo/tabi#726 (remove this edit then, with
-    #    base.html's first edit and atom.xml's): og:locale follows a post's
-    #    `[extra] lang` too, like <html lang>, so a Dutch post's is nl_NL, not
-    #    en_GB.
-    # 6. Until tabi merges welpo/tabi#747 (remove this edit then, with the
+    # 5. Until tabi merges welpo/tabi#747 (remove this edit then, with the
     #    sitemap.xml ones): pages and sections with `[extra] noindex = true`,
     #    and the taxonomy pages in config.toml's noindex_page_types, get the
     #    noindex robots tag.
-    # 7. og:type is "profile" for the page config.toml's extra.profile_page
+    # 6. og:type is "profile" for the page config.toml's extra.profile_page
     #    names, "article" for pages with a date (posts), and "website" for
     #    the rest. tabi calls every page an article, including undated ones
     #    (/now/, /blog/), which Ahrefs reports as "article page missing
     #    machine-readable dates".
-    # 8. Indexable pages get `max-image-preview:large`, the robots tag that
+    # 7. Indexable pages get `max-image-preview:large`, the robots tag that
     #    lets Google show a page's card large, in Discover for example. It
-    #    extends edit 6's noindex block with an else, so it goes with that
+    #    extends edit 5's noindex block with an else, so it goes with that
     #    one. Upstream: #29, after welpo/tabi#747.
-    # 9. Until tabi merges upstream candidate 35 (remove this edit then):
+    # 8. Until tabi merges upstream candidate 35 (remove this edit then):
     #    og:title is the title <title> shows, without the site's name, so
     #    sections and taxonomy pages (/blog/, /tags/, a tag) are shared as
     #    "Blog", "Tags", "Twitter", not as "Nizzlay". tabi's og:title is
@@ -62,7 +52,6 @@ OVERRIDES=(
 s|{%- set stylesheets = \[...stylesheets, "giallo.css"\] -%}|{%- if (page?.content \| default(value="")) is containing(pat="giallo z-code") or (section?.content \| default(value="")) is containing(pat="giallo z-code") -%}{%- set stylesheets = [...stylesheets, "giallo.css"] -%}{%- endif -%}|
 /^    {%- elif page.summary %}$/,/og:description" content="{{ page.summary/d
 s|^    {%- else %}$|    {%- elif section and section.relative_path is starting_with(pat="_index.") %}|
-s|<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" />}}" />|{%- set page_lang = page?.extra?.lang \| default(value=lang) -%}{%- set locale_strings = language_strings -%}{%- if page_lang != lang -%}{%- set locale_strings = load_data(path="i18n/" ~ page_lang ~ ".toml", required=false) or load_data(path="themes/tabi/i18n/" ~ page_lang ~ ".toml", required=false) or {} -%}{%- endif -%}<meta property="og:locale" content="{{< translate key="date_locale" default="en_GB" language_strings={locale_strings} />}}" />|
 s|^    {% if is_404 %}$|    {%- set noindex_page_types = config.extra.noindex_page_types \| default(value=[]) -%}{%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}{%- if term?.name -%}{%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}{%- elif taxonomy?.name -%}{%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}{%- endif %}{% if noindex %}|
 s|<meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />|<meta property="og:type" content="{% if page?.relative_path and page.relative_path == config.extra.profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />|
 s|^        <meta name="robots" content="noindex, follow" />$|&{% else %}<meta name="robots" content="max-image-preview:large" />|
@@ -126,17 +115,6 @@ s|^1. Provide the link to the webmention data in the at webmention.io.$|1. (The 
     # GoatCounter changes it. Cache-busted, as scripts are cached for a year.
     'partials/analytics.html'
     's|src="https://gc.zgo.at/count.js"|src="{{ get_url(path="js/count.js", cachebust=true) }}"|'
-    # Until tabi merges upstream candidate 34 (remove these three edits then):
-    # the profile images (the home banner, the home page's h-card and the
-    # hidden h-card on posts) get decoding="async". sitespeed.io's Coach flags
-    # images without a decoding hint, and decoding off the main thread keeps
-    # the page responsive.
-    'partials/home_banner.html'
-    's|id="banner-home-img" src=|id="banner-home-img" decoding="async" src=|'
-    'partials/hcard.html'
-    's|^\( *\)class="u-photo"$|\1class="u-photo" decoding="async"|'
-    'partials/hcard_small.html'
-    's|class="u-photo" src=|class="u-photo" decoding="async" src=|'
 )
 
 mode="${1:-check}"
