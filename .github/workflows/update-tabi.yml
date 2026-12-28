@@ -62,6 +62,9 @@ jobs:
         uses: shalzz/zola-deploy-action@v0.23.6
         env:
           BUILD_ONLY: true
+          # The action runs `git submodule update` by default, which would put
+          # tabi back on the commit main has and build the old version.
+          BUILD_THEMES: false
 
       - name: Create Pull Request
         if: steps.check.outputs.has_changes == 'true'
@@ -70,6 +73,10 @@ jobs:
           git checkout -b $BRANCH
 
           git add themes/tabi
+          if git diff --cached --quiet; then
+            echo "::error::themes/tabi is back on ${{ steps.check.outputs.old_version }} instead of ${{ steps.check.outputs.new_version }}, so there's nothing to commit. A step after 'Check for updates' reset the submodule."
+            exit 1
+          fi
           git commit -m "⬆️ Update tabi
 
           From: ${{ steps.check.outputs.old_version }}
